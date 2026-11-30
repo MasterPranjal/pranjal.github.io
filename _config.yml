@@ -18,6 +18,7 @@ icon: 🔧
 
 url: https://masterpranjal.github.io
 baseurl: /pranjal.github.io
+max_width: 936px
 last_updated: false
 impressum_path:
 back_to_top: true
