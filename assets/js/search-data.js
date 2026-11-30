@@ -51,6 +51,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/pranjal.github.io/teaching/";
           },
+        },{id: "nav-journey",
+          title: "journey",
+          description: "",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pranjal.github.io/journey/";
+          },
         },{id: "nav-people",
           title: "people",
           description: "members of the lab or group",
