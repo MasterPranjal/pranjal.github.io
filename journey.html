@@ -1,0 +1,582 @@
+---
+layout: null
+title: journey
+permalink: /journey/
+nav: true
+nav_order: 7
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Journey - Pranjal Jain</title>
+<style>
+  :root {
+    --bg: #f8f9fc;
+    --surface: #ffffff;
+    --border: #e2e5ef;
+    --text: #1a1d2e;
+    --text-muted: #6b7490;
+    --text-faint: #9ea4ba;
+    --blue: #3b82f6;
+    --blue-light: #dbeafe;
+    --green: #22c55e;
+    --green-light: #dcfce7;
+    --purple: #8b5cf6;
+    --purple-light: #ede9fe;
+    --amber: #f59e0b;
+    --amber-light: #fef3c7;
+    --red: #ef4444;
+    --teal: #14b8a6;
+    --teal-light: #ccfbf1;
+    --radius: 10px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --edu-color: #3b82f6;
+    --work-color: #8b5cf6;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1219;
+      --surface: #1a1f2e;
+      --border: #2a3040;
+      --text: #d4d8e8;
+      --text-muted: #7b82a0;
+      --text-faint: #4a5068;
+      --blue: #60a5fa;
+      --blue-light: #1e2a4a;
+      --green: #4ade80;
+      --green-light: #14302a;
+      --purple: #a78bfa;
+      --purple-light: #1e1a3a;
+      --amber: #fbbf24;
+      --amber-light: #2a2210;
+      --red: #f87171;
+      --teal: #2dd4bf;
+      --teal-light: #0d2d2a;
+      --shadow: 0 1px 3px rgba(0,0,0,0.3);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+      --edu-color: #60a5fa;
+      --work-color: #a78bfa;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #0f1219;
+    --surface: #1a1f2e;
+    --border: #2a3040;
+    --text: #d4d8e8;
+    --text-muted: #7b82a0;
+    --text-faint: #4a5068;
+    --blue: #60a5fa;
+    --blue-light: #1e2a4a;
+    --green: #4ade80;
+    --green-light: #14302a;
+    --purple: #a78bfa;
+    --purple-light: #1e1a3a;
+    --amber: #fbbf24;
+    --amber-light: #2a2210;
+    --red: #f87171;
+    --teal: #2dd4bf;
+    --teal-light: #0d2d2a;
+    --shadow: 0 1px 3px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+    --edu-color: #60a5fa;
+    --work-color: #a78bfa;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+    padding: 24px 16px 56px;
+  }
+
+  .shell { max-width: 1100px; margin: 0 auto; }
+
+  .back-link {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--blue);
+    text-decoration: none;
+    margin-bottom: 16px;
+  }
+  .back-link:hover { text-decoration: underline; }
+
+  .page-header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .page-header p {
+    color: var(--text-muted);
+    font-size: 14px;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Legend */
+  .legend {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  .legend-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+  }
+
+  /* Map container */
+  .map-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .map-container svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 11px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--border);
+  }
+
+  .tl-item {
+    position: relative;
+    margin-bottom: 24px;
+    padding-bottom: 4px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+
+  .tl-dot {
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    z-index: 1;
+  }
+  .tl-dot-edu { background: var(--edu-color); }
+  .tl-dot-work { background: var(--work-color); }
+
+  .tl-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    transition: box-shadow 0.2s;
+  }
+  .tl-card:hover { box-shadow: var(--shadow-md); }
+
+  .tl-year {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .tl-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 2px;
+  }
+  .tl-org {
+    font-size: 14px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  .tl-loc {
+    font-size: 12px;
+    color: var(--text-faint);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tl-desc {
+    margin-top: 8px;
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  .tl-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 6px;
+  }
+  .badge-edu { background: var(--blue-light); color: var(--edu-color); }
+  .badge-work { background: var(--purple-light); color: var(--work-color); }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    text-align: center;
+    box-shadow: var(--shadow);
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-top: 2px;
+  }
+
+  /* Section heading */
+  .section-heading {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border);
+  }
+
+  /* Filters */
+  .filter-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    background: var(--surface);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .filter-btn:hover { border-color: var(--blue); color: var(--blue); }
+  .filter-btn.active {
+    background: var(--blue);
+    color: #fff;
+    border-color: var(--blue);
+  }
+
+  @media (max-width: 600px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <a class="back-link" href="{{ '/' | relative_url }}">&larr; Back to main site</a>
+
+  <header class="page-header">
+    <h1>My Journey</h1>
+    <p>From engineering in India to HCI research in Wales - a path through design, digital identity, fintech policy and community repair</p>
+  </header>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:var(--edu-color)"></div> Education</div>
+    <div class="legend-item"><div class="legend-dot" style="background:var(--work-color)"></div> Work / Research</div>
+  </div>
+
+  <!-- Map -->
+  <div class="map-container">
+    <svg viewBox="30 60 420 260" xmlns="http://www.w3.org/2000/svg">
+      <!-- India outline (simplified) -->
+      <path d="M220,120 L240,115 L260,118 L280,112 L300,115 L315,120 L325,130 L330,145 L335,160 L340,175 L335,190 L340,210 L335,225 L325,240 L310,255 L300,268 L290,278 L280,285 L275,290 L270,295 L265,290 L260,280 L255,270 L250,275 L240,270 L235,260 L230,250 L225,240 L220,230 L215,220 L210,210 L205,200 L200,190 L195,180 L200,170 L195,160 L200,150 L205,140 L210,130 Z" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Sri Lanka -->
+      <path d="M290,290 L295,285 L298,290 L296,298 L290,300 L288,295 Z" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1" stroke-linejoin="round"/>
+
+      <!-- UK (simplified) -->
+      <path d="M68,80 L72,78 L78,82 L82,78 L86,80 L88,86 L90,92 L92,100 L94,106 L96,112 L98,118 L100,124 L96,128 L92,132 L88,136 L84,138 L80,134 L78,128 L76,122 L74,116 L72,110 L70,104 L68,98 L66,92 L68,86 Z" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1.5" stroke-linejoin="round"/>
+      <!-- Ireland -->
+      <path d="M56,96 L60,92 L64,96 L66,102 L64,108 L60,112 L56,108 L54,102 Z" fill="var(--teal-light)" stroke="var(--teal)" stroke-width="1" stroke-linejoin="round"/>
+
+      <!-- Connection lines (dashed) -->
+      <line x1="86" y1="128" x2="230" y2="175" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+      <line x1="86" y1="128" x2="260" y2="155" stroke="var(--text-faint)" stroke-width="1" stroke-dasharray="4,4" opacity="0.4"/>
+
+      <!-- City markers - Education (blue circles) -->
+      <!-- Vellore -->
+      <circle cx="274" cy="240" r="6" fill="var(--edu-color)" stroke="#fff" stroke-width="2"/>
+      <text x="274" y="256" font-size="8" fill="var(--text-muted)" text-anchor="middle" font-weight="600">Vellore</text>
+      <text x="274" y="265" font-size="6.5" fill="var(--text-faint)" text-anchor="middle">BTech 2011-15</text>
+
+      <!-- Bengaluru -->
+      <circle cx="262" cy="255" r="6" fill="var(--edu-color)" stroke="#fff" stroke-width="2"/>
+      <text x="242" y="260" font-size="8" fill="var(--text-muted)" text-anchor="end" font-weight="600">Bengaluru</text>
+      <text x="242" y="269" font-size="6.5" fill="var(--text-faint)" text-anchor="end">MDes 2017-19</text>
+
+      <!-- Swansea -->
+      <circle cx="80" cy="122" r="8" fill="var(--edu-color)" stroke="#fff" stroke-width="2.5"/>
+      <text x="68" y="140" font-size="8" fill="var(--text-muted)" text-anchor="middle" font-weight="600">Swansea</text>
+      <text x="68" y="149" font-size="6.5" fill="var(--text-faint)" text-anchor="middle">MSc + PhD</text>
+      <!-- Pulsing ring for current location -->
+      <circle cx="80" cy="122" r="12" fill="none" stroke="var(--edu-color)" stroke-width="1.5" opacity="0.4">
+        <animate attributeName="r" from="12" to="20" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" from="0.4" to="0" dur="2s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- City markers - Work (purple circles) -->
+      <!-- Chennai -->
+      <circle cx="270" cy="260" r="5" fill="var(--work-color)" stroke="#fff" stroke-width="1.5"/>
+      <text x="285" y="264" font-size="7" fill="var(--text-muted)" text-anchor="start" font-weight="600">Chennai</text>
+      <text x="285" y="272" font-size="6" fill="var(--text-faint)" text-anchor="start">Idea Cellular 2015-16</text>
+
+      <!-- Mumbai -->
+      <circle cx="230" cy="225" r="5" fill="var(--work-color)" stroke="#fff" stroke-width="1.5"/>
+      <text x="210" y="228" font-size="7" fill="var(--text-muted)" text-anchor="end" font-weight="600">Mumbai</text>
+      <text x="210" y="236" font-size="6" fill="var(--text-faint)" text-anchor="end">Dvara Research 2019-20</text>
+
+      <!-- New Delhi -->
+      <circle cx="254" cy="168" r="5" fill="var(--work-color)" stroke="#fff" stroke-width="1.5"/>
+      <text x="264" y="166" font-size="7" fill="var(--text-muted)" text-anchor="start" font-weight="600">New Delhi</text>
+      <text x="264" y="174" font-size="6" fill="var(--text-faint)" text-anchor="start">theUXWhale 2020-21</text>
+
+      <!-- Bengaluru (ISB - offset slightly) -->
+      <circle cx="258" cy="250" r="5" fill="var(--work-color)" stroke="#fff" stroke-width="1.5"/>
+      <text x="239" y="248" font-size="6" fill="var(--text-faint)" text-anchor="end">ISB 2018-19</text>
+
+      <!-- NOW label -->
+      <text x="80" y="108" font-size="9" fill="var(--edu-color)" text-anchor="middle" font-weight="700">NOW</text>
+
+      <!-- Title -->
+      <text x="160" y="78" font-size="11" fill="var(--text)" font-weight="700" text-anchor="middle">India to Wales</text>
+      <text x="160" y="90" font-size="8" fill="var(--text-faint)" text-anchor="middle">2011 - present</text>
+
+      <!-- Travel arrow -->
+      <path d="M262,170 C200,140 140,120 86,122" fill="none" stroke="var(--amber)" stroke-width="1.5" stroke-dasharray="6,3" opacity="0.6" marker-end="url(#arrowhead)"/>
+      <defs>
+        <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+          <polygon points="0 0, 8 3, 0 6" fill="var(--amber)" opacity="0.6"/>
+        </marker>
+      </defs>
+    </svg>
+  </div>
+
+  <!-- Stats -->
+  <div class="stats-bar">
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--edu-color)">4</div>
+      <div class="stat-label">Degrees</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--work-color)">6</div>
+      <div class="stat-label">Roles</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--teal)">6</div>
+      <div class="stat-label">Cities</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--amber)">2</div>
+      <div class="stat-label">Countries</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num" style="color:var(--green)">15</div>
+      <div class="stat-label">Years</div>
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-row">
+    <button class="filter-btn active" onclick="filterTimeline('all')">All</button>
+    <button class="filter-btn" onclick="filterTimeline('edu')">Education</button>
+    <button class="filter-btn" onclick="filterTimeline('work')">Work</button>
+  </div>
+
+  <!-- Timeline -->
+  <h2 class="section-heading">Timeline</h2>
+  <div class="timeline" id="timeline">
+
+    <div class="tl-item" data-type="edu">
+      <div class="tl-dot tl-dot-edu">P</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-edu">Education - Current</span>
+        <div class="tl-year">2023 - present</div>
+        <div class="tl-title">PhD Candidate, Computer Science / HCI</div>
+        <div class="tl-org">Swansea University - EPSRC CDT</div>
+        <div class="tl-loc">Swansea, Wales, UK</div>
+        <div class="tl-desc">Research on community electronics repair, diagnostic support tools, tacit knowledge and repair cafe practice. Working title: Beyond Search Engines - Mapping the Design Space for Diagnostic Support Tools in Community Electronics Repair Settings.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="edu">
+      <div class="tl-dot tl-dot-edu">M</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-edu">Education</span>
+        <div class="tl-year">2021 - 2022</div>
+        <div class="tl-title">MSc, Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems</div>
+        <div class="tl-org">Swansea University</div>
+        <div class="tl-loc">Swansea, Wales, UK</div>
+        <div class="tl-desc">People-first training in data and intelligence driven systems, responsible innovation and human-centred computational research.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="work">
+      <div class="tl-dot tl-dot-work">U</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-work">Work</span>
+        <div class="tl-year">Jul 2020 - Nov 2021</div>
+        <div class="tl-title">Design Researcher and Co-founder</div>
+        <div class="tl-org">theUXWhale</div>
+        <div class="tl-loc">New Delhi, India</div>
+        <div class="tl-desc">Built an interdisciplinary space for research, pedagogy and public engagement around HCI, design, digital systems and social contexts. Developed courses on voice assistants, voice user interfaces and online HCI education.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="work">
+      <div class="tl-dot tl-dot-work">D</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-work">Work</span>
+        <div class="tl-year">Oct 2019 - Jul 2020</div>
+        <div class="tl-title">Research Associate (Design)</div>
+        <div class="tl-org">Future of Finance Initiative, Dvara Research</div>
+        <div class="tl-loc">Mumbai, India</div>
+        <div class="tl-desc">Developed an interactive public markup of India's Personal Data Protection Bill. Analysed Aadhaar-enabled Payment System failures and translated evidence into personas, storyboards and policy-facing insights.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="work">
+      <div class="tl-dot tl-dot-work">I</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-work">Work</span>
+        <div class="tl-year">Aug 2018 - Aug 2019</div>
+        <div class="tl-title">Research Associate</div>
+        <div class="tl-org">Digital Identity Research Initiative, Indian School of Business</div>
+        <div class="tl-loc">Bengaluru, India</div>
+        <div class="tl-desc">Research on digital identity from privacy and security perspectives, with a focus on Aadhaar and user experience in public-service-adjacent systems.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="edu">
+      <div class="tl-dot tl-dot-edu">M</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-edu">Education</span>
+        <div class="tl-year">2017 - 2019</div>
+        <div class="tl-title">MDes, Human Centered Design</div>
+        <div class="tl-org">Srishti Institute of Art, Design and Technology</div>
+        <div class="tl-loc">Bengaluru, India</div>
+        <div class="tl-desc">Interface design, information architecture, user research, usability evaluation, human factors, design research methodologies and service/system design.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="work">
+      <div class="tl-dot tl-dot-work">C</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-work">Work</span>
+        <div class="tl-year">Jul 2016 - Nov 2017</div>
+        <div class="tl-title">Founder</div>
+        <div class="tl-org">Campus Guide: My College Buddy</div>
+        <div class="tl-loc">India</div>
+        <div class="tl-desc">Built a platform for college events and student engagement, connecting students with learning and community opportunities outside the classroom.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="work">
+      <div class="tl-dot tl-dot-work">G</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-work">Work</span>
+        <div class="tl-year">Jun 2015 - Jul 2016</div>
+        <div class="tl-title">Graduate Engineer Trainee</div>
+        <div class="tl-org">Idea Cellular Ltd.</div>
+        <div class="tl-loc">Chennai, India</div>
+        <div class="tl-desc">Radio frequency planning and optimisation to improve network coverage and quality. Supported rollout of 3G mobile services in the Chennai region.</div>
+      </div>
+    </div>
+
+    <div class="tl-item" data-type="edu">
+      <div class="tl-dot tl-dot-edu">B</div>
+      <div class="tl-card">
+        <span class="tl-badge badge-edu">Education</span>
+        <div class="tl-year">2011 - 2015</div>
+        <div class="tl-title">BTech, Electronics and Communication Engineering</div>
+        <div class="tl-org">Vellore Institute of Technology</div>
+        <div class="tl-loc">Vellore, India</div>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function filterTimeline(type) {
+    var items = document.querySelectorAll('.tl-item');
+    var btns = document.querySelectorAll('.filter-btn');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].classList.remove('active');
+    }
+    event.target.classList.add('active');
+    for (var j = 0; j < items.length; j++) {
+      if (type === 'all' || items[j].getAttribute('data-type') === type) {
+        items[j].style.display = '';
+      } else {
+        items[j].style.display = 'none';
+      }
+    }
+  }
+</script>
+
+</body>
+</html>

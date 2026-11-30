@@ -3,6 +3,8 @@
   contents:
     - name: Full Name
       value: Pranjal Jain
+    - name: Location
+      value: Swansea, Wales, United Kingdom
     - name: Languages
       value: English, Hindi
 
@@ -15,6 +17,7 @@
       description:
         - EPSRC Centre for Doctoral Training in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems.
         - Expected thesis submission July 2027.
+        - "Working title: Beyond Search Engines - Mapping the Design Space for Diagnostic Support Tools in Community Electronics Repair Settings."
     - title: MSc, Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems
       institution: Swansea University, Swansea, UK
       year: 2021-2022
@@ -103,4 +106,13 @@
     - "<u>Evidence synthesis:</u> Systematic literature review, Boolean search strategy, evidence synthesis, design-space mapping."
     - "<u>Fieldwork:</u> Observation, shadowing, ethnographic methods, semi-structured interviewing, participatory design, user research."
     - "<u>Analysis:</u> Thematic coding, qualitative analysis, personas, storyboards, scenarios, journey mapping."
-    - "<u>Tools:</u> LaTeX, Python, R, HTML/CSS/JS, Excel, Figma, Adobe XD, Illustrator, Sketch, Miro."
+    - "<u>Tools:</u> LaTeX, Python, R, HTML/CSS/JS, Excel, Figma, Adobe XD, Illustrator, Sketch, Miro, MongoDB."
+
+- title: Community Leadership
+  type: list
+  contents:
+    - Core member, HCI4SouthAsia, 2020-present.
+    - Chapter Chair, Srishti SIGCHI Chapter, 2018-2019.
+    - Outreach chair and volunteer, HCI Professionals Association of India, 2018-2025.
+    - Chapter Director, Startup Grind, 2017-2020.
+    - Reviewer and service roles for IndiaHCI, CHI and CSCW-related venues.
