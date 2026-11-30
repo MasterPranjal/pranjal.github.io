@@ -2,96 +2,105 @@
   type: map
   contents:
     - name: Full Name
-      value: Albert Einstein
-    - name: Date of Birth
-      value: 14th March 1879
+      value: Pranjal Jain
     - name: Languages
-      value: English, German
+      value: English, Hindi
 
 - title: Education
   type: time_table
   contents:
-    - title: PhD
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1905
+    - title: PhD Candidate, Computer Science / Human-Computer Interaction
+      institution: Swansea University, Swansea, UK
+      year: 2023-present
       description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Federal teaching diploma
-      institution: Eidgenössische Technische Hochschule, Zurich, Switzerland
-      year: 1900
+        - EPSRC Centre for Doctoral Training in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems.
+        - Expected thesis submission July 2027.
+    - title: MSc, Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems
+      institution: Swansea University, Swansea, UK
+      year: 2021-2022
       description:
-        - Description 1.
-        - Description 2.
+        - People-first training in data and intelligence driven systems, responsible innovation and human-centred computational research.
+    - title: MDes, Human Centered Design
+      institution: Srishti Institute of Art, Design and Technology, Bengaluru, India
+      year: 2017-2019
+      description:
+        - Interface design, information architecture, user research, usability evaluation, human factors, design research methodologies and service/system design.
+    - title: BTech, Electronics and Communication Engineering
+      institution: Vellore Institute of Technology, Vellore, India
+      year: 2011-2015
 
 - title: Experience
   type: time_table
   contents:
-    - title: Professor of Theoretical Physics
-      institution: Institute for Advanced Study, Princeton University
-      year: 1933 - 1955
+    - title: PhD Researcher
+      institution: Swansea University / EPSRC CDT, Swansea, UK
+      year: 2023-present
       description:
-        - Description 1.
-        - Description 2.
-        - title: Description 3.
-          contents:
-            - Sub-description 1.
-            - Sub-description 2.
-    - title: Visiting Professor
-      institution: California Institute of Technology, Pasadena, California, US
-      year: 1933
+        - Conduct interdisciplinary HCI/CSCW research on community electronics repair, diagnostic support tools, tacit knowledge and repair cafe practice.
+        - Connect fieldwork and systematic literature review evidence to develop implications for repair knowledge sharing, circular economy practice and sustainable technology use.
+        - Present research through PGR talks, posters, supervision meetings and research-community discussions.
+    - title: Design Researcher and Co-founder
+      institution: theUXWhale, New Delhi, India
+      year: 2020-2021
       description:
-        - Description 1.
-        - Description 2.
-
-    - title: Director
-      institution: Kaiser Wilhelm Institute for Physics, Berlin, Germany.
-      year: 1917-1933
-
-    - title: Professor of Theoretical Physics
-      institution: Karl-Ferdinand University, Prague, Czechoslovakia
-      year: 1911 - 1917
+        - Built an interdisciplinary space for research, pedagogy and public engagement around HCI, design, digital systems and social contexts.
+        - Designed and delivered workshops and seminars for diverse audiences and stakeholders.
+        - Developed courses and learning materials on voice assistants, voice user interfaces and online HCI education.
+    - title: Research Associate (Design)
+      institution: Future of Finance Initiative, Dvara Research, Mumbai, India
+      year: 2019-2020
       description:
+        - Developed an interactive public markup of India's Personal Data Protection Bill.
+        - Analysed Aadhaar-enabled Payment System transaction failure categories and translated evidence into personas, storyboards and policy-facing insights.
+        - Mentored policy scholars in design research methods.
+    - title: Research Associate
+      institution: Digital Identity Research Initiative, Indian School of Business, Bengaluru, India
+      year: 2018-2019
+      description:
+        - Conducted research on digital identity from privacy and security perspectives, with a focus on Aadhaar.
+        - Delivered a workshop on privacy concepts and implications in the Global South.
+    - title: Founder
+      institution: Campus Guide - My College Buddy, India
+      year: 2016-2017
+      description:
+        - Built a platform for college events and student engagement.
+    - title: Graduate Engineer Trainee
+      institution: Idea Cellular Ltd., Chennai, India
+      year: 2015-2016
+      description:
+        - Worked in radio frequency planning and optimisation to improve network coverage and quality.
 
-    - title: Associate Professor of Theoretical Physics
-      institution: University of Zurich, Zurich, Switzerland
-      year: 1909 - 1911
-
-- title: Open Source Projects
+- title: Grants and Awards
   type: time_table
   contents:
-    - title: <a href="https://github.com/alshedivat/al-folio">al-folio</a>
-      year: 2015-now
-      description: A beautiful, simple, clean, and responsive Jekyll theme for academics.
-
-- title: Honors and Awards
-  type: time_table
-  contents:
-    - year: 1921
+    - year: 2020
       items:
-        - Nobel Prize in Physics
-        - Matteucci Medal
-    - year: 2029
+        - SIGCHI Development Fund to promote HCI in South Asia, ACM SIGCHI
+    - year: 2019, 2021
       items:
-        - Max Planck Medal
+        - Gary Marsden Student Development Fund, ACM SIGCHI
+    - year: 2017
+      items:
+        - Student Travel Grant, INTERACT
 
 - title: Academic Interests
   type: nested_list
   contents:
-    - title: Topic 1.
+    - title: HCI / CSCW
       items:
-        - Description 1.
-        - Description 2.
-    - title: Topic 2.
+        - Community electronics repair
+        - Tacit knowledge and diagnostic reasoning
+        - Repair cafes and collaborative repair work
+    - title: Responsible Innovation
       items:
-        - Description 1.
-        - Description 2.
+        - Circular economy and e-waste reduction
+        - Net Zero and local repair capacity
+        - Policy-facing research communication
 
-- title: Other Interests
+- title: Methods and Skills
   type: list
   contents:
-    - <u>Hobbies:</u> Hobby 1, Hobby 2, etc.
+    - "<u>Evidence synthesis:</u> Systematic literature review, Boolean search strategy, evidence synthesis, design-space mapping."
+    - "<u>Fieldwork:</u> Observation, shadowing, ethnographic methods, semi-structured interviewing, participatory design, user research."
+    - "<u>Analysis:</u> Thematic coding, qualitative analysis, personas, storyboards, scenarios, journey mapping."
+    - "<u>Tools:</u> LaTeX, Python, R, HTML/CSS/JS, Excel, Figma, Adobe XD, Illustrator, Sketch, Miro."
