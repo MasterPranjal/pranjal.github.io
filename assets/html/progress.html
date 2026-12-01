@@ -1,0 +1,606 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research Progress</title>
+    <style>
+      :root {
+        --bg: #f0f2f7;
+        --surface: #ffffff;
+        --border: #d0d4e2;
+        --text: #1a1d2e;
+        --text-muted: #6b7490;
+        --text-faint: #9ea4ba;
+        --accent: #d4900a;
+        --accent-dim: #f5edd9;
+        --positive: #3d8454;
+        --positive-dim: #e6f3ec;
+        --urgent: #b84e38;
+        --urgent-dim: #f5e4df;
+        --info: #2e5fa3;
+        --info-dim: #e0e8f5;
+        --shadow: 0 1px 3px rgba(26, 29, 46, 0.06);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0d1117;
+          --surface: #161b27;
+          --border: #252a3c;
+          --text: #d4d8e8;
+          --text-muted: #8b92a8;
+          --text-faint: #404660;
+          --accent: #e8a020;
+          --accent-dim: #2a2210;
+          --positive: #5d9b6e;
+          --positive-dim: #0f1f14;
+          --urgent: #c4614a;
+          --urgent-dim: #291510;
+          --info: #5b85cc;
+          --info-dim: #0f1c35;
+          --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0d1117;
+        --surface: #161b27;
+        --border: #252a3c;
+        --text: #d4d8e8;
+        --text-muted: #8b92a8;
+        --text-faint: #404660;
+        --accent: #e8a020;
+        --accent-dim: #2a2210;
+        --positive: #5d9b6e;
+        --positive-dim: #0f1f14;
+        --urgent: #c4614a;
+        --urgent-dim: #291510;
+        --info: #5b85cc;
+        --info-dim: #0f1c35;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.5;
+        padding: 20px 16px 48px;
+        max-width: 860px;
+        margin: 0 auto;
+        -webkit-font-smoothing: antialiased;
+      }
+      h1,
+      h2 {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400;
+      }
+      .mono {
+        font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
+        font-variant-numeric: tabular-nums;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+      }
+      h1 {
+        font-size: 1.9rem;
+      }
+      .sub {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        margin-top: 3px;
+      }
+      .theme-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        border-radius: 8px;
+        padding: 6px 10px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        flex-shrink: 0;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 20px;
+        margin-bottom: 18px;
+        box-shadow: var(--shadow);
+      }
+      .card > h2 {
+        font-size: 1.2rem;
+        margin-bottom: 4px;
+      }
+      .card .cardsub {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+      /* submission banner */
+      .subm {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .ring {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        flex-shrink: 0;
+      }
+      .ring svg {
+        transform: rotate(-90deg);
+      }
+      .ring .mid {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      .ring .mid .big {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .ring .mid .cap {
+        font-size: 0.62rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-top: 2px;
+      }
+      .subm-info {
+        flex: 1;
+        min-width: 200px;
+      }
+      .subm-info .line {
+        display: flex;
+        justify-content: space-between;
+        padding: 6px 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.9rem;
+      }
+      .subm-info .line:last-child {
+        border-bottom: none;
+      }
+      .subm-info .k {
+        color: var(--text-muted);
+      }
+      /* progress bars */
+      .bar-row {
+        margin-bottom: 15px;
+      }
+      .bar-row:last-child {
+        margin-bottom: 0;
+      }
+      .bar-head {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.88rem;
+        margin-bottom: 5px;
+      }
+      .bar-head .pct {
+        color: var(--text-muted);
+      }
+      .track {
+        height: 9px;
+        background: var(--border);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .fill {
+        height: 100%;
+        border-radius: 6px;
+        transition: width 0.4s ease;
+      }
+      .range {
+        width: 100%;
+        margin-top: 7px;
+        accent-color: var(--accent);
+      }
+      /* activity log toggle */
+      .toggle {
+        display: inline-flex;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        padding: 3px;
+        margin-bottom: 14px;
+      }
+      .toggle button {
+        border: none;
+        background: transparent;
+        color: var(--text-muted);
+        padding: 5px 14px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.82rem;
+      }
+      .toggle button.on {
+        background: var(--surface);
+        color: var(--text);
+        box-shadow: var(--shadow);
+        font-weight: 600;
+      }
+      .metric-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+      @media (max-width: 520px) {
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .metric {
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+      .metric .mv {
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1;
+      }
+      .metric .ml {
+        font-size: 0.72rem;
+        color: var(--text-muted);
+        margin-top: 4px;
+      }
+      .metric .range {
+        margin-top: 10px;
+      }
+      /* milestones */
+      .mstone {
+        display: flex;
+        gap: 14px;
+        padding: 12px 0;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+      }
+      .mstone:last-child {
+        border-bottom: none;
+      }
+      .mdot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        flex-shrink: 0;
+        margin-top: 3px;
+      }
+      .mstone.done .mdot {
+        background: var(--positive);
+        border-color: var(--positive);
+      }
+      .mstone.active .mdot {
+        border-color: var(--accent);
+        background: var(--accent);
+      }
+      .mstone .mwhen {
+        font-size: 0.72rem;
+        color: var(--text-faint);
+        font-family: "JetBrains Mono", monospace;
+      }
+      .mstone .mtitle {
+        font-size: 0.92rem;
+      }
+      .mstone.done .mtitle {
+        color: var(--text-faint);
+        text-decoration: line-through;
+      }
+      textarea {
+        width: 100%;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 12px;
+        font-family: inherit;
+        font-size: 0.92rem;
+        resize: vertical;
+        min-height: 80px;
+      }
+      textarea:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+      .foot {
+        text-align: center;
+        color: var(--text-faint);
+        font-size: 0.72rem;
+        margin-top: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Research Progress</h1>
+        <div class="sub">Weekly and monthly view of the PhD. Drag sliders to update; saved in this browser.</div>
+      </div>
+      <button class="theme-btn" id="themeBtn">theme</button>
+    </header>
+
+    <div class="card">
+      <h2>Submission</h2>
+      <div class="cardsub">Thesis due July 2027.</div>
+      <div class="subm">
+        <div class="ring">
+          <svg width="120" height="120">
+            <circle cx="60" cy="60" r="52" fill="none" stroke="var(--border)" stroke-width="10" />
+            <circle id="ringFill" cx="60" cy="60" r="52" fill="none" stroke="var(--accent)" stroke-width="10" stroke-linecap="round" />
+          </svg>
+          <div class="mid">
+            <div class="big mono" id="ringPct">-</div>
+            <div class="cap">elapsed</div>
+          </div>
+        </div>
+        <div class="subm-info">
+          <div class="line"><span class="k">Started</span><span class="mono">Oct 2023</span></div>
+          <div class="line"><span class="k">Due</span><span class="mono">Jul 2027</span></div>
+          <div class="line"><span class="k">Days remaining</span><span class="mono" id="daysLeft">-</span></div>
+          <div class="line"><span class="k">Months remaining</span><span class="mono" id="moLeft">-</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Thesis chapters</h2>
+      <div class="cardsub">Rough completeness of each chapter. Drag to update.</div>
+      <div id="chapters"></div>
+    </div>
+
+    <div class="card">
+      <h2>Research activity</h2>
+      <div class="cardsub">Where the core work stands.</div>
+      <div id="activity"></div>
+    </div>
+
+    <div class="card">
+      <h2>This period</h2>
+      <div class="cardsub">Log sessions for the week or the month.</div>
+      <div class="toggle" id="periodToggle">
+        <button data-p="week" class="on">This week</button>
+        <button data-p="month">This month</button>
+      </div>
+      <div class="metric-grid" id="metrics"></div>
+    </div>
+
+    <div class="card">
+      <h2>Milestones</h2>
+      <div class="cardsub">Tap to mark done. The amber ring is what is live now.</div>
+      <div id="milestones"></div>
+    </div>
+
+    <div class="card">
+      <h2>Monthly review</h2>
+      <div class="cardsub">What progressed, what is stuck, what is next.</div>
+      <textarea id="review" placeholder="This month..."></textarea>
+    </div>
+
+    <div class="foot">Saved in this browser only. Research Progress - Pranjal Jain</div>
+
+    <script>
+      var START = new Date("2023-10-01");
+      var DUE = new Date("2027-07-31");
+      var KEY = "pj-progress-v1";
+      var CHAPTERS = [
+        { id: "intro", name: "Introduction", color: "var(--info)" },
+        { id: "litrev", name: "Literature review", color: "var(--info)" },
+        { id: "method", name: "Methodology", color: "var(--accent)" },
+        { id: "study1", name: "Study 1 - repair cafes", color: "var(--accent)" },
+        { id: "study2", name: "Study 2 - diagnostic tools", color: "var(--accent)" },
+        { id: "disc", name: "Discussion", color: "var(--positive)" },
+        { id: "concl", name: "Conclusion", color: "var(--positive)" },
+      ];
+      var ACTIVITY = [
+        { id: "fieldwork", name: "Fieldwork / data collection", color: "var(--urgent)" },
+        { id: "analysis", name: "Analysis & coding", color: "var(--accent)" },
+        { id: "writing", name: "Writing", color: "var(--positive)" },
+        { id: "pubs", name: "Publications submitted", color: "var(--info)" },
+      ];
+      var METRICS = [
+        { id: "writeSessions", label: "Writing sessions", max: 14 },
+        { id: "wordsK", label: "Words written (k)", max: 20 },
+        { id: "papersRead", label: "Papers read", max: 30 },
+      ];
+      var MILESTONES = [
+        { id: "confirm", when: "2024", title: "Confirmation / upgrade viva" },
+        { id: "ethics", when: "2024", title: "Ethics approval for fieldwork" },
+        { id: "fieldA", when: "2025", title: "Repair cafe fieldwork complete" },
+        { id: "paper1", when: "2025", title: "First paper accepted (ECSCW)" },
+        { id: "fieldB", when: "2026", title: "Diagnostic tools study complete" },
+        { id: "draft", when: "2026", title: "Full first draft of thesis" },
+        { id: "revise", when: "2027", title: "Revisions & supervisor sign-off" },
+        { id: "submit", when: "Jul 2027", title: "Submit thesis" },
+        { id: "viva", when: "2027", title: "Viva voce" },
+      ];
+
+      function load() {
+        try {
+          return JSON.parse(localStorage.getItem(KEY)) || {};
+        } catch (e) {
+          return {};
+        }
+      }
+      function save() {
+        try {
+          localStorage.setItem(KEY, JSON.stringify(s));
+        } catch (e) {}
+      }
+      var s = load();
+      s.ch = s.ch || {};
+      s.act = s.act || {};
+      s.week = s.week || {};
+      s.month = s.month || {};
+      s.ms = s.ms || {};
+      if (s.review == null) s.review = "";
+
+      // theme
+      if (s.theme) document.documentElement.setAttribute("data-theme", s.theme);
+      document.getElementById("themeBtn").onclick = function () {
+        var cur = document.documentElement.getAttribute("data-theme");
+        var isDark = cur === "dark" || (!cur && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        s.theme = isDark ? "light" : "dark";
+        document.documentElement.setAttribute("data-theme", s.theme);
+        save();
+      };
+
+      // submission ring
+      var elapsed = Math.min(1, Math.max(0, (new Date() - START) / (DUE - START)));
+      var pct = Math.round(elapsed * 100);
+      var C = 2 * Math.PI * 52;
+      var rf = document.getElementById("ringFill");
+      rf.setAttribute("stroke-dasharray", C);
+      rf.setAttribute("stroke-dashoffset", C * (1 - elapsed));
+      document.getElementById("ringPct").textContent = pct + "%";
+      var dleft = Math.ceil((DUE - new Date()) / 864e5);
+      document.getElementById("daysLeft").textContent = dleft;
+      document.getElementById("moLeft").textContent = Math.round(dleft / 30.4);
+
+      function barRow(container, item, store) {
+        var val = store[item.id] != null ? store[item.id] : 0;
+        var row = document.createElement("div");
+        row.className = "bar-row";
+        row.innerHTML =
+          '<div class="bar-head"><span>' +
+          item.name +
+          '</span><span class="pct mono">' +
+          val +
+          '%</span></div><div class="track"><div class="fill" style="width:' +
+          val +
+          "%;background:" +
+          item.color +
+          '"></div></div><input type="range" class="range" min="0" max="100" step="5" value="' +
+          val +
+          '">';
+        var slider = row.querySelector(".range");
+        var fill = row.querySelector(".fill");
+        var pctEl = row.querySelector(".pct");
+        slider.oninput = function () {
+          store[item.id] = +slider.value;
+          fill.style.width = slider.value + "%";
+          pctEl.textContent = slider.value + "%";
+          save();
+        };
+        container.appendChild(row);
+      }
+
+      var chEl = document.getElementById("chapters");
+      CHAPTERS.forEach(function (c) {
+        barRow(chEl, c, s.ch);
+      });
+      var actEl = document.getElementById("activity");
+      ACTIVITY.forEach(function (a) {
+        barRow(actEl, a, s.act);
+      });
+
+      // metrics (week/month)
+      var period = "week";
+      function renderMetrics() {
+        var store = period === "week" ? s.week : s.month;
+        var grid = document.getElementById("metrics");
+        grid.innerHTML = "";
+        METRICS.forEach(function (m) {
+          var val = store[m.id] != null ? store[m.id] : 0;
+          var el = document.createElement("div");
+          el.className = "metric";
+          el.innerHTML =
+            '<div class="mv mono">' +
+            val +
+            '</div><div class="ml">' +
+            m.label +
+            '</div><input type="range" class="range" min="0" max="' +
+            m.max +
+            '" value="' +
+            val +
+            '">';
+          var slider = el.querySelector(".range");
+          var mv = el.querySelector(".mv");
+          slider.oninput = function () {
+            store[m.id] = +slider.value;
+            mv.textContent = slider.value;
+            save();
+          };
+          grid.appendChild(el);
+        });
+      }
+      renderMetrics();
+      var tog = document.getElementById("periodToggle");
+      tog.querySelectorAll("button").forEach(function (btn) {
+        btn.onclick = function () {
+          period = btn.getAttribute("data-p");
+          tog.querySelectorAll("button").forEach(function (b) {
+            b.classList.toggle("on", b === btn);
+          });
+          renderMetrics();
+        };
+      });
+
+      // milestones
+      var msEl = document.getElementById("milestones");
+      var firstUndone = MILESTONES.findIndex(function (m) {
+        return !s.ms[m.id];
+      });
+      MILESTONES.forEach(function (m, i) {
+        var done = !!s.ms[m.id];
+        var row = document.createElement("div");
+        row.className = "mstone" + (done ? " done" : i === firstUndone ? " active" : "");
+        row.innerHTML = '<div class="mdot"></div><div><div class="mwhen">' + m.when + '</div><div class="mtitle">' + m.title + "</div></div>";
+        row.onclick = function () {
+          s.ms[m.id] = !s.ms[m.id];
+          save();
+          rebuildMilestones();
+        };
+        msEl.appendChild(row);
+      });
+      function rebuildMilestones() {
+        msEl.innerHTML = "";
+        var fu = MILESTONES.findIndex(function (m) {
+          return !s.ms[m.id];
+        });
+        MILESTONES.forEach(function (m, i) {
+          var done = !!s.ms[m.id];
+          var row = document.createElement("div");
+          row.className = "mstone" + (done ? " done" : i === fu ? " active" : "");
+          row.innerHTML = '<div class="mdot"></div><div><div class="mwhen">' + m.when + '</div><div class="mtitle">' + m.title + "</div></div>";
+          row.onclick = function () {
+            s.ms[m.id] = !s.ms[m.id];
+            save();
+            rebuildMilestones();
+          };
+          msEl.appendChild(row);
+        });
+      }
+
+      // review
+      var rv = document.getElementById("review");
+      rv.value = s.review;
+      rv.oninput = function () {
+        s.review = rv.value;
+        save();
+      };
+
+      save();
+    </script>
+  </body>
+</html>
