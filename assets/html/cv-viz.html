@@ -1,285 +1,171 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Career Streams</title>
-    <style>
-      * {
-        margin: 0;
-        padding: 0;
-        box-sizing: border-box;
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Streams</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:transparent;color:#1a1d2e}
+@media(prefers-color-scheme:dark){body{color:#d4d8e8}}
+.viz{width:100%;overflow-x:auto;padding:8px 0}
+svg{display:block;width:100%;height:auto}
+.lane-label{font-size:11px;font-weight:600;fill:currentColor;text-anchor:end}
+.year-label{font-size:10px;fill:#9ea4ba;text-anchor:middle;font-family:monospace}
+.year-line{stroke:#e0e3ed;stroke-width:0.5}
+@media(prefers-color-scheme:dark){.year-line{stroke:#252a3c}.year-label{fill:#404660}}
+.block{rx:3;ry:3;opacity:0.85;cursor:default}
+.block:hover{opacity:1}
+.block-label{font-size:8.5px;fill:#fff;font-weight:500;pointer-events:none}
+.tip{font-size:9px;fill:currentColor;font-weight:400;pointer-events:none;opacity:0}
+.block:hover+.tip{opacity:1}
+</style>
+</head>
+<body>
+<div class="viz" id="viz"></div>
+<script>
+var LANES = [
+  {id:'research', label:'Research', color:'#B84E38'},
+  {id:'design', label:'Design & HCI', color:'#D4900A'},
+  {id:'community', label:'Community', color:'#3D8454'},
+  {id:'policy', label:'Policy & Impact', color:'#2E5FA3'},
+  {id:'teaching', label:'Teaching & Training', color:'#7A6B28'},
+  {id:'org', label:'Org Leadership', color:'#0D9488'}
+];
+
+var BLOCKS = [
+  // Research
+  {lane:'research', start:2011, end:2015, label:'BTech ECE', sub:'VIT Vellore'},
+  {lane:'research', start:2017, end:2019, label:'MDes HCD', sub:'Srishti Bengaluru'},
+  {lane:'research', start:2018, end:2019, label:'Digital Identity', sub:'ISB Bengaluru'},
+  {lane:'research', start:2019, end:2020, label:'Dvara Research', sub:'Finance & Aadhaar, Mumbai'},
+  {lane:'research', start:2021, end:2022, label:'MSc CDT', sub:'Swansea - Eye tracking'},
+  {lane:'research', start:2023, end:2027, label:'PhD: Tacit knowledge in repair', sub:'Swansea - EPSRC CDT / BT Labs'},
+
+  // Design & HCI
+  {lane:'design', start:2017, end:2019, label:'Interface & Service Design', sub:'MDes HCD'},
+  {lane:'design', start:2019, end:2020, label:'PDP Bill Markup', sub:'Dvara - policy design'},
+  {lane:'design', start:2020, end:2025, label:'theUXWhale', sub:'Co-founder - HCI education'},
+  {lane:'design', start:2023, end:2027, label:'Co-design with repair communities', sub:'PhD fieldwork & prototyping'},
+
+  // Community
+  {lane:'community', start:2011, end:2026, label:'Art of Living volunteer', sub:'Volunteer for Peace'},
+  {lane:'community', start:2016, end:2017, label:'Campus Guide', sub:'Founder - student platform'},
+  {lane:'community', start:2024, end:2026, label:'Repair cafe fieldwork', sub:'Bristol & Swansea'},
+  {lane:'community', start:2026, end:2027, label:'LSW EDI Advisory', sub:'Learned Society of Wales'},
+
+  // Policy & Impact
+  {lane:'policy', start:2018, end:2019, label:'Privacy in Global South', sub:'ISB workshop'},
+  {lane:'policy', start:2019, end:2020, label:'Aadhaar policy insights', sub:'Dvara Research'},
+  {lane:'policy', start:2024, end:2026, label:"Don't Bin It, Fix It!", sub:'Public engagement event'},
+  {lane:'policy', start:2026, end:2027, label:'Senedd & policy comms', sub:'Evidence exchange training'},
+
+  // Teaching & Training
+  {lane:'teaching', start:2020, end:2021, label:'What is HCI? Lectures', sub:'theUXWhale online'},
+  {lane:'teaching', start:2021, end:2021.5, label:'VUI Design Workshop', sub:'theUXWhale'},
+  {lane:'teaching', start:2022, end:2022.5, label:'Oxford ML Summer School', sub:'University of Oxford'},
+  {lane:'teaching', start:2024, end:2024.5, label:'Citizen Science Summer School', sub:'ECSA'},
+  {lane:'teaching', start:2026, end:2026.5, label:'AgilePM Practitioner', sub:'APMG certified'},
+
+  // Org Leadership
+  {lane:'org', start:2017, end:2020, label:'Startup Grind', sub:'Chapter Director'},
+  {lane:'org', start:2018, end:2019, label:'Srishti SIGCHI Chapter', sub:'Founding Chair - first in India'},
+  {lane:'org', start:2018, end:2025, label:'HCIPA', sub:'Outreach chair'},
+  {lane:'org', start:2020, end:2025, label:'SIGCHI Web Team + HCI4SA', sub:'ACM SIGCHI'},
+  {lane:'org', start:2020, end:2025, label:'INLACE', sub:'Managing Partner'},
+  {lane:'org', start:2023, end:2026, label:'IEEE Swansea', sub:'Student Branch Chair'}
+];
+
+var MIN_YEAR = 2011;
+var MAX_YEAR = 2027;
+var LANE_H = 50;
+var LANE_GAP = 6;
+var LEFT_MARGIN = 100;
+var RIGHT_MARGIN = 16;
+var TOP_MARGIN = 24;
+var BOT_MARGIN = 24;
+var TOTAL_YEARS = MAX_YEAR - MIN_YEAR;
+
+var svgW = 800;
+var chartW = svgW - LEFT_MARGIN - RIGHT_MARGIN;
+var svgH = TOP_MARGIN + LANES.length * (LANE_H + LANE_GAP) + BOT_MARGIN;
+
+function yearX(y) {
+  return LEFT_MARGIN + ((y - MIN_YEAR) / TOTAL_YEARS) * chartW;
+}
+
+var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + svgW + ' ' + svgH + '">';
+
+// Year gridlines and labels
+for (var y = MIN_YEAR; y <= MAX_YEAR; y++) {
+  var x = yearX(y);
+  svg += '<line class="year-line" x1="' + x + '" y1="' + TOP_MARGIN + '" x2="' + x + '" y2="' + (svgH - BOT_MARGIN) + '"/>';
+  svg += '<text class="year-label" x="' + x + '" y="' + (TOP_MARGIN - 6) + '">' + y + '</text>';
+}
+
+// Now marker
+var nowX = yearX(2026 + 11/12);
+svg += '<line x1="' + nowX + '" y1="' + TOP_MARGIN + '" x2="' + nowX + '" y2="' + (svgH - BOT_MARGIN) + '" stroke="#B84E38" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>';
+svg += '<text x="' + nowX + '" y="' + (svgH - BOT_MARGIN + 14) + '" style="font-size:9px;fill:#B84E38;text-anchor:middle;font-family:monospace;font-weight:600">now</text>';
+
+// Lanes
+LANES.forEach(function(lane, i) {
+  var laneY = TOP_MARGIN + i * (LANE_H + LANE_GAP);
+
+  // Lane label
+  svg += '<text class="lane-label" x="' + (LEFT_MARGIN - 8) + '" y="' + (laneY + LANE_H / 2 + 4) + '">' + lane.label + '</text>';
+
+  // Lane background
+  svg += '<rect x="' + LEFT_MARGIN + '" y="' + laneY + '" width="' + chartW + '" height="' + LANE_H + '" fill="' + lane.color + '" opacity="0.04" rx="2"/>';
+
+  // Blocks in this lane
+  var laneBlocks = BLOCKS.filter(function(b) { return b.lane === lane.id; });
+
+  // Stack overlapping blocks
+  var rows = [];
+  laneBlocks.sort(function(a, b) { return a.start - b.start; });
+  laneBlocks.forEach(function(block) {
+    var placed = false;
+    for (var r = 0; r < rows.length; r++) {
+      var last = rows[r][rows[r].length - 1];
+      if (block.start >= last.end) {
+        rows[r].push(block);
+        block._row = r;
+        placed = true;
+        break;
       }
-      body {
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: transparent;
-        color: #1a1d2e;
-      }
-      @media (prefers-color-scheme: dark) {
-        body {
-          color: #d4d8e8;
-        }
-      }
-      .viz {
-        width: 100%;
-        overflow-x: auto;
-        padding: 8px 0;
-      }
-      svg {
-        display: block;
-        width: 100%;
-        height: auto;
-      }
-      .lane-label {
-        font-size: 11px;
-        font-weight: 600;
-        fill: currentColor;
-        text-anchor: end;
-      }
-      .year-label {
-        font-size: 10px;
-        fill: #9ea4ba;
-        text-anchor: middle;
-        font-family: monospace;
-      }
-      .year-line {
-        stroke: #e0e3ed;
-        stroke-width: 0.5;
-      }
-      @media (prefers-color-scheme: dark) {
-        .year-line {
-          stroke: #252a3c;
-        }
-        .year-label {
-          fill: #404660;
-        }
-      }
-      .block {
-        rx: 3;
-        ry: 3;
-        opacity: 0.85;
-        cursor: default;
-      }
-      .block:hover {
-        opacity: 1;
-      }
-      .block-label {
-        font-size: 8.5px;
-        fill: #fff;
-        font-weight: 500;
-        pointer-events: none;
-      }
-      .tip {
-        font-size: 9px;
-        fill: currentColor;
-        font-weight: 400;
-        pointer-events: none;
-        opacity: 0;
-      }
-      .block:hover + .tip {
-        opacity: 1;
-      }
-    </style>
-  </head>
-  <body>
-    <div class="viz" id="viz"></div>
-    <script>
-      var LANES = [
-        { id: "research", label: "Research", color: "#B84E38" },
-        { id: "design", label: "Design & HCI", color: "#D4900A" },
-        { id: "community", label: "Community", color: "#3D8454" },
-        { id: "policy", label: "Policy & Impact", color: "#2E5FA3" },
-        { id: "teaching", label: "Teaching & Training", color: "#7A6B28" },
-        { id: "org", label: "Org Leadership", color: "#0D9488" },
-      ];
+    }
+    if (!placed) {
+      block._row = rows.length;
+      rows.push([block]);
+    }
+  });
 
-      var BLOCKS = [
-        // Research
-        { lane: "research", start: 2011, end: 2015, label: "BTech ECE", sub: "VIT Vellore" },
-        { lane: "research", start: 2017, end: 2019, label: "MDes HCD", sub: "Srishti Bengaluru" },
-        { lane: "research", start: 2018, end: 2019, label: "Digital Identity", sub: "ISB Bengaluru" },
-        { lane: "research", start: 2019, end: 2020, label: "Dvara Research", sub: "Finance & Aadhaar, Mumbai" },
-        { lane: "research", start: 2021, end: 2022, label: "MSc CDT", sub: "Swansea - Eye tracking" },
-        { lane: "research", start: 2023, end: 2027, label: "PhD: Tacit knowledge in repair", sub: "Swansea - EPSRC CDT / BT Labs" },
+  var rowCount = Math.max(rows.length, 1);
+  var blockH = Math.min(18, (LANE_H - 4) / rowCount - 2);
 
-        // Design & HCI
-        { lane: "design", start: 2017, end: 2019, label: "Interface & Service Design", sub: "MDes HCD" },
-        { lane: "design", start: 2019, end: 2020, label: "PDP Bill Markup", sub: "Dvara - policy design" },
-        { lane: "design", start: 2020, end: 2025, label: "theUXWhale", sub: "Co-founder - HCI education" },
-        { lane: "design", start: 2023, end: 2027, label: "Co-design with repair communities", sub: "PhD fieldwork & prototyping" },
+  laneBlocks.forEach(function(block) {
+    var x1 = yearX(block.start);
+    var x2 = yearX(Math.min(block.end, MAX_YEAR));
+    var w = Math.max(x2 - x1, 8);
+    var rowY = laneY + 2 + block._row * (blockH + 2);
 
-        // Community
-        { lane: "community", start: 2011, end: 2026, label: "Art of Living volunteer", sub: "Volunteer for Peace" },
-        { lane: "community", start: 2016, end: 2017, label: "Campus Guide", sub: "Founder - student platform" },
-        { lane: "community", start: 2024, end: 2026, label: "Repair cafe fieldwork", sub: "Bristol & Swansea" },
-        { lane: "community", start: 2026, end: 2027, label: "LSW EDI Advisory", sub: "Learned Society of Wales" },
+    svg += '<rect class="block" x="' + x1 + '" y="' + rowY + '" width="' + w + '" height="' + blockH + '" fill="' + lane.color + '"><title>' + block.label + (block.sub ? ' - ' + block.sub : '') + '</title></rect>';
 
-        // Policy & Impact
-        { lane: "policy", start: 2018, end: 2019, label: "Privacy in Global South", sub: "ISB workshop" },
-        { lane: "policy", start: 2019, end: 2020, label: "Aadhaar policy insights", sub: "Dvara Research" },
-        { lane: "policy", start: 2024, end: 2026, label: "Don't Bin It, Fix It!", sub: "Public engagement event" },
-        { lane: "policy", start: 2026, end: 2027, label: "Senedd & policy comms", sub: "Evidence exchange training" },
+    // Label if block is wide enough
+    if (w > 50) {
+      var fontSize = Math.min(8.5, blockH - 4);
+      svg += '<text class="block-label" x="' + (x1 + 4) + '" y="' + (rowY + blockH / 2 + fontSize / 3) + '" style="font-size:' + fontSize + 'px" clip-path="url(#clip-' + block.lane + '-' + block._row + ')">';
+      // Truncate label to fit
+      var maxChars = Math.floor(w / 5);
+      var txt = block.label.length > maxChars ? block.label.substring(0, maxChars - 1) + '...' : block.label;
+      svg += txt + '</text>';
+    }
+  });
+});
 
-        // Teaching & Training
-        { lane: "teaching", start: 2020, end: 2021, label: "What is HCI? Lectures", sub: "theUXWhale online" },
-        { lane: "teaching", start: 2021, end: 2021.5, label: "VUI Design Workshop", sub: "theUXWhale" },
-        { lane: "teaching", start: 2022, end: 2022.5, label: "Oxford ML Summer School", sub: "University of Oxford" },
-        { lane: "teaching", start: 2024, end: 2024.5, label: "Citizen Science Summer School", sub: "ECSA" },
-        { lane: "teaching", start: 2026, end: 2026.5, label: "AgilePM Practitioner", sub: "APMG certified" },
-
-        // Org Leadership
-        { lane: "org", start: 2017, end: 2020, label: "Startup Grind", sub: "Chapter Director" },
-        { lane: "org", start: 2018, end: 2019, label: "Srishti SIGCHI Chapter", sub: "Founding Chair - first in India" },
-        { lane: "org", start: 2018, end: 2025, label: "HCIPA", sub: "Outreach chair" },
-        { lane: "org", start: 2020, end: 2025, label: "SIGCHI Web Team + HCI4SA", sub: "ACM SIGCHI" },
-        { lane: "org", start: 2020, end: 2025, label: "INLACE", sub: "Managing Partner" },
-        { lane: "org", start: 2023, end: 2026, label: "IEEE Swansea", sub: "Student Branch Chair" },
-      ];
-
-      var MIN_YEAR = 2011;
-      var MAX_YEAR = 2027;
-      var LANE_H = 50;
-      var LANE_GAP = 6;
-      var LEFT_MARGIN = 100;
-      var RIGHT_MARGIN = 16;
-      var TOP_MARGIN = 24;
-      var BOT_MARGIN = 24;
-      var TOTAL_YEARS = MAX_YEAR - MIN_YEAR;
-
-      var svgW = 800;
-      var chartW = svgW - LEFT_MARGIN - RIGHT_MARGIN;
-      var svgH = TOP_MARGIN + LANES.length * (LANE_H + LANE_GAP) + BOT_MARGIN;
-
-      function yearX(y) {
-        return LEFT_MARGIN + ((y - MIN_YEAR) / TOTAL_YEARS) * chartW;
-      }
-
-      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + svgW + " " + svgH + '">';
-
-      // Year gridlines and labels
-      for (var y = MIN_YEAR; y <= MAX_YEAR; y++) {
-        var x = yearX(y);
-        svg += '<line class="year-line" x1="' + x + '" y1="' + TOP_MARGIN + '" x2="' + x + '" y2="' + (svgH - BOT_MARGIN) + '"/>';
-        svg += '<text class="year-label" x="' + x + '" y="' + (TOP_MARGIN - 6) + '">' + y + "</text>";
-      }
-
-      // Now marker
-      var nowX = yearX(2026 + 11 / 12);
-      svg +=
-        '<line x1="' +
-        nowX +
-        '" y1="' +
-        TOP_MARGIN +
-        '" x2="' +
-        nowX +
-        '" y2="' +
-        (svgH - BOT_MARGIN) +
-        '" stroke="#B84E38" stroke-width="1" stroke-dasharray="3,3" opacity="0.6"/>';
-      svg +=
-        '<text x="' +
-        nowX +
-        '" y="' +
-        (svgH - BOT_MARGIN + 14) +
-        '" style="font-size:9px;fill:#B84E38;text-anchor:middle;font-family:monospace;font-weight:600">now</text>';
-
-      // Lanes
-      LANES.forEach(function (lane, i) {
-        var laneY = TOP_MARGIN + i * (LANE_H + LANE_GAP);
-
-        // Lane label
-        svg += '<text class="lane-label" x="' + (LEFT_MARGIN - 8) + '" y="' + (laneY + LANE_H / 2 + 4) + '">' + lane.label + "</text>";
-
-        // Lane background
-        svg +=
-          '<rect x="' +
-          LEFT_MARGIN +
-          '" y="' +
-          laneY +
-          '" width="' +
-          chartW +
-          '" height="' +
-          LANE_H +
-          '" fill="' +
-          lane.color +
-          '" opacity="0.04" rx="2"/>';
-
-        // Blocks in this lane
-        var laneBlocks = BLOCKS.filter(function (b) {
-          return b.lane === lane.id;
-        });
-
-        // Stack overlapping blocks
-        var rows = [];
-        laneBlocks.sort(function (a, b) {
-          return a.start - b.start;
-        });
-        laneBlocks.forEach(function (block) {
-          var placed = false;
-          for (var r = 0; r < rows.length; r++) {
-            var last = rows[r][rows[r].length - 1];
-            if (block.start >= last.end) {
-              rows[r].push(block);
-              block._row = r;
-              placed = true;
-              break;
-            }
-          }
-          if (!placed) {
-            block._row = rows.length;
-            rows.push([block]);
-          }
-        });
-
-        var rowCount = Math.max(rows.length, 1);
-        var blockH = Math.min(18, (LANE_H - 4) / rowCount - 2);
-
-        laneBlocks.forEach(function (block) {
-          var x1 = yearX(block.start);
-          var x2 = yearX(Math.min(block.end, MAX_YEAR));
-          var w = Math.max(x2 - x1, 8);
-          var rowY = laneY + 2 + block._row * (blockH + 2);
-
-          svg +=
-            '<rect class="block" x="' +
-            x1 +
-            '" y="' +
-            rowY +
-            '" width="' +
-            w +
-            '" height="' +
-            blockH +
-            '" fill="' +
-            lane.color +
-            '"><title>' +
-            block.label +
-            (block.sub ? " - " + block.sub : "") +
-            "</title></rect>";
-
-          // Label if block is wide enough
-          if (w > 50) {
-            var fontSize = Math.min(8.5, blockH - 4);
-            svg +=
-              '<text class="block-label" x="' +
-              (x1 + 4) +
-              '" y="' +
-              (rowY + blockH / 2 + fontSize / 3) +
-              '" style="font-size:' +
-              fontSize +
-              'px" clip-path="url(#clip-' +
-              block.lane +
-              "-" +
-              block._row +
-              ')">';
-            // Truncate label to fit
-            var maxChars = Math.floor(w / 5);
-            var txt = block.label.length > maxChars ? block.label.substring(0, maxChars - 1) + "..." : block.label;
-            svg += txt + "</text>";
-          }
-        });
-      });
-
-      svg += "</svg>";
-      document.getElementById("viz").innerHTML = svg;
-    </script>
-  </body>
+svg += '</svg>';
+document.getElementById('viz').innerHTML = svg;
+</script>
+</body>
 </html>
