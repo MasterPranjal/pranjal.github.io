@@ -60,10 +60,17 @@ ninja.data = [{
           },
         },{id: "nav-people",
           title: "people",
-          description: "members of the lab or group",
+          description: "Colleagues and collaborators I have worked with professionally and closely.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/pranjal.github.io/people/";
+          },
+        },{id: "nav-dashboard",
+          title: "dashboard",
+          description: "Interactive journey tracker for my PhD and professional development.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pranjal.github.io/dashboard/";
           },
         },{id: "nav-dashboard",
           title: "dashboard",
