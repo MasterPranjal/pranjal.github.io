@@ -11,8 +11,9 @@ profiles:
     content: about_julian_hough.md
     image_circular: true
     more_info: >
-      <p>PhD Supervisor</p>
-      <p>Computational Foundry, Swansea University</p>
+      <p>Current PhD Supervisor</p>
+      <p>Associate Professor in HCI</p>
+      <p>FIT Lab, Computational Foundry, Swansea University</p>
   - align: left
     content: about_simon_robinson.md
     image_circular: true
