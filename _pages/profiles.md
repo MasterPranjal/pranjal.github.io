@@ -4,7 +4,7 @@ permalink: /people/
 title: people
 description: Colleagues and collaborators I have worked with professionally and closely.
 nav: true
-nav_order: 7
+nav_order: 6
 
 profiles:
   - align: right

@@ -285,7 +285,6 @@ enable_project_categories: true
 enable_medium_zoom: true
 enable_progressbar: true
 enable_video_embedding: false
-
 # JSON resume disabled - CV page uses _data/cv.yml instead
 # jekyll_get_json:
 #   - data: resume

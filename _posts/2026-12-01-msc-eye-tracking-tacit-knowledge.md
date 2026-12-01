@@ -46,9 +46,10 @@ The CDT programme at Swansea gave me the space to develop this question. The MSc
 
 ---
 
-*This post is a reflection on work completed during the MSc in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems at Swansea University, 2021-2022. The project was supported by the EPSRC CDT and BT Labs.*
+_This post is a reflection on work completed during the MSc in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems at Swansea University, 2021-2022. The project was supported by the EPSRC CDT and BT Labs._
 
 **Links:**
+
 - [Project page on Swansea CDT site](https://www.swansea.ac.uk/computational-foundry/epsrc-centre-for-doctoral-training/msc-projects/pranjal-jain/)
 - [EPSRC Centre for Doctoral Training](https://www.swansea.ac.uk/computational-foundry/epsrc-centre-for-doctoral-training/)
 - [Computational Foundry](https://www.swansea.ac.uk/computational-foundry/)

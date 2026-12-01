@@ -21,16 +21,16 @@ I am building this site to do a few things:
 
 ## Site structure
 
-| Page | What it does |
-|------|-------------|
-| **About** (`/`) | Landing page with bio, selected papers and news |
-| **Publications** (`/publications/`) | Full list of papers, auto-generated from BibTeX |
-| **CV** (`/cv/`) | Academic CV - education, experience, grants, service |
-| **Journey** (`/journey/`) | Interactive SVG map and timeline of education and work across India and the UK |
-| **Dashboard** (`/progress/`) | PhD progress tracker with milestones, submission targets and reading lists |
-| **Blog** (`/blog/`) | Writing (when I get round to it) |
-| **Projects** (`/projects/`) | Research and side projects |
-| **Repositories** (`/repositories/`) | GitHub activity |
+| Page                                | What it does                                                                   |
+| ----------------------------------- | ------------------------------------------------------------------------------ |
+| **About** (`/`)                     | Landing page with bio, selected papers and news                                |
+| **Publications** (`/publications/`) | Full list of papers, auto-generated from BibTeX                                |
+| **CV** (`/cv/`)                     | Academic CV - education, experience, grants, service                           |
+| **Journey** (`/journey/`)           | Interactive SVG map and timeline of education and work across India and the UK |
+| **Dashboard** (`/progress/`)        | PhD progress tracker with milestones, submission targets and reading lists     |
+| **Blog** (`/blog/`)                 | Writing (when I get round to it)                                               |
+| **Projects** (`/projects/`)         | Research and side projects                                                     |
+| **Repositories** (`/repositories/`) | GitHub activity                                                                |
 
 ---
 

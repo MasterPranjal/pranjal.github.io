@@ -39,25 +39,25 @@ I am currently running fieldwork at repair cafes in Bristol and Swansea, includi
 
 ## Career history
 
-| Period | Role | Organisation | Location |
-|--------|------|-------------|----------|
-| 2023 - present | PhD Researcher | Swansea University | UK |
-| 2021 - 2022 | MSc Student | Swansea University | UK |
-| 2019 - 2020 | Co-founder and Operations Lead | theUXWhale | New Delhi, India |
-| 2017 - 2019 | MDes in Human-Centered Design | Srishti Institute of Art, Design and Technology | Bangalore, India |
-| 2017 | Research Associate | Future of Finance Initiative, Dvara Research | Chennai, India |
-| 2015 - 2016 | Graduate Engineer Trainee | Idea Cellular Ltd | India |
-| 2011 - 2015 | BTech in Electronics and Communication | VIT University | Vellore, India |
+| Period         | Role                                   | Organisation                                    | Location         |
+| -------------- | -------------------------------------- | ----------------------------------------------- | ---------------- |
+| 2023 - present | PhD Researcher                         | Swansea University                              | UK               |
+| 2021 - 2022    | MSc Student                            | Swansea University                              | UK               |
+| 2019 - 2020    | Co-founder and Operations Lead         | theUXWhale                                      | New Delhi, India |
+| 2017 - 2019    | MDes in Human-Centered Design          | Srishti Institute of Art, Design and Technology | Bangalore, India |
+| 2017           | Research Associate                     | Future of Finance Initiative, Dvara Research    | Chennai, India   |
+| 2015 - 2016    | Graduate Engineer Trainee              | Idea Cellular Ltd                               | India            |
+| 2011 - 2015    | BTech in Electronics and Communication | VIT University                                  | Vellore, India   |
 
 ## Leadership and academic service
 
-| Period | Role | Organisation |
-|--------|------|-------------|
-| 2023 - present | Chair | Swansea IEEE Student Branch |
-| 2018 - 2019 | Founding Chair | Srishti SIGCHI Chapter (first active SIGCHI local chapter in India) |
-| 2019 | Associate Chair, Late Breaking Work | ACM CHI Conference |
-| 2021 | Paper Reviewer | ACM CHI Conference |
-| 2019 | Paper Reviewer | IndiaHCI Conference |
+| Period         | Role                                | Organisation                                                        |
+| -------------- | ----------------------------------- | ------------------------------------------------------------------- |
+| 2023 - present | Chair                               | Swansea IEEE Student Branch                                         |
+| 2018 - 2019    | Founding Chair                      | Srishti SIGCHI Chapter (first active SIGCHI local chapter in India) |
+| 2019           | Associate Chair, Late Breaking Work | ACM CHI Conference                                                  |
+| 2021           | Paper Reviewer                      | ACM CHI Conference                                                  |
+| 2019           | Paper Reviewer                      | IndiaHCI Conference                                                 |
 
 ---
 

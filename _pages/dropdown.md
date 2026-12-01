@@ -1,13 +1,14 @@
 ---
 layout: page
-title: submenus
-nav: false
-nav_order: 8
+title: PhD
+nav: true
+nav_order: 5
 dropdown: true
 children:
-  - title: bookshelf
-    permalink: /books/
-  - title: divider
-  - title: blog
-    permalink: /blog/
+  - title: cv
+    permalink: /cv/
+  - title: dashboard
+    permalink: /dashboard/
+  - title: training
+    permalink: /training/
 ---

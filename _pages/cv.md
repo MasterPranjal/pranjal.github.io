@@ -2,8 +2,7 @@
 layout: cv
 permalink: /cv/
 title: cv
-nav: true
-nav_order: 5
+nav: false
 cv_pdf: Pranjal_Jain_CV_Academic.pdf
 description: PhD Candidate in Computer Science / HCI at Swansea University. Research on community electronics repair, tacit knowledge and diagnostic support tools.
 toc:

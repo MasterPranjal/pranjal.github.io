@@ -3,8 +3,7 @@ layout: page
 permalink: /dashboard/
 title: dashboard
 description: Interactive journey tracker for my PhD and professional development.
-nav: true
-nav_order: 8
+nav: false
 ---
 
 <style>

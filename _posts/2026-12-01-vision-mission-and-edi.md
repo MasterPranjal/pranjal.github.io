@@ -68,6 +68,7 @@ If you are working on similar things - repair, tacit knowledge, EDI in research,
 For my own future reference and anyone following these threads:
 
 **Learned Society of Wales**
+
 - [About the Learned Society of Wales](https://www.learnedsociety.wales/about-us/)
 - [Mission and Objectives](https://www.learnedsociety.wales/about-us/mission-and-objectives/)
 - [EDI Focus](https://www.learnedsociety.wales/our-focus-on-equity/)
@@ -78,6 +79,7 @@ For my own future reference and anyone following these threads:
 - [Advisory Group for Researcher Development](https://www.learnedsociety.wales/ecr-home/advisory-group-for-researcher-development/)
 
 **Welsh Government**
+
 - [Well-being of Future Generations (Wales) Act 2015](https://gov.wales/well-being-future-generations-wales-act-2015)
 - [Future Generations Commissioner for Wales](https://futuregenerations.wales/)
 - [Innovation Strategy for Wales](https://gov.wales/innovation-strategy-wales-html)
@@ -87,8 +89,9 @@ For my own future reference and anyone following these threads:
 ---
 
 **Swansea University**
+
 - [Pranjal Jain - EPSRC CDT MSc Project](https://www.swansea.ac.uk/computational-foundry/epsrc-centre-for-doctoral-training/msc-projects/pranjal-jain/)
 
 ---
 
-*Pranjal Jain is a PhD researcher at the Computational Foundry, Swansea University. His research is funded by the EPSRC Centre for Doctoral Training in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems, with support from BT Labs.*
+_Pranjal Jain is a PhD researcher at the Computational Foundry, Swansea University. His research is funded by the EPSRC Centre for Doctoral Training in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems, with support from BT Labs._

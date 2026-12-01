@@ -19,9 +19,9 @@ The [Rekhta Dictionary](https://rekhtadictionary.com/meaning-of-khoj) gives it a
 
 Common phrases:
 
-- *khoj karna* - to search, to look for
-- *khoj lagaana* - to trace, to follow a lead
-- *khoj paana* - to find a clue
+- _khoj karna_ - to search, to look for
+- _khoj lagaana_ - to trace, to follow a lead
+- _khoj paana_ - to find a clue
 
 It felt right for a research blog. Research is, at its core, a search - for patterns, for understanding, for things that are hidden in plain sight. My PhD work on tacit knowledge in repair cafes is literally about finding knowledge that experts carry but cannot easily articulate. That is khoj.
 
