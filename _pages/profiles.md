@@ -35,8 +35,8 @@ profiles:
     content: about_fernando_maestre_avila.md
     image_circular: true
     more_info: >
-      <p>PhD Researcher</p>
-      <p>Computational Foundry, Swansea University</p>
+      <p>Former Lecturer in Computer Science</p>
+      <p>Previously at Swansea University</p>
   - align: left
     content: about_nicholas_micallef.md
     image_circular: true
