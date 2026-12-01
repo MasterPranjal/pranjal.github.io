@@ -32,8 +32,8 @@ repo_trophies:
   theme_dark: gitdimmed
 
 # Blog
-blog_name: Pranjal's Blog
-blog_description: Reflections on research, community, and building things that matter
+blog_name: Khoj
+blog_description: Explorations in research, community, and building things that matter
 permalink: /blog/:year/:title/
 lsi: false
 
