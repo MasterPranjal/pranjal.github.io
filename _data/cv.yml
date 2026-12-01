@@ -6,7 +6,7 @@
     - name: Location
       value: Swansea, Wales, United Kingdom
     - name: Languages
-      value: English, Hindi
+      value: English, Hindi, French (elementary)
 
 - title: Education
   type: time_table
@@ -45,9 +45,14 @@
         - Connect fieldwork and systematic literature review evidence to develop implications for repair knowledge sharing, circular economy practice and sustainable technology use.
         - Co-design and pilot prototypes with repair communities; connecting repair networks across the Global North and South.
         - Present research through PGR talks, posters, supervision meetings and research-community discussions.
+    - title: Managing Partner
+      institution: INLACE (India-Latin American Countries Consortium)
+      year: 2020-2025
+      description:
+        - Cross-regional consortium connecting India and Latin American research communities.
     - title: Design Researcher and Co-founder
       institution: theUXWhale, New Delhi, India
-      year: 2020-2021
+      year: 2020-2025
       description:
         - Built an interdisciplinary space for research, pedagogy and public engagement around HCI, design, digital systems and social contexts.
         - Designed and delivered workshops and seminars for diverse audiences and stakeholders.
@@ -76,9 +81,15 @@
       description:
         - Worked in radio frequency planning and optimisation to improve network coverage and quality.
 
-- title: Grants and Awards
+- title: Grants, Awards and Certifications
   type: time_table
   contents:
+    - year: 2026
+      items:
+        - AgilePM v3 Practitioner and Foundation, APMG International
+    - year: 2021-2025
+      items:
+        - EPSRC CDT Studentship (grant number 2602840), UK Research and Innovation
     - year: 2020
       items:
         - SIGCHI Development Fund to promote HCI in South Asia, ACM SIGCHI
@@ -122,7 +133,14 @@
   type: list
   contents:
     - Chair, Swansea IEEE Student Branch, 2023-present.
-    - Core member, HCI4SouthAsia, 2020-present.
+    - SIGCHI Chapter Web Team, ACM SIGCHI, 2020-2025.
+    - Core member, HCI4SouthAsia, 2020-2025.
     - "Founding Chair, Srishti SIGCHI Chapter (first active SIGCHI local chapter in India), 2018-2019."
     - Outreach chair and volunteer, HCI Professionals Association of India, 2018-2025.
     - Chapter Director, Startup Grind, 2017-2020.
+
+- title: Volunteering
+  type: list
+  contents:
+    - Volunteer for Peace, The Art of Living, 2011-present.
+    - Volunteer for Ice Bike, Greenpeace, 2013.
