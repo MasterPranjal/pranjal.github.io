@@ -3,10 +3,28 @@
   contents:
     - name: Full Name
       value: Pranjal Jain
+    - name: Position
+      value: PhD Researcher, Computational Foundry, Swansea University
+    - name: Research focus
+      value: Tacit knowledge in community electronics repair, diagnostic support tools, human-computer interaction
+    - name: Affiliation
+      value: EPSRC Centre for Doctoral Training in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems
+    - name: Industry partner
+      value: BT Labs
     - name: Location
       value: Swansea, Wales, United Kingdom
+    - name: Email
+      value: pranjal.jain@swansea.ac.uk
     - name: Languages
       value: English, Hindi, French (elementary)
+    - name: Thesis working title
+      value: "Beyond Search Engines - Mapping the Design Space for Diagnostic Support Tools in Community Electronics Repair Settings"
+    - name: Expected submission
+      value: July 2027
+    - name: Supervisors
+      value: Prof. Simon Robinson, Dr. Julian Hough, Prof. Alan Dix
+    - name: Interests
+      value: HCI, CSCW, design research, circular economy, right-to-repair, public engagement, policy communication
 
 - title: Education
   type: time_table
