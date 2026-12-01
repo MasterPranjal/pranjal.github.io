@@ -86,4 +86,9 @@ For my own future reference and anyone following these threads:
 
 ---
 
+**Swansea University**
+- [Pranjal Jain - EPSRC CDT MSc Project](https://www.swansea.ac.uk/computational-foundry/epsrc-centre-for-doctoral-training/msc-projects/pranjal-jain/)
+
+---
+
 *Pranjal Jain is a PhD researcher at the Computational Foundry, Swansea University. His research is funded by the EPSRC Centre for Doctoral Training in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems, with support from BT Labs.*
