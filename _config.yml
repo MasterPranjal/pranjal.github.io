@@ -32,8 +32,8 @@ repo_trophies:
   theme_dark: gitdimmed
 
 # Blog
-blog_name: al-folio
-blog_description: a simple whitespace theme for academics
+blog_name: Pranjal's Blog
+blog_description: Reflections on research, community, and building things that matter
 permalink: /blog/:year/:title/
 lsi: false
 
@@ -177,8 +177,8 @@ jekyll-archives:
   books:
     enabled: [year, tags, categories]
 
-display_tags: ["formatting", "images", "links", "math", "code", "blockquotes"]
-display_categories: ["external-services"]
+display_tags: ["reflection", "EDI", "Wales", "career", "research"]
+display_categories: []
 
 # Jekyll Scholar
 scholar:
