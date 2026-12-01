@@ -1,0 +1,3 @@
+**Prof. Alan Dix** is a Professor in the Department of Computer Science at Swansea University and a member of the Computational Foundry. He is one of Pranjal's PhD supervisors. Alan is a leading figure in human-computer interaction, known for co-authoring one of the foundational HCI textbooks. His research spans formal methods in HCI, creativity, physicality, and the relationship between people, technology, and place. He has walked over 1,000 miles around the coast of Wales as part of his research on the connections between landscape, community, and technology.
+
+[Swansea University profile](https://www.swansea.ac.uk/staff/a.j.dix)

@@ -1,0 +1,3 @@
+**Prof. Matt Jones** is a Professor of Computer Science at Swansea University and a founding member of the Computational Foundry. He is a prominent researcher in human-computer interaction, with a long track record of work on mobile interaction, designing for resource-constrained settings, and community-driven technology. Matt has been involved in projects spanning digital literacy, mobile health, and technology for development across Africa and South Asia. His work on future interaction and inclusive design has shaped the research environment at Swansea.
+
+[Swansea University profile](https://www.swansea.ac.uk/staff/matt.jones/)

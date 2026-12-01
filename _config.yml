@@ -118,6 +118,12 @@ exclude:
   - package.json
   - package-lock.json
   - _pages/about_einstein.md
+  - _pages/about_simon_robinson.md
+  - _pages/about_alan_dix.md
+  - _pages/about_julian_hough.md
+  - _pages/about_matt_jones.md
+  - _pages/about_fernando_maestre_avila.md
+  - _pages/about_nicholas_micallef.md
   - purgecss.config.js
   - README.md
   - readme_preview/

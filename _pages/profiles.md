@@ -2,27 +2,45 @@
 layout: profiles
 permalink: /people/
 title: people
-description: members of the lab or group
+description: Colleagues and collaborators I have worked with professionally and closely.
 nav: true
 nav_order: 7
 
 profiles:
-  # if you want to include more than one profile, just replicate the following block
-  # and create one content file for each profile inside _pages/
   - align: right
-    image: prof_pic.jpg
-    content: about_einstein.md
-    image_circular: false # crops the image to make it circular
+    content: about_simon_robinson.md
+    image_circular: true
     more_info: >
-      <p>555 your office number</p>
-      <p>123 your address street</p>
-      <p>Your City, State 12345</p>
+      <p>PhD Supervisor</p>
+      <p>Computational Foundry, Swansea University</p>
   - align: left
-    image: prof_pic.jpg
-    content: about_einstein.md
-    image_circular: false # crops the image to make it circular
+    content: about_julian_hough.md
+    image_circular: true
     more_info: >
-      <p>555 your office number</p>
-      <p>123 your address street</p>
-      <p>Your City, State 12345</p>
+      <p>PhD Supervisor</p>
+      <p>Computational Foundry, Swansea University</p>
+  - align: right
+    content: about_alan_dix.md
+    image_circular: true
+    more_info: >
+      <p>PhD Supervisor</p>
+      <p>Computational Foundry, Swansea University</p>
+  - align: left
+    content: about_matt_jones.md
+    image_circular: true
+    more_info: >
+      <p>Professor of Computer Science</p>
+      <p>Computational Foundry, Swansea University</p>
+  - align: right
+    content: about_fernando_maestre_avila.md
+    image_circular: true
+    more_info: >
+      <p>PhD Researcher</p>
+      <p>Computational Foundry, Swansea University</p>
+  - align: left
+    content: about_nicholas_micallef.md
+    image_circular: true
+    more_info: >
+      <p>Lecturer in Computer Science</p>
+      <p>Swansea University</p>
 ---

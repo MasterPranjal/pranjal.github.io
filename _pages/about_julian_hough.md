@@ -1,0 +1,3 @@
+**Dr. Julian Hough** is a Senior Lecturer in the Department of Computer Science at Swansea University and a member of the Computational Foundry. He is one of Pranjal's PhD supervisors. Julian's research focuses on dialogue systems, natural language processing, and the computational modelling of spoken interaction. He brings expertise in how people communicate and coordinate through language - work that connects directly to Pranjal's research on how repair knowledge is shared in conversation during community electronics repair.
+
+[Swansea University profile](https://www.swansea.ac.uk/staff/julian.hough/) | [Personal site](https://julianhough.github.io/about.html)
