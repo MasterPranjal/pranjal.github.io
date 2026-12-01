@@ -27,22 +27,24 @@ latest_posts:
   limit: 3
 ---
 
-I am a PhD researcher at the Computational Foundry, Swansea University, investigating how tacit knowledge emerges and can be supported in repair communities. My research sits at the intersection of Human-Computer Interaction (HCI), ethnographic methods, and participatory design.
+I am a PhD researcher at the [Computational Foundry](https://www.swansea.ac.uk/science-and-engineering/computational-foundry/), Swansea University, investigating how tacit knowledge - the intuitive, hard-to-articulate expertise that skilled practitioners develop through experience - can be captured and shared in community repair settings. My research sits at the intersection of Human-Computer Interaction (HCI), knowledge management, and sustainability.
 
-My doctoral work focuses on **capturing tacit knowledge in repair cafes** - those informal community spaces where people come together to fix broken objects. Through ethnographic observation and co-design methods, I explore how expert repair knowledge can be documented, shared, and supported through technological interventions.
+I work with volunteer repair cafes across South Wales, exploring how we can design tools that help expert repairers document their reasoning and decision-making, so this knowledge is not lost when they leave. My goal is to show that **AI and technology can support human expertise rather than replace it**.
+
+I am featured as a [Postgraduate Researcher in the Spotlight](https://www.swansea.ac.uk/research/research-with-us/postgraduate-research/postgraduate-researcher-in-the-spotlight/pranjal-jain/) at Swansea University.
 
 ## Research Interests
 
-- **Human-Computer Interaction (HCI)** - Understanding how people interact with and through technology
-- **Tacit Knowledge** - Investigating the implicit, experiential knowledge that experts possess
-- **Repair Communities** - Studying grassroots repair movements and their practices
-- **Ethnographic Methods** - Using observational and participatory techniques to understand practice
-- **Participatory Design** - Co-designing technological interventions with community members
+- **Tacit Knowledge** - How do you preserve expertise that experts themselves struggle to explain?
+- **Community Repair** - Repair cafes reduce e-waste and build local skills, but struggle to retain knowledge when experienced volunteers move on.
+- **Diagnostic Support Tools** - Designing mobile tools where experts document their troubleshooting process and novices learn by reviewing these reasoning traces.
+- **Right to Repair** - Demonstrating what community-led repair can achieve when properly supported, to inform policy.
+- **Participatory Design** - Co-designing technological interventions with the communities who will use them.
 
 ## Current Work
 
-I'm currently developing **repair cards** as boundary objects - tools that can bridge expert and novice knowledge in repair contexts. This involves extensive fieldwork in repair cafes, interviews with repair practitioners, and iterative design processes with community stakeholders.
+I am currently running fieldwork at repair cafes in Bristol and Swansea, including public engagement events like **"Don't Bin It, Fix It! Electronics Repair with AI."** Next, I plan to co-design and pilot a prototype knowledge management tool with repair communities and connect repair networks across the Global North and South.
 
-Previously, I have worked on projects related to digital financial services, data privacy in South Asian contexts, and HCI community building. I am passionate about using design research to address real-world challenges in under-resourced contexts.
+My research is funded by the [EPSRC Centre for Doctoral Training](https://www.swansea.ac.uk/science-and-engineering/hid-cdt/) in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems, with support from [BT Labs](https://www.bt.com/about/innovation).
 
-I am also actively involved in the HCI community in South Asia, co-founding [theUXWhale](http://theuxwhale.com) and contributing to initiatives that strengthen HCI research and education in the region.
+Previously, I have worked on digital financial services and data privacy among low-income merchants in India - work that showed me how technology often fails the people it is meant to serve. That experience shaped my interest in designing with communities, not just for them. I co-founded [theUXWhale](http://theuxwhale.com) and contributed to initiatives that strengthen HCI research and education across South Asia.
