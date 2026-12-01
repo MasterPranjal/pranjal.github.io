@@ -30,6 +30,13 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/pranjal.github.io/projects/";
           },
+        },{id: "nav-cv",
+          title: "cv",
+          description: "PhD Candidate in Computer Science / HCI at Swansea University. Research on community electronics repair, tacit knowledge and diagnostic support tools.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/pranjal.github.io/cv/";
+          },
         },{id: "nav-repositories",
           title: "repositories",
           description: "Edit the `_data/repositories.yml` and change the `github_users` and `github_repos` lists to include your own GitHub profile and repositories.",
@@ -37,14 +44,7 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/pranjal.github.io/repositories/";
           },
-        },{id: "dropdown-cv",
-              title: "cv",
-              description: "",
-              section: "Dropdown",
-              handler: () => {
-                window.location.href = "/pranjal.github.io/cv/";
-              },
-            },{id: "dropdown-dashboard",
+        },{id: "dropdown-dashboard",
               title: "dashboard",
               description: "",
               section: "Dropdown",
