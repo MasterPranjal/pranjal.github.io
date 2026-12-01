@@ -37,54 +37,33 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/pranjal.github.io/repositories/";
           },
-        },{id: "nav-cv",
-          title: "cv",
-          description: "PhD Candidate in Computer Science / HCI at Swansea University. Research on community electronics repair, tacit knowledge and diagnostic support tools.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/pranjal.github.io/cv/";
-          },
-        },{id: "nav-teaching",
-          title: "teaching",
-          description: "Materials for courses you taught. Replace this text with your description.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/pranjal.github.io/teaching/";
-          },
-        },{id: "nav-journey",
-          title: "journey",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/pranjal.github.io/journey/";
-          },
-        },{id: "nav-people",
+        },{id: "dropdown-cv",
+              title: "cv",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/pranjal.github.io/cv/";
+              },
+            },{id: "dropdown-dashboard",
+              title: "dashboard",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/pranjal.github.io/dashboard/";
+              },
+            },{id: "dropdown-training",
+              title: "training",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/pranjal.github.io/training/";
+              },
+            },{id: "nav-people",
           title: "people",
           description: "Colleagues and collaborators I have worked with professionally and closely.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/pranjal.github.io/people/";
-          },
-        },{id: "nav-dashboard",
-          title: "dashboard",
-          description: "Interactive journey tracker for my PhD and professional development.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/pranjal.github.io/dashboard/";
-          },
-        },{id: "nav-dashboard",
-          title: "dashboard",
-          description: "",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/pranjal.github.io/progress/";
-          },
-        },{id: "nav-training",
-          title: "Training",
-          description: "Professional development and training courses",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/pranjal.github.io/training/";
           },
         },{id: "books-the-godfather",
           title: 'The Godfather',
