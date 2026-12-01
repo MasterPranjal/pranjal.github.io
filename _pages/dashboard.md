@@ -1,8 +1,8 @@
 ---
 layout: page
 permalink: /dashboard/
-title: daily
-description: Daily momentum tracker - today's priorities, daily research rhythm, and streak.
+title: dashboard
+description: Interactive journey tracker for my PhD and professional development.
 nav: false
 ---
 
@@ -15,4 +15,4 @@ nav: false
 }
 </style>
 
-<iframe class="dashboard-embed" src="{{ '/assets/html/dashboard.html' | relative_url }}" title="Daily Momentum"></iframe>
+<iframe class="dashboard-embed" src="{{ '/assets/html/dashboard.html' | relative_url }}" title="Pranjal's Dashboard"></iframe>
