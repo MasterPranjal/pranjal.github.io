@@ -84,16 +84,14 @@ ninja.data = [{
           description: "",
           section: "Books",handler: () => {
               window.location.href = "/pranjal.github.io/books/the_godfather/";
-            },},{id: "news-a-simple-inline-announcement",
-          title: 'A simple inline announcement.',
+            },},{id: "news-paper-accepted-at-ecscw-2025-understanding-the-role-of-supportive-tools-in-repair-a-systematic-literature-review-see-publications",
+          title: 'Paper accepted at ECSCW 2025: “Understanding the Role of Supportive Tools in Repair:...',
           description: "",
-          section: "News",},{id: "news-a-long-announcement-with-details",
-          title: 'A long announcement with details',
+          section: "News",},{id: "news-presented-democratising-repair-expertise-at-the-ecscw-2025-doctoral-colloquium-in-oulu-finland",
+          title: 'Presented “Democratising Repair Expertise” at the ECSCW 2025 Doctoral Colloquium in Oulu, Finland....',
           description: "",
-          section: "News",handler: () => {
-              window.location.href = "/pranjal.github.io/news/announcement_2/";
-            },},{id: "news-a-simple-inline-announcement-with-markdown-emoji-sparkles-smile",
-          title: 'A simple inline announcement with Markdown emoji! :sparkles: :smile:',
+          section: "News",},{id: "news-featured-as-a-postgraduate-researcher-in-the-spotlight-at-swansea-university-talking-about-tacit-knowledge-repair-cafes-and-designing-tools-that-support-human-expertise",
+          title: 'Featured as a Postgraduate Researcher in the Spotlight at Swansea University, talking about...',
           description: "",
           section: "News",},{id: "projects-open-bike-commons",
           title: 'Open Bike Commons',
