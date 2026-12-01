@@ -16,6 +16,7 @@
       year: 2023-present
       description:
         - EPSRC Centre for Doctoral Training in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems.
+        - Research supported by BT Labs.
         - Expected thesis submission July 2027.
         - "Working title: Beyond Search Engines - Mapping the Design Space for Diagnostic Support Tools in Community Electronics Repair Settings."
     - title: MSc, Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems
@@ -40,7 +41,9 @@
       year: 2023-present
       description:
         - Conduct interdisciplinary HCI/CSCW research on community electronics repair, diagnostic support tools, tacit knowledge and repair cafe practice.
+        - Fieldwork at repair cafes in Bristol and Swansea, including public engagement events.
         - Connect fieldwork and systematic literature review evidence to develop implications for repair knowledge sharing, circular economy practice and sustainable technology use.
+        - Co-design and pilot prototypes with repair communities; connecting repair networks across the Global North and South.
         - Present research through PGR talks, posters, supervision meetings and research-community discussions.
     - title: Design Researcher and Co-founder
       institution: theUXWhale, New Delhi, India
@@ -108,11 +111,18 @@
     - "<u>Analysis:</u> Thematic coding, qualitative analysis, personas, storyboards, scenarios, journey mapping."
     - "<u>Tools:</u> LaTeX, Python, R, HTML/CSS/JS, Excel, Figma, Adobe XD, Illustrator, Sketch, Miro, MongoDB."
 
+- title: Academic Service
+  type: list
+  contents:
+    - Associate Chair, Late Breaking Work, ACM CHI Conference, 2019.
+    - Paper Reviewer, ACM CHI Conference, 2021.
+    - Paper Reviewer, IndiaHCI Conference, 2019.
+
 - title: Community Leadership
   type: list
   contents:
+    - Chair, Swansea IEEE Student Branch, 2023-present.
     - Core member, HCI4SouthAsia, 2020-present.
-    - Chapter Chair, Srishti SIGCHI Chapter, 2018-2019.
+    - "Founding Chair, Srishti SIGCHI Chapter (first active SIGCHI local chapter in India), 2018-2019."
     - Outreach chair and volunteer, HCI Professionals Association of India, 2018-2025.
     - Chapter Director, Startup Grind, 2017-2020.
-    - Reviewer and service roles for IndiaHCI, CHI and CSCW-related venues.
