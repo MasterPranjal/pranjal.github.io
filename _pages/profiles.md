@@ -8,16 +8,16 @@ nav_order: 6
 
 profiles:
   - align: right
-    content: about_simon_robinson.md
+    content: about_julian_hough.md
     image_circular: true
     more_info: >
       <p>PhD Supervisor</p>
       <p>Computational Foundry, Swansea University</p>
   - align: left
-    content: about_julian_hough.md
+    content: about_simon_robinson.md
     image_circular: true
     more_info: >
-      <p>PhD Supervisor</p>
+      <p>Previous PhD Supervisor</p>
       <p>Computational Foundry, Swansea University</p>
   - align: right
     content: about_alan_dix.md
