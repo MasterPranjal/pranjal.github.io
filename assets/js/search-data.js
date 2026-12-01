@@ -44,12 +44,19 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/pranjal.github.io/repositories/";
           },
-        },{id: "dropdown-daily",
-              title: "daily",
+        },{id: "dropdown-dashboard",
+              title: "dashboard",
               description: "",
               section: "Dropdown",
               handler: () => {
                 window.location.href = "/pranjal.github.io/dashboard/";
+              },
+            },{id: "dropdown-daily",
+              title: "daily",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/pranjal.github.io/daily/";
               },
             },{id: "dropdown-progress",
               title: "progress",

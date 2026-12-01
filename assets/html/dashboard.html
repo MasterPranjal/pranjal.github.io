@@ -1,13 +1,19 @@
 <!doctype html>
-<html lang="en">
+<html>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Daily Momentum</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pranjal's Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=JetBrains+Mono:wght@400;500&display=swap"
+    />
     <style>
       :root {
         --bg: #f0f2f7;
         --surface: #ffffff;
+        --surface-2: #e8ebf3;
         --border: #d0d4e2;
         --text: #1a1d2e;
         --text-muted: #6b7490;
@@ -17,487 +23,1645 @@
         --positive: #3d8454;
         --positive-dim: #e6f3ec;
         --urgent: #b84e38;
+        --urgent-dim: #f5e4df;
+        --mid: #7a6b28;
+        --mid-dim: #f0ead6;
         --info: #2e5fa3;
         --info-dim: #e0e8f5;
-        --shadow: 0 1px 3px rgba(26, 29, 46, 0.06);
+        --dropped: #8b8fa5;
+        --dropped-dim: #e8e9ef;
+        --cat-research: #b84e38;
+        --cat-community: #3d8454;
+        --cat-career: #d4900a;
+        --cat-training: #2e5fa3;
+        --cat-network: #7a6b28;
+        --cat-website: #0d9488;
       }
       @media (prefers-color-scheme: dark) {
         :root:not([data-theme="light"]) {
           --bg: #0d1117;
           --surface: #161b27;
+          --surface-2: #1e2535;
           --border: #252a3c;
           --text: #d4d8e8;
-          --text-muted: #8b92a8;
+          --text-muted: #6b7490;
           --text-faint: #404660;
           --accent: #e8a020;
           --accent-dim: #2a2210;
           --positive: #5d9b6e;
           --positive-dim: #0f1f14;
           --urgent: #c4614a;
+          --urgent-dim: #291510;
+          --mid: #c8a84a;
+          --mid-dim: #261f0a;
           --info: #5b85cc;
           --info-dim: #0f1c35;
-          --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+          --dropped: #606580;
+          --dropped-dim: #1a1d28;
+          --cat-research: #c4614a;
+          --cat-community: #5d9b6e;
+          --cat-career: #e8a020;
+          --cat-training: #5b85cc;
+          --cat-network: #c8a84a;
+          --cat-website: #2dd4bf;
         }
       }
       :root[data-theme="dark"] {
         --bg: #0d1117;
         --surface: #161b27;
+        --surface-2: #1e2535;
         --border: #252a3c;
         --text: #d4d8e8;
-        --text-muted: #8b92a8;
+        --text-muted: #6b7490;
         --text-faint: #404660;
         --accent: #e8a020;
         --accent-dim: #2a2210;
         --positive: #5d9b6e;
         --positive-dim: #0f1f14;
         --urgent: #c4614a;
+        --urgent-dim: #291510;
+        --mid: #c8a84a;
+        --mid-dim: #261f0a;
         --info: #5b85cc;
         --info-dim: #0f1c35;
-        --shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        --dropped: #606580;
+        --dropped-dim: #1a1d28;
+        --cat-research: #c4614a;
+        --cat-community: #5d9b6e;
+        --cat-career: #e8a020;
+        --cat-training: #5b85cc;
+        --cat-network: #c8a84a;
+        --cat-website: #2dd4bf;
       }
-      * {
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
         margin: 0;
         padding: 0;
-        box-sizing: border-box;
       }
       body {
-        font-family:
-          "DM Sans",
-          -apple-system,
-          BlinkMacSystemFont,
-          "Segoe UI",
-          Roboto,
-          sans-serif;
         background: var(--bg);
         color: var(--text);
-        line-height: 1.5;
-        padding: 20px 16px 48px;
-        max-width: 820px;
-        margin: 0 auto;
+        font-family: "DM Sans", system-ui, sans-serif;
+        font-size: 15px;
+        line-height: 1.6;
+        min-height: 100vh;
         -webkit-font-smoothing: antialiased;
       }
-      h1,
-      h2 {
-        font-family: "DM Serif Display", Georgia, serif;
-        font-weight: 400;
+      .shell {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 32px 16px 56px;
       }
-      .mono {
-        font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
-        font-variant-numeric: tabular-nums;
-      }
-      header {
+
+      .header {
         display: flex;
-        justify-content: space-between;
         align-items: flex-start;
-        gap: 12px;
-        margin-bottom: 8px;
-      }
-      .greeting {
-        font-size: 1.9rem;
-        line-height: 1.1;
-      }
-      .datebar {
-        color: var(--text-muted);
-        font-size: 0.85rem;
-        margin-top: 4px;
-      }
-      .theme-btn {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        color: var(--text-muted);
-        border-radius: 8px;
-        padding: 6px 10px;
-        cursor: pointer;
-        font-size: 0.8rem;
-        flex-shrink: 0;
-      }
-      .counters {
-        display: flex;
-        gap: 10px;
-        margin: 16px 0 22px;
+        justify-content: space-between;
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 24px;
         flex-wrap: wrap;
       }
-      .counter {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 12px 16px;
-        box-shadow: var(--shadow);
-        flex: 1;
-        min-width: 130px;
-      }
-      .counter .num {
-        font-size: 1.6rem;
-        font-weight: 700;
-        line-height: 1;
-      }
-      .counter .lbl {
-        font-size: 0.72rem;
-        color: var(--text-muted);
+      .dateline {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
         text-transform: uppercase;
-        letter-spacing: 0.05em;
-        margin-top: 5px;
-      }
-      .card {
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 18px 20px;
-        margin-bottom: 18px;
-        box-shadow: var(--shadow);
-      }
-      .card > h2 {
-        font-size: 1.25rem;
+        color: var(--text-muted);
         margin-bottom: 4px;
       }
-      .card .sub {
-        font-size: 0.8rem;
-        color: var(--text-muted);
-        margin-bottom: 14px;
+      .greeting {
+        font-family: "DM Serif Display", serif;
+        font-size: 28px;
+        line-height: 1.2;
+        color: var(--text);
       }
-      .slot {
+      #live-clock {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 28px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+        color: var(--text);
+        text-align: right;
+      }
+      .clock-tz {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--text-faint);
+        text-align: right;
+        margin-top: 2px;
+      }
+
+      .countdown-banner {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+        padding: 20px 0 16px;
+        flex-wrap: wrap;
+      }
+      .countdown-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+      .countdown-number {
+        font-family: "DM Serif Display", serif;
+        font-size: 56px;
+        line-height: 1;
+        color: var(--text);
+      }
+      .countdown-unit {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        color: var(--text-muted);
+        margin-left: 6px;
+      }
+      .countdown-detail {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--text-faint);
+        margin-top: 2px;
+      }
+      .countdown-context {
+        margin-left: auto;
+        text-align: right;
+      }
+      .progress-track {
+        height: 3px;
+        background: var(--surface-2);
+        margin-bottom: 32px;
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--urgent));
+        transition: width 0.8s ease;
+      }
+
+      .journey-section {
+        margin-bottom: 36px;
+      }
+      .journey-title {
+        font-family: "DM Serif Display", serif;
+        font-size: 22px;
+        color: var(--text);
+        margin-bottom: 4px;
+      }
+      .journey-subtitle {
+        font-size: 13px;
+        color: var(--text-muted);
+        margin-bottom: 20px;
+      }
+      .cat-nodes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 24px;
+      }
+      .cat-node {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        cursor: default;
+        transition: all 0.2s;
+      }
+      .cat-node-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        flex-shrink: 0;
+      }
+      .cat-node-name {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--text-muted);
+      }
+      .cat-node-count {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--text-faint);
+      }
+      .cat-node.active {
+        border-color: var(--text-muted);
+      }
+      .cat-node.active .cat-node-name {
+        color: var(--text);
+      }
+
+      .journey-stats {
+        display: flex;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 16px;
+        padding: 16px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .journey-stat {
+        text-align: center;
+        flex: 1;
+        min-width: 80px;
+      }
+      .journey-stat-number {
+        font-family: "DM Serif Display", serif;
+        font-size: 32px;
+        color: var(--text);
+      }
+      .journey-stat-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-muted);
+      }
+      .journey-pattern {
+        margin-top: 16px;
+        padding: 14px 20px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+      }
+      .journey-pattern-label {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+        margin-bottom: 4px;
+      }
+      .journey-pattern-text {
+        font-size: 14px;
+        color: var(--text);
+        line-height: 1.5;
+      }
+
+      .section-block {
+        margin-bottom: 32px;
+      }
+      .section-heading {
         display: flex;
         align-items: center;
         gap: 12px;
-        padding: 11px 0;
-        border-bottom: 1px solid var(--border);
+        margin-bottom: 14px;
       }
-      .slot:last-child {
-        border-bottom: none;
+      .section-heading-text {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-muted);
       }
-      .rank {
-        font-family: "DM Serif Display", serif;
-        font-size: 1.1rem;
-        color: var(--accent);
-        width: 20px;
+      .section-heading-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
         flex-shrink: 0;
       }
-      .slot input[type="text"] {
+      .section-heading-line {
         flex: 1;
-        border: none;
-        background: transparent;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* Goal cards */
+      .goal-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        margin-bottom: 10px;
+        overflow: hidden;
+        position: relative;
+      }
+      .goal-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 3px;
+        height: 100%;
+      }
+      .goal-header {
+        padding: 14px 16px 8px;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .goal-icon {
+        font-size: 16px;
+        margin-top: 2px;
+        flex-shrink: 0;
+        width: 20px;
+        text-align: center;
+      }
+      .goal-info {
+        flex: 1;
+        min-width: 0;
+      }
+      .goal-title {
+        font-size: 14px;
+        font-weight: 600;
         color: var(--text);
-        font-family: inherit;
-        font-size: 0.95rem;
-        padding: 4px 0;
-        border-bottom: 1px dashed transparent;
+        line-height: 1.35;
       }
-      .slot input[type="text"]:focus {
-        outline: none;
-        border-bottom-color: var(--border);
+      .goal-destination {
+        font-size: 12px;
+        color: var(--accent);
+        font-weight: 500;
+        margin-top: 2px;
+        font-style: italic;
       }
-      .slot.done input[type="text"] {
+      .goal-meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px;
+        margin-top: 6px;
+      }
+      .tag {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        padding: 2px 7px;
+        letter-spacing: 0.04em;
+      }
+      .tag-cat {
+        color: #fff;
+        opacity: 0.85;
+      }
+      .tag-date {
+        background: var(--surface-2);
+        color: var(--text-faint);
+      }
+
+      /* Steps */
+      .goal-steps {
+        padding: 0 16px 10px;
+      }
+      .step {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 7px 0;
+        cursor: pointer;
+        user-select: none;
+        position: relative;
+      }
+      .step-check {
+        width: 16px;
+        height: 16px;
+        border: 2px solid var(--border);
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.15s;
+      }
+      .step.done .step-check {
+        background: var(--positive);
+        border-color: var(--positive);
+      }
+      .step.done .step-check::after {
+        content: "";
+        display: block;
+        width: 4px;
+        height: 7px;
+        border: solid #fff;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+        margin-top: -1px;
+      }
+      .step.done .step-text {
         text-decoration: line-through;
         color: var(--text-faint);
       }
-      .check {
-        width: 22px;
-        height: 22px;
-        border: 2px solid var(--border);
-        border-radius: 6px;
-        cursor: pointer;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: all 0.15s;
-        background: transparent;
+      .step.dropped .step-check {
+        background: var(--dropped);
+        border-color: var(--dropped);
       }
-      .check.on {
-        background: var(--positive);
-        border-color: var(--positive);
-      }
-      .check.on::after {
-        content: "✓";
+      .step.dropped .step-check::after {
+        content: "x";
         color: #fff;
-        font-size: 0.8rem;
+        font-size: 10px;
         font-weight: 700;
+        line-height: 1;
       }
-      .rhythm {
+      .step.dropped .step-text {
+        text-decoration: line-through;
+        color: var(--text-faint);
+      }
+      .step-text {
+        font-size: 13px;
+        color: var(--text);
+        line-height: 1.4;
+        flex: 1;
+      }
+      .step-connector {
+        position: absolute;
+        left: 7px;
+        top: 24px;
+        bottom: -7px;
+        width: 1px;
+        background: var(--border);
+      }
+      .step:last-child .step-connector {
+        display: none;
+      }
+
+      /* Drop menu */
+      .drop-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 9px;
+        color: var(--text-faint);
+        background: none;
+        border: 1px solid transparent;
+        padding: 2px 6px;
+        cursor: pointer;
+        letter-spacing: 0.04em;
+        opacity: 0;
+        transition: opacity 0.15s;
+      }
+      .step:hover .drop-btn {
+        opacity: 1;
+      }
+      .drop-btn:hover {
+        border-color: var(--border);
+        color: var(--dropped);
+      }
+      .drop-menu {
+        position: absolute;
+        right: 0;
+        top: 100%;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+        z-index: 100;
+        min-width: 200px;
+        display: none;
+      }
+      .drop-menu.open {
+        display: block;
+      }
+      .drop-option {
+        display: block;
+        width: 100%;
+        text-align: left;
+        padding: 8px 12px;
+        font-size: 12px;
+        color: var(--text);
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      .drop-option:hover {
+        background: var(--surface-2);
+      }
+      .drop-option-reason {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--text-faint);
+        display: block;
+        margin-top: 1px;
+      }
+      .step-drop-reason {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--dropped);
+        margin-top: 2px;
+      }
+
+      /* Goal progress bar */
+      .goal-progress {
+        height: 2px;
+        background: var(--surface-2);
+        margin: 0 16px 12px;
+      }
+      .goal-progress-fill {
+        height: 100%;
+        transition: width 0.3s ease;
+      }
+
+      /* Goal completion state */
+      .goal-card.all-done {
+        opacity: 0.6;
+      }
+      .goal-card.all-done .goal-title {
+        text-decoration: line-through;
+      }
+      .goal-done-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--positive);
+        padding: 0 16px 10px;
+      }
+      .goal-dropped-info {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--dropped);
+        padding: 0 16px 10px;
+      }
+
+      /* Downloads, watch, completed, footer same as before */
+      .downloads-grid {
         display: grid;
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 10px;
+      }
+      .download-card {
+        padding: 14px 16px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        text-decoration: none;
+        display: block;
+        transition: border-color 0.2s;
+      }
+      .download-card:hover {
+        border-color: var(--info);
+      }
+      .download-card-title {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text);
+        margin-bottom: 2px;
+      }
+      .download-card-desc {
+        font-size: 11px;
+        color: var(--text-muted);
+        margin-bottom: 6px;
+      }
+      .download-card-link {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 11px;
+        color: var(--info);
+        text-decoration: none;
+      }
+
+      .watch-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
         gap: 8px;
       }
-      @media (max-width: 520px) {
-        .rhythm {
+      .watch-item {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        padding: 11px 14px;
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+      }
+      .watch-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--text-faint);
+        margin-top: 7px;
+        flex-shrink: 0;
+      }
+      .watch-title {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .watch-note {
+        font-size: 11.5px;
+        color: var(--text-muted);
+        margin-top: 2px;
+        line-height: 1.35;
+      }
+
+      .completed-timeline {
+        margin-top: 16px;
+      }
+      .timeline-entry {
+        display: flex;
+        gap: 12px;
+        padding: 8px 0;
+        position: relative;
+      }
+      .timeline-entry::before {
+        content: "";
+        position: absolute;
+        left: 5px;
+        top: 22px;
+        bottom: -8px;
+        width: 1px;
+        background: var(--border);
+      }
+      .timeline-entry:last-child::before {
+        display: none;
+      }
+      .timeline-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        flex-shrink: 0;
+        margin-top: 4px;
+        z-index: 1;
+      }
+      .timeline-content {
+        flex: 1;
+      }
+      .timeline-title {
+        font-size: 13px;
+        color: var(--text);
+        font-weight: 500;
+      }
+      .timeline-date {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--text-faint);
+      }
+
+      .footer {
+        margin-top: 40px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .footer-text {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        font-weight: 500;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-faint);
+      }
+      .reset-btn {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 10px;
+        color: var(--text-faint);
+        background: none;
+        border: 1px solid var(--border);
+        padding: 3px 10px;
+        cursor: pointer;
+        letter-spacing: 0.04em;
+      }
+      .reset-btn:hover {
+        border-color: var(--urgent);
+        color: var(--urgent);
+      }
+
+      @media (max-width: 680px) {
+        .cat-nodes {
+          gap: 6px;
+        }
+        .journey-stats {
+          flex-direction: column;
+          gap: 12px;
+        }
+        .downloads-grid,
+        .watch-list {
           grid-template-columns: 1fr;
         }
-      }
-      .habit {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        padding: 10px 12px;
-        border: 1px solid var(--border);
-        border-radius: 10px;
-        cursor: pointer;
-        user-select: none;
-        transition: all 0.15s;
-      }
-      .habit.on {
-        background: var(--positive-dim);
-        border-color: var(--positive);
-      }
-      .habit .emoji {
-        font-size: 1.1rem;
-      }
-      .habit .name {
-        font-size: 0.9rem;
-      }
-      .habit.on .name {
-        color: var(--positive);
-        font-weight: 600;
-      }
-      .streak {
-        display: flex;
-        gap: 5px;
-        margin-top: 6px;
-        flex-wrap: wrap;
-      }
-      .daydot {
-        width: 26px;
-        height: 26px;
-        border-radius: 7px;
-        background: var(--border);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.6rem;
-        color: var(--text-faint);
-      }
-      .daydot.hit {
-        background: var(--positive);
-        color: #fff;
-      }
-      .daydot.today {
-        outline: 2px solid var(--accent);
-        outline-offset: 1px;
-      }
-      textarea {
-        width: 100%;
-        border: 1px solid var(--border);
-        background: var(--bg);
-        color: var(--text);
-        border-radius: 10px;
-        padding: 12px;
-        font-family: inherit;
-        font-size: 0.92rem;
-        resize: vertical;
-        min-height: 70px;
-      }
-      textarea:focus {
-        outline: none;
-        border-color: var(--accent);
-      }
-      .foot {
-        text-align: center;
-        color: var(--text-faint);
-        font-size: 0.72rem;
-        margin-top: 24px;
+        #live-clock {
+          font-size: 22px;
+        }
+        .countdown-number {
+          font-size: 40px;
+        }
+        .countdown-context {
+          margin-left: 0;
+          text-align: left;
+        }
       }
     </style>
   </head>
   <body>
-    <header>
-      <div>
-        <h1 class="greeting" id="greeting">Hello.</h1>
-        <div class="datebar" id="datebar"></div>
+    <div class="shell">
+      <header class="header">
+        <div>
+          <div class="dateline" id="dateline"></div>
+          <div class="greeting">Good evening, <strong>Pranjal</strong>.</div>
+        </div>
+        <div>
+          <div id="live-clock">--:--:--</div>
+          <div class="clock-tz">London / GMT</div>
+        </div>
+      </header>
+
+      <div class="countdown-banner">
+        <div>
+          <div class="countdown-label">PhD Submission</div>
+          <div><span class="countdown-number" id="phd-days">-</span><span class="countdown-unit">days</span></div>
+          <div class="countdown-detail" id="phd-hms">-- h -- m -- s</div>
+        </div>
+        <div class="countdown-context">
+          <div class="countdown-label">Thesis deadline</div>
+          <div style="font-size: 13px; color: var(--text-muted)">July 2027</div>
+        </div>
       </div>
-      <button class="theme-btn" id="themeBtn">theme</button>
-    </header>
+      <div class="progress-track"><div class="progress-fill" id="thesis-progress" style="width: 0%"></div></div>
 
-    <div class="counters">
-      <div class="counter">
-        <div class="num mono" id="dayNum">-</div>
-        <div class="lbl">Day of PhD</div>
+      <div class="journey-section">
+        <div class="journey-title">The journey so far</div>
+        <div class="journey-subtitle">
+          Each goal has steps. Tick steps as you complete them, or drop what no longer makes sense. The pattern of your completions reveals the shape
+          of your path.
+        </div>
+        <div class="cat-nodes" id="cat-nodes"></div>
+        <div class="journey-stats">
+          <div class="journey-stat">
+            <div class="journey-stat-number" id="stat-steps-done">0</div>
+            <div class="journey-stat-label">Steps done</div>
+          </div>
+          <div class="journey-stat">
+            <div class="journey-stat-number" id="stat-goals-done">0</div>
+            <div class="journey-stat-label">Goals reached</div>
+          </div>
+          <div class="journey-stat">
+            <div class="journey-stat-number" id="stat-dropped">0</div>
+            <div class="journey-stat-label">Dropped</div>
+          </div>
+          <div class="journey-stat">
+            <div class="journey-stat-number" id="stat-categories">0</div>
+            <div class="journey-stat-label">Domains touched</div>
+          </div>
+          <div class="journey-stat">
+            <div class="journey-stat-number" id="stat-shape">-</div>
+            <div class="journey-stat-label">Trajectory</div>
+          </div>
+        </div>
+        <div class="journey-pattern">
+          <div class="journey-pattern-label">Reading your path</div>
+          <div class="journey-pattern-text" id="pattern-text">Start ticking steps to see your trajectory take shape.</div>
+        </div>
       </div>
-      <div class="counter">
-        <div class="num mono" id="toSub">-</div>
-        <div class="lbl">Days to submission</div>
+
+      <div id="action-sections"></div>
+
+      <div class="section-block">
+        <div class="section-heading">
+          <div class="section-heading-dot" style="background: var(--cat-career)"></div>
+          <div class="section-heading-text">Downloadable CVs</div>
+          <div class="section-heading-line"></div>
+        </div>
+        <div class="downloads-grid">
+          <a class="download-card" href="https://masterpranjal.github.io/pranjal.github.io/assets/pdf/Pranjal_Jain_CV_Academic.pdf" target="_blank">
+            <div class="download-card-title">Full Academic CV</div>
+            <div class="download-card-desc">Academic positions, fellowships, conferences, grants</div>
+            <div class="download-card-link">PDF - 5 pages</div>
+          </a>
+          <a
+            class="download-card"
+            href="https://masterpranjal.github.io/pranjal.github.io/assets/pdf/Pranjal_Jain_CV_Community_Engagement.pdf"
+            target="_blank"
+          >
+            <div class="download-card-title">Community Engagement CV</div>
+            <div class="download-card-desc">Community-facing, public engagement, council roles</div>
+            <div class="download-card-link">PDF - 2 pages</div>
+          </a>
+          <a class="download-card" href="https://masterpranjal.github.io/pranjal.github.io/assets/pdf/Pranjal_Jain_CV_LSW_Admin.pdf" target="_blank">
+            <div class="download-card-title">Research Admin CV (LSW)</div>
+            <div class="download-card-desc">Research organisation admin and coordination roles</div>
+            <div class="download-card-link">PDF - 2 pages</div>
+          </a>
+          <a
+            class="download-card"
+            href="https://masterpranjal.github.io/pranjal.github.io/assets/pdf/Pranjal_Jain_Cover_Letter_Swansea_Council.pdf"
+            target="_blank"
+          >
+            <div class="download-card-title">Cover Letter - Swansea Council</div>
+            <div class="download-card-desc">Community Engagement Transformation Officer</div>
+            <div class="download-card-link">PDF - 1 page</div>
+          </a>
+        </div>
       </div>
-      <div class="counter">
-        <div class="num mono" id="streakNum">-</div>
-        <div class="lbl">Day streak</div>
+
+      <div class="section-block">
+        <div class="section-heading">
+          <div class="section-heading-dot" style="background: var(--text-faint)"></div>
+          <div class="section-heading-text">Watching & Tracking</div>
+          <div class="section-heading-line"></div>
+        </div>
+        <div class="watch-list">
+          <div class="watch-item">
+            <div class="watch-dot" style="background: var(--accent)"></div>
+            <div>
+              <div class="watch-title">RAEng Green Future Fellowship</div>
+              <div class="watch-note">Funding opportunity - track eligibility and deadline.</div>
+            </div>
+          </div>
+          <div class="watch-item">
+            <div class="watch-dot" style="background: var(--accent)"></div>
+            <div>
+              <div class="watch-title">NERC Urgency Funding (up to GBP 100k)</div>
+              <div class="watch-note">Funding opportunity - track call details.</div>
+            </div>
+          </div>
+          <div class="watch-item">
+            <div class="watch-dot"></div>
+            <div>
+              <div class="watch-title">UKRI PhD Internship with Senedd Research</div>
+              <div class="watch-note">Missed this cycle. Watch for next cohort.</div>
+            </div>
+          </div>
+          <div class="watch-item">
+            <div class="watch-dot"></div>
+            <div>
+              <div class="watch-title">UK Parliament Thematic Research Lead</div>
+              <div class="watch-note">Next cohort April 2027. POST/UKRI.</div>
+            </div>
+          </div>
+          <div class="watch-item">
+            <div class="watch-dot"></div>
+            <div>
+              <div class="watch-title">SPG: Apply for full membership</div>
+              <div class="watch-note">Study of Parliament Group - welcomes Wales academics.</div>
+            </div>
+          </div>
+          <div class="watch-item">
+            <div class="watch-dot" style="background: var(--urgent)"></div>
+            <div>
+              <div class="watch-title">Senedd Climate Change Committee</div>
+              <div class="watch-note">Live consultation - submit academic evidence.</div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <div class="card">
-      <h2>Today's three</h2>
-      <div class="sub">The three things that would make today count. Tap the box when done.</div>
-      <div id="bigthree"></div>
-    </div>
+      <div class="section-block" id="completed-section" style="display: none">
+        <div class="section-heading">
+          <div class="section-heading-dot" style="background: var(--positive)"></div>
+          <div class="section-heading-text">Completed - Your Trail</div>
+          <div class="section-heading-line"></div>
+        </div>
+        <div class="completed-timeline" id="completed-timeline"></div>
+      </div>
 
-    <div class="card">
-      <h2>Daily rhythm</h2>
-      <div class="sub">The practices that keep the PhD moving. Resets each morning.</div>
-      <div class="rhythm" id="rhythm"></div>
-      <div class="streak" id="streakDots" style="margin-top: 16px"></div>
-    </div>
+      <div class="section-block" id="dropped-section" style="display: none">
+        <div class="section-heading">
+          <div class="section-heading-dot" style="background: var(--dropped)"></div>
+          <div class="section-heading-text">Dropped - Paths Not Taken</div>
+          <div class="section-heading-line"></div>
+        </div>
+        <div id="dropped-list"></div>
+      </div>
 
-    <div class="card">
-      <h2>What moved forward</h2>
-      <div class="sub">One line on today, before you log off.</div>
-      <textarea id="note" placeholder="Today I..."></textarea>
+      <footer class="footer">
+        <div class="footer-text">Pranjal's Dashboard</div>
+        <div style="display: flex; gap: 12px; align-items: center">
+          <button class="reset-btn" onclick="resetAll()">Reset all</button>
+          <div class="footer-text">v28 - 01 Dec 2026</div>
+        </div>
+      </footer>
     </div>
-
-    <div class="foot">Saved in this browser only. Daily Momentum - Pranjal Jain</div>
 
     <script>
-      var PHD_START = new Date("2023-10-01");
-      var SUBMIT = new Date("2027-07-31");
-      var HABITS = [
-        { id: "write", emoji: "✍️", name: "Write / edit thesis" },
-        { id: "read", emoji: "📚", name: "Read one paper" },
-        { id: "field", emoji: "🔧", name: "Field notes / data" },
-        { id: "admin", emoji: "📨", name: "Clear admin / email" },
-        { id: "move", emoji: "🚶", name: "Move body" },
-        { id: "reflect", emoji: "💭", name: "Reflect / plan" },
-      ];
-      var KEY = "pj-daily-v1";
+      var CATEGORIES = {
+        research: { name: "PhD & Research", color: "var(--cat-research)", order: 0 },
+        community: { name: "Community & Wales", color: "var(--cat-community)", order: 1 },
+        career: { name: "Career & Applications", color: "var(--cat-career)", order: 2 },
+        training: { name: "Training & Skills", color: "var(--cat-training)", order: 3 },
+        network: { name: "Networking & Policy", color: "var(--cat-network)", order: 4 },
+        website: { name: "Website & Portfolio", color: "var(--cat-website)", order: 6 },
+      };
 
-      function todayStr(d) {
-        d = d || new Date();
-        return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+      var DROP_REASONS = [
+        { id: "cant_now", label: "Can't do it now", desc: "Timing or circumstances changed" },
+        { id: "missed", label: "Missed the deadline", desc: "Window has passed" },
+        { id: "decided_no", label: "Decided not to do it", desc: "No longer relevant to my direction" },
+      ];
+
+      // GOALS: each has steps (the journey TO the goal), a destination (what reaching the goal means)
+      var GOALS = [
+        // PhD & Research
+        {
+          id: "ethics-defend",
+          cat: "research",
+          title: "DEFEND Impact project ethics and materials",
+          destination: "Ethics cleared, materials printed, ready for impact delivery",
+          steps: [
+            { id: "ethics-defend-1", text: "Complete ethics training module" },
+            { id: "ethics-defend-2", text: "Prepare video script and calendar" },
+            { id: "ethics-defend-3", text: "Print A3 materials and must-have features list" },
+            { id: "ethics-defend-4", text: "Get sign-off from project lead" },
+          ],
+        },
+        {
+          id: "impact-iaa",
+          cat: "research",
+          title: "Impact IAA application",
+          destination: "IAA submitted with technician hours confirmed",
+          steps: [
+            { id: "impact-iaa-1", text: "Review and complete section B" },
+            { id: "impact-iaa-2", text: "Finalise technician hours and budget" },
+            { id: "impact-iaa-3", text: "Submit final IAA form" },
+          ],
+        },
+        {
+          id: "sprint09-draft",
+          cat: "research",
+          title: "Sprint 09: Discussion and conclusion draft",
+          destination: "First full draft of discussion + conclusion chapters ready for supervisor review",
+          steps: [
+            { id: "sprint09-1", text: "Draft contribution claims and structure" },
+            { id: "sprint09-2", text: "Write discussion section linking findings to literature" },
+            { id: "sprint09-3", text: "Write conclusion answering research questions" },
+            { id: "sprint09-4", text: "Send draft to supervisors for feedback" },
+          ],
+        },
+        {
+          id: "himas-iui",
+          cat: "research",
+          title: "HIMAS Workshop CfP - ACM IUI 2027",
+          destination: "Workshop paper submitted on community repair and human-AI diagnostic systems",
+          steps: [
+            { id: "himas-1", text: "Develop angle: community repair, civic tech, human-AI" },
+            { id: "himas-2", text: "Write and revise short paper" },
+            { id: "himas-3", text: "Get co-author feedback" },
+            { id: "himas-4", text: "Submit before deadline" },
+          ],
+        },
+
+        // Community & Wales
+        {
+          id: "code-club",
+          cat: "community",
+          title: "Code Club Training Workshop",
+          destination: "Trained as Code Club volunteer, ready to run sessions at The Phoenix Centre",
+          steps: [
+            { id: "code-club-1", text: "Complete pre-event registration form" },
+            { id: "code-club-2", text: "Attend full-day training at The Phoenix Centre" },
+            { id: "code-club-3", text: "Write up notes and plan first session" },
+          ],
+        },
+        {
+          id: "senedd-training",
+          cat: "community",
+          title: "Senedd academic engagement training",
+          destination: "Trained in giving evidence to Welsh Parliament committees",
+          steps: [
+            { id: "senedd-1", text: "Email knowledgeexchange@senedd.wales to book slot" },
+            { id: "senedd-2", text: "Attend the training session" },
+            { id: "senedd-3", text: "Make notes on how to structure written evidence" },
+            { id: "senedd-4", text: "Identify one committee inquiry relevant to repair/circular economy" },
+          ],
+        },
+        {
+          id: "nhs-digital",
+          cat: "community",
+          title: "NHS Wales Digital Champion training",
+          destination: "Qualified as NHS Wales Digital Champion, connecting digital inclusion to research",
+          steps: [
+            { id: "nhs-1", text: "Register for a training date (Oct 2026 - Mar 2027)" },
+            { id: "nhs-2", text: "Complete the training programme" },
+            { id: "nhs-3", text: "Write up how digital inclusion connects to repair research" },
+          ],
+        },
+        {
+          id: "evex-form",
+          cat: "community",
+          title: "EvEx (Evidence Exchange) researcher registration",
+          destination: "Listed on EvEx as available for researcher-policy maker matchmaking",
+          steps: [
+            { id: "evex-1", text: "Complete the EvEx researcher registration form" },
+            { id: "evex-2", text: "Attend the introductory training session" },
+            { id: "evex-3", text: "Identify policy areas matching your expertise" },
+          ],
+        },
+        {
+          id: "lsw-edi",
+          cat: "community",
+          title: "LSW EDI Advisory Group",
+          destination: "Serving as co-opted member, influencing EDI in Welsh research and innovation",
+          steps: [
+            { id: "lsw-edi-1", text: "Submit expression of interest (done)" },
+            { id: "lsw-edi-2", text: "Attend first advisory group meeting" },
+            { id: "lsw-edi-3", text: "Contribute to at least one EDI initiative or consultation" },
+          ],
+        },
+
+        // Career & Applications
+        {
+          id: "swansea-council",
+          cat: "career",
+          title: "Swansea Council Community Engagement internship",
+          destination: "Paid internship secured in Social Services community engagement",
+          steps: [
+            { id: "council-1", text: "Submit application and cover letter (done)" },
+            { id: "council-2", text: "Follow up on application status" },
+            { id: "council-3", text: "Prepare for interview if shortlisted" },
+          ],
+        },
+        {
+          id: "cv-suite",
+          cat: "career",
+          title: "CV suite: tailored for different opportunities",
+          destination: "Ready-to-send CVs for academic, community, and admin roles",
+          steps: [
+            { id: "cv-suite-1", text: "Complete full academic CV (5 pages) (done)" },
+            { id: "cv-suite-2", text: "Complete community engagement CV (2 pages) (done)" },
+            { id: "cv-suite-3", text: "Complete LSW admin CV (2 pages) (done)" },
+            { id: "cv-suite-4", text: "Review and update all CVs quarterly" },
+          ],
+        },
+        {
+          id: "career-direction",
+          cat: "career",
+          title: "Career direction: lectureships and fellowships",
+          destination: "Clear shortlist of target positions with application timeline",
+          steps: [
+            { id: "career-1", text: "Research lectureship openings in Wales and UK (HCI/CSCW)" },
+            { id: "career-2", text: "Identify 3-5 fellowship schemes matching your profile" },
+            { id: "career-3", text: "Draft a research statement for applications" },
+            { id: "career-4", text: "Get feedback from supervisors on career strategy" },
+          ],
+        },
+
+        // Training & Skills
+        {
+          id: "conversation-writing",
+          cat: "training",
+          title: "The Conversation academic writing",
+          destination: "Article published in The Conversation reaching non-academic audiences",
+          steps: [
+            { id: "conv-1", text: "Register for the weekly Zoom sessions" },
+            { id: "conv-2", text: "Attend at least 3 training sessions" },
+            { id: "conv-3", text: "Take notes on pitching and writing for public audiences" },
+            { id: "conv-4", text: "Draft an article about repair/tacit knowledge for The Conversation" },
+            { id: "conv-5", text: "Submit article to The Conversation editors" },
+          ],
+        },
+        {
+          id: "abilitynet-webinar",
+          cat: "training",
+          title: "AbilityNet webinar: health apps and accessibility",
+          destination: "Notes on accessibility and health apps informing inclusive design thinking",
+          steps: [
+            { id: "ability-1", text: "Register for the webinar (26 Nov, 1:00-1:45pm)" },
+            { id: "ability-2", text: "Attend the webinar" },
+            { id: "ability-3", text: "Write up key takeaways relevant to your research" },
+          ],
+        },
+
+        // Networking & Policy
+        {
+          id: "nagham-uwl",
+          cat: "network",
+          title: "Fixers' Ledger budget with Nagham (UWL)",
+          destination: "Budget agreed and Fixers' Ledger collaboration moving forward",
+          steps: [
+            { id: "nagham-1", text: "Review pro2 Residency thread and budget allocation" },
+            { id: "nagham-2", text: "Draft budget breakdown" },
+            { id: "nagham-3", text: "Reply to Nagham with proposed figures" },
+            { id: "nagham-4", text: "Finalise budget agreement" },
+          ],
+        },
+        {
+          id: "spg-daniel",
+          cat: "network",
+          title: "SPG exec committee - Daniel Gover",
+          destination: "Connected with SPG, pathway to full membership and Wales/NI/Scotland co-option",
+          steps: [
+            { id: "spg-1", text: "Email Daniel Gover at d.p.gover@qmul.ac.uk" },
+            { id: "spg-2", text: "Express interest in Wales/NI/Scotland co-option" },
+            { id: "spg-3", text: "Apply for SPG full membership if eligible" },
+          ],
+        },
+        {
+          id: "ri-event",
+          cat: "network",
+          title: "R&I 2026: Celebration of Collaborations & Partnerships",
+          destination: "New connections made at R&I event, follow-ups sent",
+          steps: [
+            { id: "ri-1", text: "Attend event at Great Hall, Bay Campus (14:00-19:45)" },
+            { id: "ri-2", text: "Collect contacts and note collaboration opportunities" },
+            { id: "ri-3", text: "Send follow-up emails within one week" },
+          ],
+        },
+
+        // Website & Portfolio
+        {
+          id: "web-blog-edi",
+          cat: "website",
+          title: "Blog: Vision, mission, and EDI advisory group post",
+          destination: "Published on personal website, shareable with LSW and colleagues",
+          steps: [
+            { id: "web-edi-1", text: "Write and publish the blog post (done)" },
+            { id: "web-edi-2", text: "Share link with LSW contacts and on LinkedIn" },
+          ],
+        },
+        {
+          id: "web-blog-khoj",
+          cat: "website",
+          title: "Blog: Named the blog Khoj + explanation post",
+          destination: "Blog identity established with cultural and personal context",
+          steps: [
+            { id: "web-khoj-1", text: "Write and publish the naming post (done)" },
+            { id: "web-khoj-2", text: "Update blog header and description in config (done)" },
+          ],
+        },
+        {
+          id: "web-blog-msc",
+          cat: "website",
+          title: "Blog: MSc eye tracking project post",
+          destination: "MSc work documented and linked to PhD narrative on the website",
+          steps: [
+            { id: "web-msc-1", text: "Write and publish the reflection post (done)" },
+            { id: "web-msc-2", text: "Add CDT project page link (done)" },
+          ],
+        },
+        {
+          id: "web-cvs",
+          cat: "website",
+          title: "CV page: downloadable CVs organized by purpose",
+          destination: "Visitors can find and download the right CV for their context",
+          steps: [
+            { id: "web-cvs-1", text: "Upload all 4 PDFs (done)" },
+            { id: "web-cvs-2", text: "Organize downloads by job type with labels (done)" },
+          ],
+        },
+        {
+          id: "web-cv-profile",
+          cat: "website",
+          title: "CV profile: expanded General Information",
+          destination: "CV page shows full academic profile with all relevant sections",
+          steps: [
+            { id: "web-prof-1", text: "Expand General Information to 12 fields (done)" },
+            { id: "web-prof-2", text: "Add workshops/talks and summer schools sections (done)" },
+            { id: "web-prof-3", text: "Add policy communication to methods and skills (done)" },
+            { id: "web-prof-4", text: "Verify General Information renders correctly on live site" },
+          ],
+        },
+        {
+          id: "web-cleanup",
+          cat: "website",
+          title: "Remove template demo blog posts",
+          destination: "Clean website with only your own content",
+          steps: [
+            { id: "web-clean-1", text: "Identify and remove all 31 al-folio template posts (done)" },
+            { id: "web-clean-2", text: "Verify only your 4 posts remain (done)" },
+          ],
+        },
+        {
+          id: "web-ecscw-fix",
+          cat: "website",
+          title: "Fix ECSCW location: Newcastle, not Oulu",
+          destination: "Correct information on the website",
+          steps: [{ id: "web-ecscw-1", text: "Update news announcement with correct location (done)" }],
+        },
+      ];
+
+      // State: {stepId: timestamp} for done, {stepId: {dropped:true, reason:'id', date:timestamp}} for dropped
+      var state = {};
+      try {
+        state = JSON.parse(localStorage.getItem("pj-dash-v28") || "{}");
+      } catch (e) {
+        state = {};
       }
-      function load() {
+
+      function saveState() {
         try {
-          return JSON.parse(localStorage.getItem(KEY)) || {};
-        } catch (e) {
-          return {};
-        }
-      }
-      function save(s) {
-        try {
-          localStorage.setItem(KEY, JSON.stringify(s));
+          localStorage.setItem("pj-dash-v28", JSON.stringify(state));
         } catch (e) {}
       }
-      var state = load();
-      var today = todayStr();
-      if (!state.days) state.days = {};
-      if (!state.days[today]) state.days[today] = { three: ["", "", ""], threeDone: [false, false, false], habits: {}, note: "" };
-      var day = state.days[today];
 
-      // theme
-      function applyTheme() {
-        if (state.theme) document.documentElement.setAttribute("data-theme", state.theme);
+      function getStepState(stepId) {
+        var s = state[stepId];
+        if (!s) return "pending";
+        if (typeof s === "string") return "done";
+        if (s && s.dropped) return "dropped";
+        return "pending";
       }
-      applyTheme();
-      document.getElementById("themeBtn").onclick = function () {
-        var cur = document.documentElement.getAttribute("data-theme");
-        var isDark = cur === "dark" || (!cur && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        state.theme = isDark ? "light" : "dark";
-        document.documentElement.setAttribute("data-theme", state.theme);
-        save(state);
-      };
 
-      // header
-      var h = new Date().getHours();
-      var greet = h < 12 ? "Good morning." : h < 18 ? "Good afternoon." : "Good evening.";
-      document.getElementById("greeting").textContent = greet;
-      document.getElementById("datebar").textContent = new Date().toLocaleDateString("en-GB", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      });
-
-      var dayNum = Math.floor((new Date() - PHD_START) / 864e5);
-      var toSub = Math.ceil((SUBMIT - new Date()) / 864e5);
-      document.getElementById("dayNum").textContent = dayNum;
-      document.getElementById("toSub").textContent = toSub;
-
-      // big three
-      var b3 = document.getElementById("bigthree");
-      ["1", "2", "3"].forEach(function (r, i) {
-        var row = document.createElement("div");
-        row.className = "slot" + (day.threeDone[i] ? " done" : "");
-        var chk = document.createElement("div");
-        chk.className = "check" + (day.threeDone[i] ? " on" : "");
-        chk.onclick = function () {
-          day.threeDone[i] = !day.threeDone[i];
-          row.className = "slot" + (day.threeDone[i] ? " done" : "");
-          chk.className = "check" + (day.threeDone[i] ? " on" : "");
-          save(state);
-        };
-        var span = document.createElement("span");
-        span.className = "rank";
-        span.textContent = r;
-        var inp = document.createElement("input");
-        inp.type = "text";
-        inp.placeholder = "Priority " + r + "...";
-        inp.value = day.three[i] || "";
-        inp.oninput = function () {
-          day.three[i] = inp.value;
-          save(state);
-        };
-        row.appendChild(chk);
-        row.appendChild(span);
-        row.appendChild(inp);
-        b3.appendChild(row);
-      });
-
-      // rhythm
-      var rh = document.getElementById("rhythm");
-      HABITS.forEach(function (hab) {
-        var el = document.createElement("div");
-        var on = !!day.habits[hab.id];
-        el.className = "habit" + (on ? " on" : "");
-        el.innerHTML = '<span class="emoji">' + hab.emoji + '</span><span class="name">' + hab.name + "</span>";
-        el.onclick = function () {
-          day.habits[hab.id] = !day.habits[hab.id];
-          el.className = "habit" + (day.habits[hab.id] ? " on" : "");
-          save(state);
-          renderStreak();
-        };
-        rh.appendChild(el);
-      });
-
-      // note
-      var note = document.getElementById("note");
-      note.value = day.note || "";
-      note.oninput = function () {
-        day.note = note.value;
-        save(state);
-      };
-
-      // streak: a day counts if >=3 habits done
-      function dayHit(ds) {
-        var d = state.days[ds];
-        if (!d) return false;
-        return (
-          Object.keys(d.habits).filter(function (k) {
-            return d.habits[k];
-          }).length >= 3
-        );
-      }
-      function computeStreak() {
-        var n = 0;
-        var d = new Date();
-        // if today not yet a hit, start counting from yesterday
-        if (!dayHit(todayStr(d))) d.setDate(d.getDate() - 1);
-        while (dayHit(todayStr(d))) {
-          n++;
-          d.setDate(d.getDate() - 1);
+      function toggleStep(stepId, evt) {
+        if (evt) evt.stopPropagation();
+        var current = getStepState(stepId);
+        if (current === "done") {
+          delete state[stepId];
+        } else if (current === "dropped") {
+          // un-drop
+          delete state[stepId];
+        } else {
+          state[stepId] = new Date().toISOString();
         }
-        return n;
+        saveState();
+        render();
       }
-      function renderStreak() {
-        document.getElementById("streakNum").textContent = computeStreak();
-        var wrap = document.getElementById("streakDots");
-        wrap.innerHTML = "";
-        for (var i = 13; i >= 0; i--) {
-          var d = new Date();
-          d.setDate(d.getDate() - i);
-          var ds = todayStr(d);
-          var dot = document.createElement("div");
-          dot.className = "daydot" + (dayHit(ds) ? " hit" : "") + (i === 0 ? " today" : "");
-          dot.textContent = d.getDate();
-          dot.title = ds;
-          wrap.appendChild(dot);
+
+      function dropStep(stepId, reasonId) {
+        state[stepId] = { dropped: true, reason: reasonId, date: new Date().toISOString() };
+        saveState();
+        closeAllDropMenus();
+        render();
+      }
+
+      function closeAllDropMenus() {
+        document.querySelectorAll(".drop-menu").forEach(function (m) {
+          m.classList.remove("open");
+        });
+      }
+
+      function toggleDropMenu(stepId, evt) {
+        evt.stopPropagation();
+        var menu = document.getElementById("drop-" + stepId);
+        var wasOpen = menu.classList.contains("open");
+        closeAllDropMenus();
+        if (!wasOpen) menu.classList.add("open");
+      }
+
+      function resetAll() {
+        if (confirm("Reset all progress? This cannot be undone.")) {
+          state = {};
+          saveState();
+          render();
         }
       }
-      save(state);
-      renderStreak();
+
+      document.addEventListener("click", function () {
+        closeAllDropMenus();
+      });
+
+      function getGoalState(goal) {
+        var doneCount = 0,
+          droppedCount = 0,
+          total = goal.steps.length;
+        goal.steps.forEach(function (s) {
+          var st = getStepState(s.id);
+          if (st === "done") doneCount++;
+          if (st === "dropped") droppedCount++;
+        });
+        return {
+          done: doneCount,
+          dropped: droppedCount,
+          total: total,
+          allDone: doneCount === total,
+          allResolved: doneCount + droppedCount === total,
+        };
+      }
+
+      function getCatStats() {
+        var stats = {};
+        Object.keys(CATEGORIES).forEach(function (c) {
+          stats[c] = { totalGoals: 0, doneGoals: 0, totalSteps: 0, doneSteps: 0, droppedSteps: 0 };
+        });
+        GOALS.forEach(function (g) {
+          var gs = getGoalState(g);
+          stats[g.cat].totalGoals++;
+          stats[g.cat].totalSteps += gs.total;
+          stats[g.cat].doneSteps += gs.done;
+          stats[g.cat].droppedSteps += gs.dropped;
+          if (gs.allDone) stats[g.cat].doneGoals++;
+        });
+        return stats;
+      }
+
+      function getTrajectoryShape(catStats) {
+        var activeCats = [],
+          totalDone = 0,
+          totalDropped = 0;
+        Object.keys(catStats).forEach(function (c) {
+          if (catStats[c].doneSteps > 0) activeCats.push(c);
+          totalDone += catStats[c].doneSteps;
+          totalDropped += catStats[c].droppedSteps;
+        });
+        if (totalDone === 0) return { shape: "-", text: "Start ticking steps to see your trajectory take shape." };
+        if (totalDone <= 3)
+          return {
+            shape: "Starting",
+            text: "You have taken the first steps. The direction is not yet clear - keep going and the pattern will emerge.",
+          };
+
+        var maxCat = activeCats.reduce(function (a, b) {
+          return catStats[a].doneSteps > catStats[b].doneSteps ? a : b;
+        });
+        var maxDone = catStats[maxCat].doneSteps;
+        var spread = activeCats.length;
+        var concentration = maxDone / totalDone;
+
+        var dropNote = "";
+        if (totalDropped > 2)
+          dropNote = " You have also made deliberate choices about what not to pursue - that clarity is itself a signal of direction.";
+
+        if (spread <= 2 && concentration > 0.6)
+          return {
+            shape: "Linear",
+            text: "You are moving in a focused line through " + CATEGORIES[maxCat].name.toLowerCase() + ". Deep, not wide." + dropNote,
+          };
+        if (spread >= 5)
+          return {
+            shape: "Radial",
+            text: "You are reaching out in many directions at once - " + spread + " domains active. Building a broad foundation." + dropNote,
+          };
+        if (spread >= 3 && concentration < 0.45)
+          return {
+            shape: "Zigzag",
+            text:
+              "You are moving across domains - " +
+              activeCats
+                .map(function (c) {
+                  return CATEGORIES[c].name.toLowerCase();
+                })
+                .join(", ") +
+              ". The shape of someone who crosses borders." +
+              dropNote,
+          };
+        if (spread >= 3 && concentration >= 0.45)
+          return {
+            shape: "Anchored",
+            text:
+              "Home base in " +
+              CATEGORIES[maxCat].name.toLowerCase() +
+              ", reaching into " +
+              (spread - 1) +
+              " other domains. Depth and breadth together." +
+              dropNote,
+          };
+        return {
+          shape: "Curving",
+          text:
+            "Your path is bending - touching " +
+            activeCats
+              .map(function (c) {
+                return CATEGORIES[c].name.toLowerCase();
+              })
+              .join(" and ") +
+            ". Curves connect things that parallel lines cannot." +
+            dropNote,
+        };
+      }
+
+      function render() {
+        var catStats = getCatStats();
+        var catKeys = Object.keys(CATEGORIES).sort(function (a, b) {
+          return CATEGORIES[a].order - CATEGORIES[b].order;
+        });
+
+        var totalStepsDone = 0,
+          totalGoalsDone = 0,
+          totalDropped = 0,
+          activeCats = [];
+        catKeys.forEach(function (c) {
+          totalStepsDone += catStats[c].doneSteps;
+          totalGoalsDone += catStats[c].doneGoals;
+          totalDropped += catStats[c].droppedSteps;
+          if (catStats[c].doneSteps > 0) activeCats.push(c);
+        });
+
+        // Cat nodes
+        var nodesHtml = "";
+        catKeys.forEach(function (c) {
+          var s = catStats[c];
+          var active = s.doneSteps > 0 ? " active" : "";
+          nodesHtml +=
+            '<div class="cat-node' +
+            active +
+            '"><div class="cat-node-dot" style="background:' +
+            CATEGORIES[c].color +
+            '"></div><span class="cat-node-name">' +
+            CATEGORIES[c].name +
+            '</span><span class="cat-node-count">' +
+            s.doneGoals +
+            "/" +
+            s.totalGoals +
+            " goals</span></div>";
+        });
+        document.getElementById("cat-nodes").innerHTML = nodesHtml;
+
+        // Stats
+        document.getElementById("stat-steps-done").textContent = totalStepsDone;
+        document.getElementById("stat-goals-done").textContent = totalGoalsDone;
+        document.getElementById("stat-dropped").textContent = totalDropped;
+        document.getElementById("stat-categories").textContent = activeCats.length + "/" + catKeys.length;
+        var traj = getTrajectoryShape(catStats);
+        document.getElementById("stat-shape").textContent = traj.shape;
+        document.getElementById("pattern-text").textContent = traj.text;
+
+        // Goal sections
+        var sectionsHtml = "";
+        catKeys.forEach(function (c) {
+          var catGoals = GOALS.filter(function (g) {
+            return g.cat === c;
+          });
+          if (catGoals.length === 0) return;
+          var anyPending = catGoals.some(function (g) {
+            var gs = getGoalState(g);
+            return !gs.allResolved;
+          });
+          if (!anyPending) return;
+
+          sectionsHtml +=
+            '<div class="section-block"><div class="section-heading"><div class="section-heading-dot" style="background:' +
+            CATEGORIES[c].color +
+            '"></div><div class="section-heading-text">' +
+            CATEGORIES[c].name +
+            '</div><div class="section-heading-line"></div></div>';
+
+          catGoals.forEach(function (goal) {
+            var gs = getGoalState(goal);
+            if (gs.allResolved) return;
+            var pct = gs.total > 0 ? Math.round((gs.done / gs.total) * 100) : 0;
+            var doneClass = gs.allDone ? " all-done" : "";
+
+            sectionsHtml += '<div class="goal-card' + doneClass + '" style="--gc:' + CATEGORIES[c].color + '">';
+            sectionsHtml += '<div style="position:absolute;top:0;left:0;width:3px;height:100%;background:' + CATEGORIES[c].color + '"></div>';
+            sectionsHtml += '<div class="goal-header"><div class="goal-info"><div class="goal-title">' + goal.title + "</div>";
+            sectionsHtml += '<div class="goal-destination">' + goal.destination + "</div>";
+            sectionsHtml +=
+              '<div class="goal-meta"><span class="tag tag-cat" style="background:' +
+              CATEGORIES[c].color +
+              '">' +
+              CATEGORIES[c].name.split(" ")[0] +
+              '</span><span class="tag tag-date">' +
+              gs.done +
+              "/" +
+              gs.total +
+              " steps</span></div>";
+            sectionsHtml += "</div></div>";
+
+            // Progress bar
+            sectionsHtml +=
+              '<div class="goal-progress"><div class="goal-progress-fill" style="width:' +
+              pct +
+              "%;background:" +
+              CATEGORIES[c].color +
+              '"></div></div>';
+
+            // Steps
+            sectionsHtml += '<div class="goal-steps">';
+            goal.steps.forEach(function (step) {
+              var ss = getStepState(step.id);
+              var cls = ss === "done" ? " done" : ss === "dropped" ? " dropped" : "";
+              sectionsHtml += '<div class="step' + cls + '">';
+              sectionsHtml += '<div class="step-connector"></div>';
+              sectionsHtml += '<div class="step-check" onclick="toggleStep(\'' + step.id + "',event)\"></div>";
+              sectionsHtml += '<div class="step-text" onclick="toggleStep(\'' + step.id + "',event)\">" + step.text + "</div>";
+
+              if (ss === "pending") {
+                sectionsHtml +=
+                  '<div style="position:relative;flex-shrink:0"><button class="drop-btn" onclick="toggleDropMenu(\'' +
+                  step.id +
+                  "',event)\">drop</button>";
+                sectionsHtml += '<div class="drop-menu" id="drop-' + step.id + '">';
+                DROP_REASONS.forEach(function (r) {
+                  sectionsHtml +=
+                    '<button class="drop-option" onclick="dropStep(\'' +
+                    step.id +
+                    "','" +
+                    r.id +
+                    "')\">" +
+                    r.label +
+                    '<span class="drop-option-reason">' +
+                    r.desc +
+                    "</span></button>";
+                });
+                sectionsHtml += "</div></div>";
+              }
+
+              if (ss === "dropped") {
+                var info = state[step.id];
+                var reason = DROP_REASONS.find(function (r) {
+                  return r.id === info.reason;
+                });
+                sectionsHtml += '<div class="step-drop-reason">' + (reason ? reason.label : "Dropped") + "</div>";
+              }
+
+              if (ss === "done") {
+                var d = new Date(state[step.id]);
+                sectionsHtml +=
+                  "<div style=\"font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--positive);flex-shrink:0\">" +
+                  d.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
+                  "</div>";
+              }
+
+              sectionsHtml += "</div>";
+            });
+            sectionsHtml += "</div></div>";
+          });
+          sectionsHtml += "</div>";
+        });
+        document.getElementById("action-sections").innerHTML = sectionsHtml;
+
+        // Completed goals timeline
+        var completedGoals = GOALS.filter(function (g) {
+          return getGoalState(g).allDone;
+        });
+        if (completedGoals.length > 0) {
+          document.getElementById("completed-section").style.display = "";
+          var tlHtml = "";
+          completedGoals.forEach(function (g) {
+            // Use the latest step completion date
+            var latest = "";
+            g.steps.forEach(function (s) {
+              var d = state[s.id];
+              if (typeof d === "string" && d > latest) latest = d;
+            });
+            var dt = latest ? new Date(latest) : new Date();
+            tlHtml +=
+              '<div class="timeline-entry"><div class="timeline-dot" style="background:' +
+              CATEGORIES[g.cat].color +
+              '"></div><div class="timeline-content"><div class="timeline-title">' +
+              g.title +
+              '</div><div style="font-size:12px;color:var(--accent);margin:2px 0">' +
+              g.destination +
+              '</div><div class="timeline-date">' +
+              dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) +
+              " - " +
+              CATEGORIES[g.cat].name +
+              "</div></div></div>";
+          });
+          document.getElementById("completed-timeline").innerHTML = tlHtml;
+        } else {
+          document.getElementById("completed-section").style.display = "none";
+        }
+
+        // Dropped steps list
+        var droppedSteps = [];
+        GOALS.forEach(function (g) {
+          g.steps.forEach(function (s) {
+            if (getStepState(s.id) === "dropped") {
+              droppedSteps.push({ step: s, goal: g, info: state[s.id] });
+            }
+          });
+        });
+        if (droppedSteps.length > 0) {
+          document.getElementById("dropped-section").style.display = "";
+          var dHtml = "";
+          droppedSteps.forEach(function (d) {
+            var reason = DROP_REASONS.find(function (r) {
+              return r.id === d.info.reason;
+            });
+            var dt = new Date(d.info.date);
+            dHtml +=
+              '<div style="display:flex;gap:10px;padding:6px 0;align-items:flex-start"><div style="width:11px;height:11px;border-radius:50%;background:var(--dropped);flex-shrink:0;margin-top:3px"></div><div><div style="font-size:13px;color:var(--text-muted);text-decoration:line-through">' +
+              d.step.text +
+              "</div><div style=\"font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-faint)\">" +
+              (reason ? reason.label : "Dropped") +
+              " - " +
+              dt.toLocaleDateString("en-GB", { day: "numeric", month: "short" }) +
+              " - from: " +
+              d.goal.title +
+              "</div></div></div>";
+          });
+          document.getElementById("dropped-list").innerHTML = dHtml;
+        } else {
+          document.getElementById("dropped-section").style.display = "none";
+        }
+      }
+
+      // Clock
+      function tick() {
+        var n = new Date();
+        document.getElementById("live-clock").textContent =
+          String(n.getHours()).padStart(2, "0") + ":" + String(n.getMinutes()).padStart(2, "0") + ":" + String(n.getSeconds()).padStart(2, "0");
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      (function () {
+        var days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        var n = new Date();
+        document.getElementById("dateline").textContent = days[n.getDay()] + ", " + n.getDate() + " " + months[n.getMonth()] + " " + n.getFullYear();
+        var h = n.getHours();
+        document.querySelector(".greeting").innerHTML =
+          (h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening") + ", <strong>Pranjal</strong>.";
+      })();
+
+      var THESIS_DEADLINE = new Date("2027-07-31T23:59:59+00:00");
+      var THESIS_START = new Date("2023-10-01T00:00:00+00:00");
+      var THESIS_TOTAL_DAYS = Math.ceil((THESIS_DEADLINE - THESIS_START) / 86400000);
+      function updateCountdown() {
+        var now = new Date(),
+          diff = THESIS_DEADLINE - now;
+        if (diff <= 0) {
+          document.getElementById("phd-days").textContent = "0";
+          document.getElementById("phd-hms").textContent = "Submitted!";
+          document.getElementById("thesis-progress").style.width = "100%";
+          return;
+        }
+        var days = Math.floor(diff / 86400000);
+        document.getElementById("phd-days").textContent = days;
+        document.getElementById("phd-hms").textContent =
+          String(Math.floor((diff % 86400000) / 3600000)).padStart(2, "0") +
+          " h " +
+          String(Math.floor((diff % 3600000) / 60000)).padStart(2, "0") +
+          " m " +
+          String(Math.floor((diff % 60000) / 1000)).padStart(2, "0") +
+          " s";
+        var elapsed = THESIS_TOTAL_DAYS - days;
+        document.getElementById("thesis-progress").style.width = Math.min(100, Math.round((elapsed / THESIS_TOTAL_DAYS) * 100)) + "%";
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      render();
     </script>
   </body>
 </html>
