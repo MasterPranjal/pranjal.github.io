@@ -120,7 +120,34 @@
     - "<u>Evidence synthesis:</u> Systematic literature review, Boolean search strategy, evidence synthesis, design-space mapping."
     - "<u>Fieldwork:</u> Observation, shadowing, ethnographic methods, semi-structured interviewing, participatory design, user research."
     - "<u>Analysis:</u> Thematic coding, qualitative analysis, personas, storyboards, scenarios, journey mapping."
+    - "<u>Policy communication:</u> Translating research evidence into policy-facing insights, stakeholder engagement, public interest technology."
     - "<u>Tools:</u> LaTeX, Python, R, HTML/CSS/JS, Excel, Figma, Adobe XD, Illustrator, Sketch, Miro, MongoDB."
+
+- title: Workshops, Courses and Talks
+  type: time_table
+  contents:
+    - title: "Don't Bin It, Fix It! Electronics Repair with AI"
+      institution: Swansea University (public engagement event)
+      year: 2024
+    - title: "What is HCI? Lecture series"
+      institution: theUXWhale / Online
+      year: 2020-2021
+    - title: "Privacy in the Global South Workshop"
+      institution: Indian School of Business, Bengaluru
+      year: 2019
+    - title: "Voice User Interface Design Workshop"
+      institution: theUXWhale / Online
+      year: 2021
+
+- title: Summer Schools and Advanced Training
+  type: time_table
+  contents:
+    - title: Oxford Machine Learning Summer School
+      institution: University of Oxford
+      year: 2022
+    - title: Citizen Science Summer School
+      institution: European Citizen Science Association
+      year: 2024
 
 - title: Academic Service
   type: list
