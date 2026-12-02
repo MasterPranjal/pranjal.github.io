@@ -3,7 +3,7 @@ layout: page
 title: Open Bike Commons
 description: Evidence-led community bicycle and e-bike repair pilot
 img: assets/img/12.jpg
-importance: 1
+importance: 2
 category: work
 related_publications: false
 ---

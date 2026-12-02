@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Repair knowledge flow</title>
+    <style>
+      :root {
+        --text: #6b7490;
+        --faint: #9ea4ba;
+        --line: #d0d4e2;
+        --a: #b84e38;
+        --b: #d4900a;
+        --c: #3d8454;
+        --chip: #ffffff;
+        --chipbd: #e0e3ed;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --text: #8b92a8;
+          --faint: #566080;
+          --line: #252a3c;
+          --a: #c4614a;
+          --b: #e8a020;
+          --c: #5d9b6e;
+          --chip: #161b27;
+          --chipbd: #252a3c;
+        }
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background: transparent;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+        overflow: hidden;
+      }
+      .frame {
+        position: relative;
+        max-width: 640px;
+        margin: 0 auto;
+        padding: 10px 14px;
+      }
+      .cap {
+        text-align: center;
+        font-size: 0.72rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--faint);
+        margin-bottom: 14px;
+      }
+      .track {
+        position: relative;
+        height: 72px;
+      }
+      .spine {
+        position: absolute;
+        top: 26px;
+        left: 6%;
+        right: 6%;
+        height: 2px;
+        background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+      }
+      .stage {
+        position: absolute;
+        top: 0;
+        width: 33%;
+        text-align: center;
+        transform: translateX(-50%);
+      }
+      .dot {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        margin: 18px auto 0;
+        position: relative;
+        z-index: 2;
+        background: var(--s);
+      }
+      .ring {
+        position: absolute;
+        inset: -7px;
+        border: 2px solid var(--s);
+        border-radius: 50%;
+        opacity: 0;
+        animation: pulse 4.5s ease-in-out infinite;
+        animation-delay: var(--d);
+      }
+      .lbl {
+        font-size: 0.74rem;
+        margin-top: 8px;
+        color: var(--text);
+      }
+      .mover {
+        position: absolute;
+        top: 22px;
+        left: 6%;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--b);
+        box-shadow: 0 0 6px var(--b);
+        z-index: 3;
+        animation: glide 6s linear infinite;
+      }
+      .mover.m2 {
+        animation-delay: 2s;
+        opacity: 0.6;
+      }
+      .mover.m3 {
+        animation-delay: 4s;
+        opacity: 0.4;
+      }
+      @keyframes glide {
+        0% {
+          left: 6%;
+          opacity: 0;
+        }
+        8% {
+          opacity: 1;
+        }
+        92% {
+          opacity: 1;
+        }
+        100% {
+          left: 94%;
+          opacity: 0;
+        }
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        50% {
+          opacity: 0.55;
+          transform: scale(1.15);
+        }
+      }
+      .btn {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid var(--chipbd);
+        background: var(--chip);
+        color: var(--text);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        line-height: 1;
+        padding: 0;
+      }
+      .btn:hover {
+        color: var(--a);
+      }
+      /* paused state freezes every animation */
+      .paused .mover,
+      .paused .ring {
+        animation-play-state: paused !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" id="frame">
+      <button class="btn" id="btn" aria-label="Play or pause animation" title="Play / pause">&#10074;&#10074;</button>
+      <div class="cap">From hands-on expertise to shared knowledge</div>
+      <div class="track">
+        <div class="spine"></div>
+        <div class="mover m1"></div>
+        <div class="mover m2"></div>
+        <div class="mover m3"></div>
+
+        <div class="stage" style="left: 17%">
+          <div class="dot" style="--s: var(--a)"><span class="ring" style="--s: var(--a); --d: 0s"></span></div>
+          <div class="lbl">Tacit expertise</div>
+        </div>
+        <div class="stage" style="left: 50%">
+          <div class="dot" style="--s: var(--b)"><span class="ring" style="--s: var(--b); --d: 1.5s"></span></div>
+          <div class="lbl">Made visible</div>
+        </div>
+        <div class="stage" style="left: 83%">
+          <div class="dot" style="--s: var(--c)"><span class="ring" style="--s: var(--c); --d: 3s"></span></div>
+          <div class="lbl">Shared &amp; reused</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      var frame = document.getElementById("frame");
+      var btn = document.getElementById("btn");
+      var playing = true;
+      // respect reduced-motion: start paused
+      try {
+        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          playing = false;
+          frame.classList.add("paused");
+          btn.innerHTML = "&#9654;";
+        }
+      } catch (e) {}
+      btn.addEventListener("click", function () {
+        playing = !playing;
+        if (playing) {
+          frame.classList.remove("paused");
+          btn.innerHTML = "&#10074;&#10074;";
+        } else {
+          frame.classList.add("paused");
+          btn.innerHTML = "&#9654;";
+        }
+      });
+    </script>
+  </body>
+</html>

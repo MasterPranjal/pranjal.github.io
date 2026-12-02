@@ -12,7 +12,7 @@ profile:
     <p>Computational Foundry</p>
     <p>Bay Campus, Swansea University</p>
     <p>Swansea, UK</p>
-    <img src="/pranjal.github.io/assets/img/swansea_university_logo.png" alt="Swansea University" style="margin-top:0.8rem;width:150px;max-width:100%;border-radius:6px;" />
+    <a href="https://www.swansea.ac.uk/" target="_blank" rel="noopener"><img src="/pranjal.github.io/assets/img/swansea_university_logo.png" alt="Swansea University" style="display:block;width:100%;max-width:170px;margin:1rem auto 0;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,0.14);" /></a>
 
 selected_papers: true
 social: true
@@ -34,11 +34,9 @@ I work with volunteer repair cafes across South Wales, exploring how we can desi
 
 I am featured as a [Postgraduate Researcher in the Spotlight](https://www.swansea.ac.uk/research/research-with-us/postgraduate-research/postgraduate-researcher-in-the-spotlight/pranjal-jain/) at Swansea University.
 
-## My main project: Repair Together
+My doctoral project, [Repair Together](https://sites.google.com/view/repairexpertise/home), asks how the tacit expertise of skilled repairers can be made visible and shared:
 
-My doctoral project, [Repair Together](https://sites.google.com/view/repairexpertise/home), asks how the tacit expertise of skilled repairers can be made visible and shared. Here is the shape of the work at a glance:
-
-<iframe src="{{ '/assets/html/repair-viz.html' | relative_url }}" style="width:100%;border:none;background:transparent;" title="Repair Together project summary" onload="try{this.style.height=(this.contentWindow.document.body.scrollHeight+20)+'px';}catch(e){this.style.height='760px';}"></iframe>
+<iframe src="{{ '/assets/html/repair-anim.html' | relative_url }}" scrolling="no" style="width:100%;height:150px;border:none;background:transparent;display:block;margin:0.5rem 0 1.5rem;" title="From hands-on expertise to shared knowledge"></iframe>
 
 ## Research Interests
 
