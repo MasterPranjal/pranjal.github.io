@@ -399,7 +399,14 @@
 
     <div class="foot">Saved in this browser only. Research Progress - Pranjal Jain</div>
 
+    <!-- Firebase cloud saving (harmless until firebase-config.js is filled in) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/cloud-sync.js"></script>
     <script>
+      if (window.CloudSync) CloudSync.init({ docId: "progress", storageKey: "pj-progress-v1" });
       var START = new Date("2023-10-01");
       var DUE = new Date("2027-07-31");
       var KEY = "pj-progress-v1";
@@ -456,6 +463,7 @@
         try {
           localStorage.setItem(KEY, JSON.stringify(s));
         } catch (e) {}
+        if (window.CloudSync) window.CloudSync.save(s);
       }
       var s = load();
       s.ch = s.ch || {};

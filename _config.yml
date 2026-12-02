@@ -126,6 +126,7 @@ exclude:
   - _pages/about_nicholas_micallef.md
   - purgecss.config.js
   - README.md
+  - FIREBASE_SETUP.md
   - readme_preview/
   - vendor
 keep_files:

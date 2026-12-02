@@ -42,6 +42,20 @@ That is the whole workflow. No build commands needed - GitHub does it for you.
 
 ---
 
+## Cloud saving for the dashboards
+
+The dashboard, daily and progress trackers can save your entries **to the cloud**
+so they persist and sync across all your devices, privately (only your Google
+account can read or write them). This uses a free Firebase database.
+
+- Not set up yet? The trackers still work - they just save in your browser only.
+- To turn on cloud saving, follow **`FIREBASE_SETUP.md`** (one-time, ~10 minutes),
+  then fill in your keys in `assets/js/firebase-config.js`.
+- The small pill at the bottom-left of each tracker shows the current state
+  ("Saved on this device" vs "Synced to cloud") and has the Sign in / Sign out button.
+
+---
+
 ## Navigation (the menu)
 
 The top menu is built from the pages in `_pages/`. Each page's front matter (the block between the `---` lines at the top) controls whether and where it appears:
