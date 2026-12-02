@@ -342,7 +342,14 @@
 
     <div class="foot">Saved in this browser only. Daily Momentum - Pranjal Jain</div>
 
+    <!-- Firebase cloud saving (harmless until firebase-config.js is filled in) -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+    <script src="../js/firebase-config.js"></script>
+    <script src="../js/cloud-sync.js"></script>
     <script>
+      if (window.CloudSync) CloudSync.init({ docId: "daily", storageKey: "pj-daily-v1" });
       /* ====================================================================
          HOW TO EDIT THIS PAGE (Daily Momentum)
          - PHD_START / SUBMIT: your PhD start and submission dates.
@@ -380,6 +387,7 @@
         try {
           localStorage.setItem(KEY, JSON.stringify(s));
         } catch (e) {}
+        if (window.CloudSync) window.CloudSync.save(s);
       }
       var state = load();
       var today = todayStr();
