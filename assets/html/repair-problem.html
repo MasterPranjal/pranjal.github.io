@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The problem</title>
+    <style>
+      :root {
+        --surface: #ffffff;
+        --surface-2: #f4f6fb;
+        --border: #e2e5ef;
+        --text: #1a1d2e;
+        --muted: #646c88;
+        --faint: #9ea4ba;
+        --web: #2e5fa3;
+        --llm: #b84e38;
+        --warn: #d4900a;
+        --ok: #3d8454;
+        --shadow: 0 3px 14px rgba(26, 29, 46, 0.1);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --surface: #161b27;
+          --surface-2: #1b2130;
+          --border: #272d3f;
+          --text: #e6e9f2;
+          --muted: #9298b0;
+          --faint: #4a5270;
+          --web: #5b85cc;
+          --llm: #d2715a;
+          --warn: #e8a020;
+          --ok: #6bb47f;
+          --shadow: 0 3px 16px rgba(0, 0, 0, 0.4);
+        }
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--text);
+        -webkit-font-smoothing: antialiased;
+      }
+      .frame {
+        position: relative;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 8px 12px 6px;
+      }
+      .stage {
+        position: relative;
+        height: 286px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: radial-gradient(130% 120% at 50% 0%, var(--surface-2), transparent 70%), var(--surface);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        padding: 18px;
+        text-align: center;
+      }
+      .cap {
+        position: absolute;
+        bottom: 14px;
+        left: 0;
+        right: 0;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      .cap b {
+        color: var(--text);
+        font-weight: 600;
+      }
+      .step {
+        position: absolute;
+        top: 12px;
+        left: 14px;
+        font-size: 0.66rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      /* ---------- scene timing (16s loop, 4 beats) ---------- */
+      .s1 {
+        animation: beat1 16s infinite;
+      }
+      .s2 {
+        animation: beat2 16s infinite;
+      }
+      .s3 {
+        animation: beat3 16s infinite;
+      }
+      .s4 {
+        animation: beat4 16s infinite;
+      }
+      @keyframes beat1 {
+        0%,
+        2% {
+          opacity: 0;
+        }
+        5%,
+        22% {
+          opacity: 1;
+        }
+        25%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes beat2 {
+        0%,
+        25% {
+          opacity: 0;
+        }
+        29%,
+        46% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes beat3 {
+        0%,
+        50% {
+          opacity: 0;
+        }
+        54%,
+        70% {
+          opacity: 1;
+        }
+        74%,
+        100% {
+          opacity: 0;
+        }
+      }
+      @keyframes beat4 {
+        0%,
+        74% {
+          opacity: 0;
+        }
+        78%,
+        96% {
+          opacity: 1;
+        }
+        99%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* ---------- scene 1: scattered web fragments ---------- */
+      .s1 .step {
+        color: var(--web);
+      }
+      .frag-area {
+        position: relative;
+        width: 100%;
+        height: 170px;
+      }
+      .frag {
+        position: absolute;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 5px 9px;
+        font-size: 0.72rem;
+        color: var(--muted);
+        box-shadow: 0 2px 6px rgba(26, 29, 46, 0.08);
+        white-space: nowrap;
+        animation: drift 5s ease-in-out infinite;
+      }
+      .frag::before {
+        content: "";
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--web);
+        margin-right: 6px;
+        vertical-align: middle;
+        opacity: 0.6;
+      }
+      @keyframes drift {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(var(--r));
+        }
+        50% {
+          transform: translate(var(--dx), var(--dy)) rotate(var(--r));
+        }
+      }
+      /* ---------- scene 2: LLM overflow ---------- */
+      .s2 .step {
+        color: var(--llm);
+      }
+      .llmbox {
+        width: 230px;
+        height: 118px;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        position: relative;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+      }
+      .llmhead {
+        font-size: 0.64rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--llm);
+        font-weight: 700;
+        padding: 6px 10px;
+        border-bottom: 1px solid var(--border);
+        text-align: left;
+      }
+      .stream {
+        position: absolute;
+        top: 28px;
+        left: 10px;
+        right: 10px;
+        animation: flood 3.2s linear infinite;
+      }
+      .ln {
+        height: 6px;
+        border-radius: 3px;
+        background: linear-gradient(90deg, var(--llm), var(--warn));
+        opacity: 0.5;
+        margin-bottom: 6px;
+      }
+      @keyframes flood {
+        0% {
+          transform: translateY(90px);
+        }
+        100% {
+          transform: translateY(-120px);
+        }
+      }
+      .spill {
+        position: absolute;
+        left: 50%;
+        top: 60%;
+        transform: translateX(-50%);
+        width: 250px;
+        height: 120px;
+        pointer-events: none;
+      }
+      .spill .ln {
+        position: absolute;
+        left: 50%;
+        opacity: 0;
+        animation: spillout 3.2s ease-in infinite;
+      }
+      @keyframes spillout {
+        0% {
+          opacity: 0;
+          transform: translate(-50%, 0) scaleX(0.6);
+        }
+        40% {
+          opacity: 0.6;
+        }
+        100% {
+          opacity: 0;
+          transform: translate(var(--sx), var(--sy)) scaleX(1.3);
+        }
+      }
+
+      /* ---------- scene 3: stuck ---------- */
+      .s3 .step {
+        color: var(--warn);
+      }
+      .head {
+        position: relative;
+        width: 90px;
+        height: 90px;
+      }
+      .skull {
+        position: absolute;
+        inset: 10px;
+        border: 3px solid var(--muted);
+        border-radius: 50% 50% 48% 48%;
+      }
+      .skull::before,
+      .skull::after {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--muted);
+        top: 30px;
+      }
+      .skull::before {
+        left: 20px;
+      }
+      .skull::after {
+        right: 20px;
+      }
+      .mouth {
+        position: absolute;
+        left: 50%;
+        bottom: 20px;
+        width: 20px;
+        height: 8px;
+        border-bottom: 3px solid var(--muted);
+        border-radius: 50%;
+        transform: translateX(-50%) rotate(180deg);
+      }
+      .hand {
+        position: absolute;
+        right: -6px;
+        top: 6px;
+        width: 20px;
+        height: 14px;
+        background: var(--warn);
+        border-radius: 6px 6px 7px 7px;
+        transform-origin: bottom center;
+        animation: scratch 0.9s ease-in-out infinite;
+      }
+      @keyframes scratch {
+        0%,
+        100% {
+          transform: translateY(0) rotate(-6deg);
+        }
+        50% {
+          transform: translateY(-6px) rotate(8deg);
+        }
+      }
+      .q {
+        position: absolute;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 1.5rem;
+        color: var(--warn);
+        opacity: 0;
+        animation: pop 2.4s ease-in-out infinite;
+      }
+      .q.q1 {
+        left: -26px;
+        top: 4px;
+        animation-delay: 0s;
+      }
+      .q.q2 {
+        right: -30px;
+        top: 24px;
+        font-size: 1.1rem;
+        animation-delay: 0.8s;
+      }
+      .q.q3 {
+        left: -6px;
+        top: -18px;
+        font-size: 0.9rem;
+        animation-delay: 1.6s;
+      }
+      @keyframes pop {
+        0% {
+          opacity: 0;
+          transform: translateY(6px) scale(0.6);
+        }
+        30% {
+          opacity: 1;
+          transform: translateY(-6px) scale(1);
+        }
+        70% {
+          opacity: 1;
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-16px) scale(0.9);
+        }
+      }
+
+      /* ---------- scene 4: the answer ---------- */
+      .s4 .step {
+        color: var(--ok);
+      }
+      .ans-ic {
+        width: 56px;
+        height: 56px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--ok), #6fae85);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        margin-bottom: 14px;
+        box-shadow: 0 8px 20px rgba(61, 132, 84, 0.33);
+      }
+      .ans-t {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 1.15rem;
+        max-width: 30ch;
+        line-height: 1.25;
+      }
+      .ans-s {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-top: 8px;
+        max-width: 42ch;
+      }
+
+      .btn {
+        position: absolute;
+        top: 8px;
+        right: 10px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        z-index: 10;
+      }
+      .btn:hover {
+        color: var(--llm);
+      }
+      .paused * {
+        animation-play-state: paused !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame" id="frame">
+      <div class="stage">
+        <button class="btn" id="btn" aria-label="Play or pause" title="Play / pause">&#10074;&#10074;</button>
+
+        <!-- Scene 1: scattered web -->
+        <div class="scene s1">
+          <div class="step">Searching the web</div>
+          <div class="frag-area">
+            <div class="frag" style="left: 4%; top: 6%; --r: -6deg; --dx: 10px; --dy: 8px; animation-delay: 0s">forum thread, 2013</div>
+            <div class="frag" style="left: 54%; top: 0%; --r: 5deg; --dx: -8px; --dy: 12px; animation-delay: 0.6s">"it depends..."</div>
+            <div class="frag" style="left: 30%; top: 34%; --r: -3deg; --dx: 12px; --dy: -6px; animation-delay: 1.1s">wrong model number</div>
+            <div class="frag" style="left: 68%; top: 40%; --r: 7deg; --dx: -10px; --dy: -8px; animation-delay: 0.3s">404 - page gone</div>
+            <div class="frag" style="left: 8%; top: 64%; --r: 4deg; --dx: 8px; --dy: -10px; animation-delay: 1.4s">18-min video, no fix</div>
+            <div class="frag" style="left: 46%; top: 70%; --r: -5deg; --dx: -6px; --dy: -12px; animation-delay: 0.9s">"just buy a new one"</div>
+            <div class="frag" style="left: 76%; top: 72%; --r: 3deg; --dx: -12px; --dy: 6px; animation-delay: 1.7s">no replies</div>
+          </div>
+          <div class="cap">Search the web and you get <b>scattered, conflicting fragments</b>.</div>
+        </div>
+
+        <!-- Scene 2: LLM overflow -->
+        <div class="scene s2">
+          <div class="step">Asking an LLM</div>
+          <div class="llmbox">
+            <div class="llmhead">AI assistant</div>
+            <div class="stream">
+              <div class="ln" style="width: 90%"></div>
+              <div class="ln" style="width: 70%"></div>
+              <div class="ln" style="width: 95%"></div>
+              <div class="ln" style="width: 60%"></div>
+              <div class="ln" style="width: 85%"></div>
+              <div class="ln" style="width: 75%"></div>
+              <div class="ln" style="width: 92%"></div>
+              <div class="ln" style="width: 55%"></div>
+            </div>
+          </div>
+          <div class="spill">
+            <div class="ln" style="width: 120px; --sx: -150%; --sy: 40px; animation-delay: 0s"></div>
+            <div class="ln" style="width: 100px; --sx: 60%; --sy: 60px; animation-delay: 0.6s"></div>
+            <div class="ln" style="width: 140px; --sx: -120%; --sy: 80px; animation-delay: 1.2s"></div>
+            <div class="ln" style="width: 90px; --sx: 80%; --sy: 90px; animation-delay: 1.8s"></div>
+          </div>
+          <div class="cap">Ask an LLM and the knowledge <b>overflows</b> - plausible, endless, hard to trust.</div>
+        </div>
+
+        <!-- Scene 3: stuck -->
+        <div class="scene s3">
+          <div class="step">So... now what?</div>
+          <div class="head">
+            <span class="q q1">?</span><span class="q q2">?</span><span class="q q3">?</span>
+            <div class="skull"></div>
+            <div class="mouth"></div>
+            <div class="hand"></div>
+          </div>
+          <div class="cap">...and you are <b>still stuck</b>. The fix you need is not written down anywhere.</div>
+        </div>
+
+        <!-- Scene 4: the answer -->
+        <div class="scene s4">
+          <div class="step">Where the real knowledge lives</div>
+          <div class="ans-ic">
+            <svg
+              viewBox="0 0 24 24"
+              width="28"
+              height="28"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M12 3a6 6 0 0 1 6 6c0 2.5-1.5 3.8-2.4 4.8-.6.7-.9 1.2-.9 2.2H9.3c0-1-.3-1.5-.9-2.2C7.5 12.8 6 11.5 6 9a6 6 0 0 1 6-6Z" />
+              <path d="M9.5 19h5M10.5 21.5h3" />
+            </svg>
+          </div>
+          <div class="ans-t">The expertise that actually helps lives in people's hands.</div>
+          <div class="ans-s">Repair Together makes that tacit knowledge visible - so communities can keep and share it.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var frame = document.getElementById("frame");
+        var btn = document.getElementById("btn");
+        var playing = true;
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            playing = false;
+            frame.classList.add("paused");
+            btn.innerHTML = "&#9654;";
+          }
+        } catch (e) {}
+        btn.addEventListener("click", function () {
+          playing = !playing;
+          frame.classList.toggle("paused", !playing);
+          btn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+        });
+      })();
+    </script>
+  </body>
+</html>
