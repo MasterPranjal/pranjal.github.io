@@ -105,6 +105,21 @@ ninja.data = [{
           description: "Evidence-led community bicycle and e-bike repair pilot",
           section: "Projects",handler: () => {
               window.location.href = "/pranjal.github.io/projects/1_project/";
+            },},{id: "projects-inlace",
+          title: 'INLACE',
+          description: "Digital leadership for the India-Latin American Countries Consortium",
+          section: "Projects",handler: () => {
+              window.location.href = "/pranjal.github.io/projects/inlace/";
+            },},{id: "projects-workshop-on-privacy",
+          title: 'Workshop on Privacy',
+          description: "Designing for privacy in South Asia - an MDes project taken to IndiaHCI 2020",
+          section: "Projects",handler: () => {
+              window.location.href = "/pranjal.github.io/projects/privacy_workshop/";
+            },},{id: "projects-repair-together",
+          title: 'Repair Together',
+          description: "My PhD project - making the tacit knowledge of community repairers visible and shareable",
+          section: "Projects",handler: () => {
+              window.location.href = "/pranjal.github.io/projects/repair_together/";
             },},{
       id: 'light-theme',
       title: 'Change theme to light',
