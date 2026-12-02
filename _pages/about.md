@@ -12,6 +12,7 @@ profile:
     <p>Computational Foundry</p>
     <p>Bay Campus, Swansea University</p>
     <p>Swansea, UK</p>
+    <img src="/pranjal.github.io/assets/img/swansea_university_logo.png" alt="Swansea University" style="margin-top:0.8rem;width:150px;max-width:100%;border-radius:6px;" />
 
 selected_papers: true
 social: true
@@ -33,6 +34,12 @@ I work with volunteer repair cafes across South Wales, exploring how we can desi
 
 I am featured as a [Postgraduate Researcher in the Spotlight](https://www.swansea.ac.uk/research/research-with-us/postgraduate-research/postgraduate-researcher-in-the-spotlight/pranjal-jain/) at Swansea University.
 
+## My main project: Repair Together
+
+My doctoral project, [Repair Together](https://sites.google.com/view/repairexpertise/home), asks how the tacit expertise of skilled repairers can be made visible and shared. Here is the shape of the work at a glance:
+
+<iframe src="{{ '/assets/html/repair-viz.html' | relative_url }}" style="width:100%;border:none;background:transparent;" title="Repair Together project summary" onload="try{this.style.height=(this.contentWindow.document.body.scrollHeight+20)+'px';}catch(e){this.style.height='760px';}"></iframe>
+
 ## Research Interests
 
 - **Tacit Knowledge** - How do you preserve expertise that experts themselves struggle to explain?
@@ -48,3 +55,7 @@ I am currently running fieldwork at repair cafes in Bristol and Swansea, includi
 My research is funded by the [EPSRC Centre for Doctoral Training](https://www.swansea.ac.uk/science-and-engineering/hid-cdt/) in Enhancing Human Interactions and Collaborations with Data and Intelligence Driven Systems, with support from [BT Labs](https://www.bt.com/about/innovation).
 
 Previously, I have worked on digital financial services and data privacy among low-income merchants in India - work that showed me how technology often fails the people it is meant to serve. That experience shaped my interest in designing with communities, not just for them. I co-founded [theUXWhale](http://theuxwhale.com) and contributed to initiatives that strengthen HCI research and education across South Asia.
+
+## Community and service
+
+I am committed to working for the communities I am part of, academically and locally. I contribute to [ACM SIGCHI](https://www.sigchi.org/), the international community for human-computer interaction, and to the [IEEE UK and Ireland Section](https://ieeeuki.org/), and I support engineering for social good through [IEEE SIGHT](https://sight.ieee.org/), the IEEE Special Interest Group on Humanitarian Technology. This commitment runs through everything I do, from grassroots repair cafes to international research networks.
