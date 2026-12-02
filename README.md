@@ -6,62 +6,94 @@ Personal academic website for **Pranjal Jain** - PhD researcher at the Computati
 
 ---
 
-## What this is
+## Editing cheat sheet (start here)
 
-This is my public-facing academic profile. It started as a fork of the [al-folio](https://github.com/alshedivat/al-folio) Jekyll theme and has grown into something that reflects how I actually work and think - across disciplines, across borders, and always with people at the centre.
+Everything on the site is plain text. To change something, open the file listed below, edit it, and save. Here is where each thing lives:
 
-I am building this site to do a few things:
+| I want to change...                      | Open this file                 | What to do                                                                           |
+| ---------------------------------------- | ------------------------------ | ------------------------------------------------------------------------------------ |
+| My homepage bio / intro                  | `_pages/about.md`              | Edit the text below the `---` block                                                  |
+| My CV content (education, jobs, grants)  | `_data/cv.yml`                 | Each section is a labelled list - copy an existing entry and change the values       |
+| The downloadable CV / cover letter PDFs  | `assets/pdf/` + `_pages/cv.md` | Drop a new PDF in `assets/pdf/`, then update the matching link in `_pages/cv.md`     |
+| The "career streams" chart on the CV     | `assets/html/cv-viz.html`      | Edit the `BLOCKS` list near the top (see the HOW TO EDIT note inside)                |
+| A person on the People page              | `_pages/about_<name>.md`       | Edit their bio paragraph and links                                                   |
+| Who appears on the People page (+ order) | `_pages/profiles.md`           | Each person is a block - reorder, add, or remove them                                |
+| The interactive dashboard (goals)        | `assets/html/dashboard.html`   | Edit the goals list near the top (see the HOW TO EDIT note inside)                   |
+| The Daily tracker                        | `assets/html/daily.html`       | Edit the `HABITS` list (see the HOW TO EDIT note inside)                             |
+| The Research Progress tracker            | `assets/html/progress.html`    | Edit the `CHAPTERS`, `METRICS`, `MILESTONES` lists (see the HOW TO EDIT note inside) |
+| The Journey map / timeline               | `assets/html/journey.html`     | Edit the places/timeline data near the top                                           |
+| The navigation menu (tabs + dropdowns)   | see "Navigation" below         | Each page's `nav:` and `nav_order:` control this                                     |
+| Publications                             | `_bibliography/papers.bib`     | Add a BibTeX entry; add `selected={true}` to feature it on the homepage              |
+| Social / contact links (icons)           | `_data/socials.yml`            | Edit email, GitHub, LinkedIn, Scholar, ORCID                                         |
+| Projects                                 | `_projects/*.md`               | One file per project; copy `1_project.md` as a template                              |
+| Training entries                         | `_pages/training.md`           | Edit the text below the `---` block                                                  |
+| Site-wide settings (title, description)  | `_config.yml`                  | Careful here - see "Config warning" below                                            |
 
-- **Make my research findable.** Papers, talks and ongoing PhD work in one place, linked to Google Scholar and ORCID.
-- **Show the journey, not just the destination.** An interactive map of everywhere I have studied and worked - from Vellore to Swansea - because the path matters as much as the CV line items.
-- **Track progress openly.** A live PhD dashboard where I log milestones, deadlines and submission targets. This keeps me accountable and gives collaborators a quick view of where things stand.
-- **Connect communities.** My work has always been about bridging - South Asia and Europe, design and engineering, academia and practice. The site reflects that.
+---
+
+## How to make a change and see it live
+
+1. Open the file on GitHub (click it, then the pencil icon) or edit it locally.
+2. Make your change and commit it (on GitHub: "Commit changes").
+3. GitHub rebuilds the site automatically. Wait about 2 minutes.
+4. Refresh the live site. If you do not see the change, do a hard refresh (**Ctrl+Shift+R**, or open a private/incognito window) - your browser caches the old version.
+
+That is the whole workflow. No build commands needed - GitHub does it for you.
+
+---
+
+## Navigation (the menu)
+
+The top menu is built from the pages in `_pages/`. Each page's front matter (the block between the `---` lines at the top) controls whether and where it appears:
+
+```yaml
+nav: true # true = show in the menu, false = hide
+nav_order: 4 # lower numbers appear further left
+```
+
+Two menus are **dropdowns** (a tab that opens a list):
+
+- **CV dropdown** is defined in `_pages/cv_dropdown.md` - its `children:` list holds `cv` and `journey`.
+- **PhD dropdown** is defined in `_pages/dropdown.md` - its `children:` list holds `dashboard`, `daily`, `progress`, `training`.
+
+To add a page under a dropdown, add a line to that `children:` list:
+
+```yaml
+children:
+  - title: dashboard
+    permalink: /dashboard/
+  - title: my new page # <- add like this
+    permalink: /my-new-page/
+```
+
+To move a page out of a dropdown and make it its own top-level tab, remove it from the `children:` list and set `nav: true` on its own page file.
 
 ---
 
 ## Site structure
 
-| Page                                | What it does                                                                   |
-| ----------------------------------- | ------------------------------------------------------------------------------ |
-| **About** (`/`)                     | Landing page with bio, selected papers and news                                |
-| **Publications** (`/publications/`) | Full list of papers, auto-generated from BibTeX                                |
-| **CV** (`/cv/`)                     | Academic CV - education, experience, grants, service                           |
-| **Journey** (`/journey/`)           | Interactive SVG map and timeline of education and work across India and the UK |
-| **Dashboard** (`/progress/`)        | PhD progress tracker with milestones, submission targets and reading lists     |
-| **Blog** (`/blog/`)                 | Writing (when I get round to it)                                               |
-| **Projects** (`/projects/`)         | Research and side projects                                                     |
-| **Repositories** (`/repositories/`) | GitHub activity                                                                |
+| Menu            | Page             | File                                       | What it is                                      |
+| --------------- | ---------------- | ------------------------------------------ | ----------------------------------------------- |
+| About           | `/`              | `_pages/about.md`                          | Landing page: bio, selected papers, news        |
+| Publications    | `/publications/` | `_pages/publications.md`                   | Papers, auto-generated from BibTeX              |
+| Projects        | `/projects/`     | `_pages/projects.md` + `_projects/`        | Research and community projects                 |
+| CV ▾ cv         | `/cv/`           | `_pages/cv.md` + `_data/cv.yml`            | Academic CV + downloadable PDFs + career chart  |
+| CV ▾ journey    | `/journey/`      | `assets/html/journey.html`                 | Interactive map + timeline across India and UK  |
+| PhD ▾ dashboard | `/dashboard/`    | `assets/html/dashboard.html`               | Interactive goals / journey tracker             |
+| PhD ▾ daily     | `/daily/`        | `assets/html/daily.html`                   | Daily momentum: priorities, rhythm, streak      |
+| PhD ▾ progress  | `/progress/`     | `assets/html/progress.html`                | Weekly/monthly: chapters, milestones, countdown |
+| PhD ▾ training  | `/training/`     | `_pages/training.md`                       | Training and professional development           |
+| People          | `/people/`       | `_pages/profiles.md` + `_pages/about_*.md` | Collaborators and colleagues                    |
+| Blog            | `/blog/`         | `_posts/`                                  | Writing                                         |
+| Repositories    | `/repositories/` | `_pages/repositories.md`                   | GitHub activity                                 |
+
+The four dashboards are **self-contained HTML files** in `assets/html/`. Each one keeps your edits (checkboxes, sliders, notes) in your own browser only - nothing is saved to the site or shared. At the top of each file there is a plain-English **HOW TO EDIT** note telling you exactly which list to change.
 
 ---
 
-## Key files to know
+## Config warning
 
-If you are me coming back to this after a break, or someone helping me maintain it:
-
-- `_data/cv.yml` - All CV content lives here. Edit this to update education, experience, grants or service entries.
-- `_bibliography/papers.bib` - BibTeX file for publications. Add `selected={true}` to show a paper on the homepage.
-- `_data/socials.yml` - Social links (email, GitHub, LinkedIn, Google Scholar, ORCID). These render as icons on the site.
-- `_config.yml` - Site-wide settings. The `jekyll_get_json` block is commented out so the CV uses `_data/cv.yml` instead of the JSON resume format.
-- `_pages/about.md` - Homepage content and bio text.
-- `journey.html` - Self-contained interactive map page (HTML/CSS/JS/SVG, no layout dependency).
-- `progress-dashboard.html` - PhD dashboard (also self-contained).
-- `.github/workflows/deploy.yml` - GitHub Actions deployment workflow.
-
----
-
-## How I think about this site
-
-I am not a web developer. I am an HCI researcher who cares about how information is structured and presented. This site is a design project as much as it is a professional necessity.
-
-A few principles I follow:
-
-**Show, don't just list.** The journey map exists because a bullet list of institutions does not capture what it means to move across six cities and two countries over fifteen years. The dashboard exists because "PhD in progress" tells you nothing useful.
-
-**Keep it honest.** The CV pulls from real data - ORCID, Google Scholar, actual publication DOIs. I would rather have fewer entries that are correct than a padded list.
-
-**Build in public.** This repo is public. The dashboard is public. I believe in open research practice and that includes being transparent about where I am in the process.
-
-**Iterate, don't perfect.** Some pages are rough. The blog is mostly empty. That is fine. This site grows with me.
+`_config.yml` controls the whole site. One block in particular, `third_party_libraries`, loads jQuery and other libraries that the navigation dropdowns and CV tables depend on. **Do not delete it** - if the dropdowns stop opening or the CV tables go blank, that block is usually the cause.
 
 ---
 
@@ -76,10 +108,10 @@ This sits at the intersection of Human-Computer Interaction (HCI), Computer-Supp
 ## Technical notes
 
 - Built with [Jekyll](https://jekyllrb.com/) using the [al-folio](https://github.com/alshedivat/al-folio) theme
-- Deployed via GitHub Actions to GitHub Pages
+- Deployed via GitHub Actions to GitHub Pages (`.github/workflows/deploy.yml`)
 - Publications rendered from BibTeX via [jekyll-scholar](https://github.com/inukshuk/jekyll-scholar)
-- Ruby 3.3, deployed on ubuntu-latest
-- Interactive pages (journey map, dashboard) are standalone HTML with no Jekyll layout dependency
+- The dashboards and journey map are standalone HTML (no Jekyll layout), embedded into their pages with an `<iframe>`
+- Formatting is checked by Prettier in CI - if a change fails the "Prettier" check, it just needs reformatting, not a content fix
 
 ---
 
