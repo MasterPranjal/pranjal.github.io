@@ -45,3 +45,5 @@ profiles:
       <p>Lecturer in Computer Science</p>
       <p>Swansea University</p>
 ---
+
+Also, for UK Higher Education staff in particular, please support your union [UCU](https://www.ucu.org.uk/).
