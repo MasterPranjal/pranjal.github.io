@@ -5,32 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Repair knowledge flow</title>
     <style>
-      :root {
-        --text: #6b7490;
-        --faint: #9ea4ba;
-        --line: #d0d4e2;
-        --a: #b84e38;
-        --b: #d4900a;
-        --c: #3d8454;
-        --chip: #ffffff;
-        --chipbd: #e0e3ed;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme="light"]) {
-          --text: #8b92a8;
-          --faint: #566080;
-          --line: #252a3c;
-          --a: #c4614a;
-          --b: #e8a020;
-          --c: #5d9b6e;
-          --chip: #161b27;
-          --chipbd: #252a3c;
-        }
-      }
       * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
       }
       body {
         font-family:
@@ -40,189 +23,298 @@
           "Segoe UI",
           Roboto,
           sans-serif;
-        background: transparent;
-        color: var(--text);
         -webkit-font-smoothing: antialiased;
-        overflow: hidden;
       }
-      .frame {
+      .wrap {
         position: relative;
-        max-width: 640px;
+        max-width: 660px;
         margin: 0 auto;
-        padding: 10px 14px;
+        padding: 6px 10px 4px;
       }
       .cap {
         text-align: center;
-        font-size: 0.72rem;
-        letter-spacing: 0.08em;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--faint);
-        margin-bottom: 14px;
+        color: #9ea4ba;
+        margin-bottom: 4px;
       }
-      .track {
-        position: relative;
-        height: 72px;
-      }
-      .spine {
-        position: absolute;
-        top: 26px;
-        left: 6%;
-        right: 6%;
-        height: 2px;
-        background: repeating-linear-gradient(90deg, var(--line) 0 6px, transparent 6px 12px);
+      @media (prefers-color-scheme: dark) {
+        .cap {
+          color: #566080;
+        }
       }
       .stage {
-        position: absolute;
-        top: 0;
-        width: 33%;
-        text-align: center;
-        transform: translateX(-50%);
-      }
-      .dot {
-        width: 16px;
-        height: 16px;
-        border-radius: 50%;
-        margin: 18px auto 0;
         position: relative;
-        z-index: 2;
-        background: var(--s);
+        height: 118px;
       }
-      .ring {
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+      .labels {
         position: absolute;
-        inset: -7px;
-        border: 2px solid var(--s);
-        border-radius: 50%;
-        opacity: 0;
-        animation: pulse 4.5s ease-in-out infinite;
-        animation-delay: var(--d);
+        left: 0;
+        right: 0;
+        bottom: 8px;
+        height: 1em;
       }
-      .lbl {
-        font-size: 0.74rem;
-        margin-top: 8px;
-        color: var(--text);
-      }
-      .mover {
+      .labels span {
         position: absolute;
-        top: 22px;
-        left: 6%;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--b);
-        box-shadow: 0 0 6px var(--b);
-        z-index: 3;
-        animation: glide 6s linear infinite;
+        transform: translateX(-50%);
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
       }
-      .mover.m2 {
-        animation-delay: 2s;
-        opacity: 0.6;
+      .l1 {
+        color: #b84e38;
       }
-      .mover.m3 {
-        animation-delay: 4s;
-        opacity: 0.4;
+      .l2 {
+        color: #c98a0a;
       }
-      @keyframes glide {
-        0% {
-          left: 6%;
-          opacity: 0;
-        }
-        8% {
-          opacity: 1;
-        }
-        92% {
-          opacity: 1;
-        }
-        100% {
-          left: 94%;
-          opacity: 0;
-        }
+      .l3 {
+        color: #3d8454;
       }
-      @keyframes pulse {
-        0%,
-        100% {
-          opacity: 0;
-          transform: scale(0.8);
+      @media (prefers-color-scheme: dark) {
+        .l1 {
+          color: #d2715a;
         }
-        50% {
-          opacity: 0.55;
-          transform: scale(1.15);
+        .l2 {
+          color: #e8a020;
+        }
+        .l3 {
+          color: #6bb47f;
         }
       }
       .btn {
         position: absolute;
-        top: 6px;
-        right: 8px;
-        width: 26px;
-        height: 26px;
+        top: 2px;
+        right: 6px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
-        border: 1px solid var(--chipbd);
-        background: var(--chip);
-        color: var(--text);
+        border: 1px solid #e0e3ed;
+        background: rgba(255, 255, 255, 0.7);
+        color: #6b7490;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 11px;
+        font-size: 10px;
         line-height: 1;
         padding: 0;
+        z-index: 3;
+        transition:
+          color 0.15s,
+          border-color 0.15s;
       }
       .btn:hover {
-        color: var(--a);
+        color: #b84e38;
+        border-color: #b84e38;
       }
-      /* paused state freezes every animation */
-      .paused .mover,
-      .paused .ring {
-        animation-play-state: paused !important;
+      @media (prefers-color-scheme: dark) {
+        .btn {
+          border-color: #252a3c;
+          background: rgba(22, 27, 39, 0.7);
+          color: #8b92a8;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="frame" id="frame">
-      <button class="btn" id="btn" aria-label="Play or pause animation" title="Play / pause">&#10074;&#10074;</button>
+    <div class="wrap">
       <div class="cap">From hands-on expertise to shared knowledge</div>
-      <div class="track">
-        <div class="spine"></div>
-        <div class="mover m1"></div>
-        <div class="mover m2"></div>
-        <div class="mover m3"></div>
-
-        <div class="stage" style="left: 17%">
-          <div class="dot" style="--s: var(--a)"><span class="ring" style="--s: var(--a); --d: 0s"></span></div>
-          <div class="lbl">Tacit expertise</div>
-        </div>
-        <div class="stage" style="left: 50%">
-          <div class="dot" style="--s: var(--b)"><span class="ring" style="--s: var(--b); --d: 1.5s"></span></div>
-          <div class="lbl">Made visible</div>
-        </div>
-        <div class="stage" style="left: 83%">
-          <div class="dot" style="--s: var(--c)"><span class="ring" style="--s: var(--c); --d: 3s"></span></div>
-          <div class="lbl">Shared &amp; reused</div>
+      <button class="btn" id="btn" aria-label="Play or pause" title="Play / pause">&#10074;&#10074;</button>
+      <div class="stage">
+        <canvas id="c"></canvas>
+        <div class="labels">
+          <span class="l1" style="left: 16%">Tacit expertise</span>
+          <span class="l2" style="left: 50%">Made visible</span>
+          <span class="l3" style="left: 84%">Shared &amp; reused</span>
         </div>
       </div>
     </div>
 
     <script>
-      var frame = document.getElementById("frame");
-      var btn = document.getElementById("btn");
-      var playing = true;
-      // respect reduced-motion: start paused
-      try {
-        if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          playing = false;
-          frame.classList.add("paused");
-          btn.innerHTML = "&#9654;";
+      (function () {
+        var cv = document.getElementById("c");
+        var ctx = cv.getContext("2d");
+        var btn = document.getElementById("btn");
+        var dark = false;
+        try {
+          dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        } catch (e) {}
+
+        // stage colours (tacit -> visible -> shared)
+        var C = dark
+          ? [
+              [210, 113, 90],
+              [232, 160, 32],
+              [107, 180, 127],
+            ]
+          : [
+              [184, 78, 56],
+              [201, 138, 10],
+              [61, 132, 84],
+            ];
+        var lineCol = dark ? "rgba(255,255,255,0.09)" : "rgba(26,29,46,0.10)";
+        var anchors = [0.16, 0.5, 0.84];
+
+        var W = 0,
+          H = 0,
+          dpr = 1,
+          midY = 0;
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          W = cv.clientWidth;
+          H = cv.clientHeight;
+          cv.width = W * dpr;
+          cv.height = H * dpr;
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          midY = H * 0.46;
         }
-      } catch (e) {}
-      btn.addEventListener("click", function () {
-        playing = !playing;
-        if (playing) {
-          frame.classList.remove("paused");
-          btn.innerHTML = "&#10074;&#10074;";
-        } else {
-          frame.classList.add("paused");
-          btn.innerHTML = "&#9654;";
+
+        function lerp(a, b, t) {
+          return a + (b - a) * t;
         }
-      });
+        function col(t, alpha) {
+          // t in 0..1 across the three stage colours
+          var seg = t < 0.5 ? 0 : 1;
+          var lt = t < 0.5 ? t / 0.5 : (t - 0.5) / 0.5;
+          var a = C[seg],
+            b = C[seg + 1];
+          return (
+            "rgba(" +
+            Math.round(lerp(a[0], b[0], lt)) +
+            "," +
+            Math.round(lerp(a[1], b[1], lt)) +
+            "," +
+            Math.round(lerp(a[2], b[2], lt)) +
+            "," +
+            alpha +
+            ")"
+          );
+        }
+        // visibility: faint at the start (tacit), bright through the middle, settling at the end
+        function vis(t) {
+          if (t < 0.28) return 0.12 + (t / 0.28) * 0.5;
+          if (t < 0.62) return 0.9;
+          return 0.9 - ((t - 0.62) / 0.38) * 0.45;
+        }
+
+        var N = 26;
+        var ps = [];
+        function mk(seedT) {
+          return {
+            t: seedT != null ? seedT : Math.random(),
+            v: 0.0016 + Math.random() * 0.0022,
+            ph: Math.random() * 6.28,
+            amp: 6 + Math.random() * 10,
+            sz: 1.4 + Math.random() * 2.2,
+          };
+        }
+        for (var i = 0; i < N; i++) ps.push(mk(Math.random()));
+
+        function xAt(t) {
+          return lerp(W * 0.06, W * 0.94, t);
+        }
+        function yAt(t, p) {
+          // converge toward the midline at each anchor, wander between
+          var wobble = Math.sin(t * Math.PI * 3 + p.ph) * p.amp * (0.5 + 0.5 * Math.sin(t * Math.PI));
+          return midY + wobble;
+        }
+
+        var t0 = 0;
+        function drawNodes(time) {
+          for (var k = 0; k < 3; k++) {
+            var x = xAt(anchors[k]);
+            var pulse = 0.5 + 0.5 * Math.sin(time / 900 + k * 2.1);
+            var r = 7 + pulse * 3;
+            var g = ctx.createRadialGradient(x, midY, 0, x, midY, r * 2.4);
+            g.addColorStop(0, col(anchors[k], 0.9));
+            g.addColorStop(0.5, col(anchors[k], 0.28));
+            g.addColorStop(1, col(anchors[k], 0));
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, midY, r * 2.4, 0, 6.2832);
+            ctx.fill();
+            ctx.fillStyle = col(anchors[k], 1);
+            ctx.beginPath();
+            ctx.arc(x, midY, 4.2, 0, 6.2832);
+            ctx.fill();
+          }
+        }
+
+        function frame(time) {
+          ctx.clearRect(0, 0, W, H);
+          // guide line
+          ctx.strokeStyle = lineCol;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([2, 5]);
+          ctx.beginPath();
+          ctx.moveTo(W * 0.06, midY);
+          ctx.lineTo(W * 0.94, midY);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          drawNodes(time);
+
+          for (var i = 0; i < ps.length; i++) {
+            var p = ps[i];
+            if (running) p.t += p.v;
+            if (p.t > 1) {
+              ps[i] = mk(0);
+              p = ps[i];
+            }
+            var x = xAt(p.t),
+              y = yAt(p.t, p);
+            var a = vis(p.t);
+            // soft glow
+            ctx.fillStyle = col(p.t, a * 0.9);
+            ctx.beginPath();
+            ctx.arc(x, y, p.sz, 0, 6.2832);
+            ctx.fill();
+            // faint trail
+            ctx.fillStyle = col(p.t, a * 0.22);
+            ctx.beginPath();
+            ctx.arc(x - 4, y, p.sz * 1.6, 0, 6.2832);
+            ctx.fill();
+          }
+          raf = requestAnimationFrame(frame);
+        }
+
+        var raf = null,
+          running = true;
+        function start() {
+          if (!raf) raf = requestAnimationFrame(frame);
+        }
+        function stop() {
+          if (raf) {
+            cancelAnimationFrame(raf);
+            raf = null;
+          }
+        }
+
+        resize();
+        window.addEventListener("resize", resize);
+
+        // reduced motion -> start paused on a static frame
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            running = false;
+            btn.innerHTML = "&#9654;";
+          }
+        } catch (e) {}
+
+        // always render (animates only while running); keep RAF for node pulse unless paused by user
+        raf = requestAnimationFrame(frame);
+
+        btn.addEventListener("click", function () {
+          running = !running;
+          btn.innerHTML = running ? "&#10074;&#10074;" : "&#9654;";
+        });
+      })();
     </script>
   </body>
 </html>
