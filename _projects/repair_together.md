@@ -11,7 +11,7 @@ related_publications: false
 
 When something breaks, where does the knowledge to fix it actually come from?
 
-<iframe src="{{ '/assets/html/repair-problem.html' | relative_url }}" scrolling="no" style="width:100%;height:320px;border:none;background:transparent;display:block;margin:0.5rem 0 1.75rem;" title="The problem: scattered web knowledge, LLM overflow, and still stuck"></iframe>
+<iframe src="{{ '/assets/html/repair-problem.html' | relative_url }}" scrolling="no" style="width:100%;height:400px;border:none;background:transparent;display:block;margin:0.5rem 0 1.75rem;" title="The problem: scattered web knowledge, LLM overflow, and still stuck"></iframe>
 
 <iframe src="{{ '/assets/html/repair-viz.html' | relative_url }}" style="width:100%;border:none;background:transparent;" title="Repair Together project summary" onload="try{this.style.height=(this.contentWindow.document.body.scrollHeight+20)+'px';}catch(e){this.style.height='760px';}"></iframe>
 
