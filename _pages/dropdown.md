@@ -11,6 +11,8 @@ children:
     permalink: /daily/
   - title: progress
     permalink: /progress/
+  - title: handover
+    permalink: /handover/
   - title: training
     permalink: /training/
 ---
