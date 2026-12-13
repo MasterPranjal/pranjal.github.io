@@ -8,6 +8,7 @@ nav_order: 7
 ---
 
 <div class="adjacent" markdown="0">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" />
   <style>
     .adjacent { --bd: var(--global-divider-color, #e2e5ef); --cd: var(--global-card-bg-color, #fff); --tx: var(--global-text-color, #1a1d2e); --mt: var(--global-text-color-light, #646c88); --th: var(--global-theme-color, #b84e38); }
     .adjacent .hero { margin: 0 0 1.5rem; }
@@ -32,6 +33,21 @@ nav_order: 7
     .adjacent .learning { background: var(--cd); border: 1px solid var(--bd); border-top: 3px solid var(--th); border-radius: 12px; padding: 18px 22px; margin: 2.5rem 0 1.5rem; }
     .adjacent .learning h2 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; margin-top: 0; }
     .adjacent .living { font-size: 0.85rem; color: var(--mt); font-style: italic; border-top: 1px solid var(--bd); padding-top: 1rem; }
+
+    /* ---- Typeface: EB Garamond (classic, diary-like), scoped to this page ---- */
+    .adjacent { font-family: "EB Garamond", Georgia, serif; }
+    .adjacent .hero h1 { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 2.7rem; letter-spacing: -0.01em; }
+    .adjacent .intro { font-size: 1.2rem; line-height: 1.6; }
+    .adjacent .resume li { font-size: 1.08rem; }
+    .adjacent .entry h2 { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 1.9rem; }
+    .adjacent .entry p { font-size: 1.18rem; line-height: 1.62; }
+    .adjacent .entry .ask { font-size: 1.15rem; }
+    .adjacent .learning h2 { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 1.75rem; }
+    .adjacent .learning p { font-size: 1.15rem; line-height: 1.62; }
+    .adjacent .living { font-size: 1.02rem; }
+    /* keep the small tracked labels in the site sans, for contrast */
+    .adjacent .kicker, .adjacent .entry .meta, .adjacent .resume h2 { font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+
   </style>
 
   <div class="hero">
