@@ -48,6 +48,19 @@ nav_order: 7
     /* keep the small tracked labels in the site sans, for contrast */
     .adjacent .kicker, .adjacent .entry .meta, .adjacent .resume h2 { font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 
+    /* ---- Design notes (reference) ---- */
+    .adjacent .design-notes { margin-top: 2.5rem; border-top: 1px solid var(--bd); padding-top: 1.1rem; font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    .adjacent .design-notes > summary { cursor: pointer; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mt); font-weight: 700; list-style: none; }
+    .adjacent .design-notes > summary::-webkit-details-marker { display: none; }
+    .adjacent .design-notes > summary::before { content: "+ "; color: var(--th); font-weight: 700; }
+    .adjacent .design-notes[open] > summary::before { content: "\2013 "; }
+    .adjacent .design-notes .dn { margin-top: 1rem; font-size: 0.88rem; color: var(--mt); line-height: 1.55; }
+    .adjacent .design-notes .dn h4 { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--tx); margin: 1.1rem 0 0.3rem; }
+    .adjacent .design-notes .dn p { margin: 0 0 0.5rem; }
+    .adjacent .design-notes .dn ul { margin: 0.2rem 0 0.6rem 1.1rem; padding: 0; }
+    .adjacent .design-notes .dn li { margin-bottom: 0.28rem; }
+    .adjacent .design-notes .dn code { background: var(--cd); border: 1px solid var(--bd); border-radius: 4px; padding: 0 5px; font-size: 0.86em; }
+
   </style>
 
   <div class="hero">
@@ -106,4 +119,57 @@ nav_order: 7
   </div>
 
   <div class="living">This page is alive. I will add universes as I remember them.</div>
+
+  <details class="design-notes">
+    <summary>Design notes (for future reference)</summary>
+    <div class="dn">
+      <p>How this page is built, so it stays consistent as I add to it.</p>
+
+      <h4>Voice &amp; structure</h4>
+      <ul>
+        <li>First person, vulnerable, present-self in conversation with past-self. Written for a younger, ambitious reader. No tidy morals.</li>
+        <li>Every entry follows the same shape: a context label (the <code>meta</code> line) &rarr; what I was doing &rarr; a bold <em>"What I see now:"</em> turn &rarr; a closing question in italics.</li>
+        <li>A compact "failure resume" summarises the entries near the top. The page is living - new universes are appended over time.</li>
+        <li>To add one: copy an <code>.entry</code> block and add a matching line to the resume list.</li>
+      </ul>
+
+      <h4>Typography</h4>
+      <ul>
+        <li>Prose &amp; headings: <strong>EB Garamond</strong> (classic, diary/book feel), sized up because Garamond runs small - h1 ~2.7rem, entry headings ~1.9rem, body ~1.18rem, line-height ~1.6.</li>
+        <li>Small tracked uppercase labels (kicker, meta, resume title, these notes): <strong>DM Sans</strong> - editorial contrast against the serif.</li>
+        <li>Italic Garamond for the closing questions and emphasised phrases.</li>
+      </ul>
+
+      <h4>Colour (theme-aware)</h4>
+      <ul>
+        <li>Uses al-folio theme tokens (<code>--global-*</code>) with fallbacks, so light and dark both work - never hardcode a colour that must flip in dark mode.</li>
+        <li>Amber <code>#d4900a</code> = the "taken" universe / the lit path in the multiverse.</li>
+        <li>Theme red <code>#b84e38</code> = the &times; marks, the kicker, and the "What I see now:" turn.</li>
+        <li>Muted grey (<code>--global-text-color-light</code>) = meta and secondary text.</li>
+      </ul>
+
+      <h4>Layout &amp; rhythm</h4>
+      <ul>
+        <li>Narrow measure (~62ch) for reading comfort.</li>
+        <li>Each entry carries a 3px left rule to read as a journal entry; cards (resume, synthesis) use a 1px border + 12px radius.</li>
+        <li>Generous spacing (~2rem) between entries - calm over density.</li>
+      </ul>
+
+      <h4>The multiverse visual</h4>
+      <ul>
+        <li>Lives in <code>/assets/html/multiverse.html</code>, embedded in an auto-fitting iframe. Six threads fan from one fork: the life taken is a solid, lit amber thread with a travelling pulse and glow ring; the five not taken are faded, dotted curves over a twinkling starfield.</li>
+        <li>Subtle by design, with a play/pause button; respects <code>prefers-reduced-motion</code> (starts paused).</li>
+        <li>Edit the six labels in the <code>UNIVERSES</code> array at the top of that file.</li>
+      </ul>
+
+      <h4>Principles</h4>
+      <ul>
+        <li>Subtle over flashy - the visual supports the reading, never interrupts it.</li>
+        <li>Serif prose, sans labels.</li>
+        <li>Theme tokens, not hardcoded colour.</li>
+        <li>Additive by design - adding a universe should never mean redesigning the page.</li>
+      </ul>
+    </div>
+
+  </details>
 </div>
