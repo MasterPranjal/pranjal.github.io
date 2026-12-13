@@ -2,7 +2,7 @@
 layout: page
 permalink: /adjacent/
 title: adjacent
-description: The universes I didn't enter - a living, honest record of the doors that didn't open and the rooms I didn't convert, and what the near-misses are teaching me.
+description: The universes I didn't enter - a living record of the doors that didn't open and the rooms I didn't convert, and what the near-misses are teaching me.
 nav: true
 nav_order: 7
 ---
@@ -45,7 +45,7 @@ nav_order: 7
       <circle cx="150" cy="36" r="4.5" fill="var(--th)" />
       <circle cx="600" cy="36" r="4.5" fill="var(--th)" />
     </svg>
-    <p class="intro">A living, honest list of the doors that did not open for me, and the rooms I stood in but never converted. I am writing it for a younger, ambitious version of myself - and for anyone chasing something big while quietly wondering if the misses mean they are not enough. They don't. <em>Every no rerouted me. This solid line is the universe I actually landed in; the dotted ones are the lives I didn't get to live.</em></p>
+    <p class="intro">A living list of the doors that did not open for me, and the rooms I stood in but never converted. I am writing it for a younger, ambitious version of myself - and for anyone chasing something big while quietly wondering if the misses mean they are not enough. They don't. <em>Every no rerouted me. This solid line is the universe I actually landed in; the dotted ones are the lives I didn't get to live.</em></p>
   </div>
 
   <div class="resume">
@@ -85,7 +85,7 @@ nav_order: 7
   <div class="entry">
     <h2>Twenty minutes next to the co-founder of WeWork</h2>
     <div class="meta">Scene &middot; Bangalore</div>
-    <p>At a gathering in Bangalore I stood beside one of WeWork's co-founders for ten, maybe twenty minutes. I barely spoke. If I am honest, I was waiting to be noticed - as if standing close enough to someone's orbit would be enough, as if the gravity would do the introduction for me.</p>
+    <p>At a gathering in Bangalore I stood beside one of WeWork's co-founders for ten, maybe twenty minutes. I barely spoke. I was waiting to be noticed - as if standing close enough to someone's orbit would be enough, as if the gravity would do the introduction for me.</p>
     <p><span class="turn">What I see now:</span> it didn't. It never does. This is the pattern underneath all the others: I have spent a lot of energy being <em>ready to be discovered</em> instead of <em>declaring myself</em>. I confused being deserving with being chosen. The world does not scan the room for quiet, deserving people. You have to say the first sentence.</p>
     <p class="ask">What would I have said, if I had believed I was allowed to start the conversation?</p>
   </div>
