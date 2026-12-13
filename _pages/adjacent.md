@@ -47,6 +47,10 @@ nav_order: 7
     .adjacent .learning h2 { font-family: "EB Garamond", Georgia, serif; font-weight: 600; font-size: 1.75rem; }
     .adjacent .learning p { font-size: 1.15rem; line-height: 1.62; }
     .adjacent .living { font-size: 1.02rem; }
+    .adjacent .closing-photo { margin: 2.75rem 0 0.5rem; }
+    .adjacent .closing-photo img { width: 100%; height: auto; display: block; border-radius: 14px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.16); }
+    .adjacent .closing-photo figcaption { font-family: "DM Sans", -apple-system, sans-serif; font-size: 0.76rem; color: var(--faint); margin-top: 0.55rem; text-align: right; }
+    .adjacent .closing-photo figcaption a { color: var(--mt); border-bottom: 1px solid var(--bd); }
     /* keep the small tracked labels in the site sans, for contrast */
     .adjacent .kicker, .adjacent .entry .meta, .adjacent .resume h2 { font-family: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
 
@@ -122,6 +126,11 @@ nav_order: 7
   </div>
 
   <div class="living">This page is alive. I will add universes as I remember them.</div>
+
+  <figure class="closing-photo">
+    <img src="https://images.unsplash.com/photo-1768976067228-e9b2db770177?auto=format&amp;fit=crop&amp;w=1600&amp;q=80" alt="A lone figure standing in a foggy body of water" loading="lazy" />
+    <figcaption>Photo by <a href="https://unsplash.com/@bttngr" target="_blank" rel="noopener">Jan B&ouml;ttinger</a> on <a href="https://unsplash.com/photos/a-lone-figure-stands-on-a-foggy-body-of-water-l2z49mZEnfo" target="_blank" rel="noopener">Unsplash</a></figcaption>
+  </figure>
 
   <details class="design-notes">
     <summary>Design notes (for future reference)</summary>
