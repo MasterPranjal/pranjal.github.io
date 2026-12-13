@@ -95,7 +95,7 @@ ninja.data = [{
           },
         },{id: "nav-adjacent",
           title: "adjacent",
-          description: "The universes I didn&#39;t enter - a living, honest record of the doors that didn&#39;t open and the rooms I didn&#39;t convert, and what the near-misses are teaching me.",
+          description: "The universes I didn&#39;t enter - a living record of the doors that didn&#39;t open and the rooms I didn&#39;t convert, and what the near-misses are teaching me.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/pranjal.github.io/adjacent/";
