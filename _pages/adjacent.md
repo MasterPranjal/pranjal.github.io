@@ -37,14 +37,7 @@ nav_order: 7
   <div class="hero">
     <div class="kicker">Adjacent</div>
     <h1>The universes I didn't enter</h1>
-    <svg class="paths" viewBox="0 0 600 72" preserveAspectRatio="none" fill="none" stroke-linecap="round">
-      <path d="M0 36 H150" stroke="var(--mt)" stroke-width="2" />
-      <path d="M150 36 C 230 36, 250 10, 340 10 L600 10" stroke="var(--bd)" stroke-width="2" stroke-dasharray="3 6" />
-      <path d="M150 36 C 230 36, 250 62, 340 62 L600 62" stroke="var(--bd)" stroke-width="2" stroke-dasharray="3 6" />
-      <path d="M150 36 C 240 36, 260 36, 360 36 L600 36" stroke="var(--th)" stroke-width="2.5" />
-      <circle cx="150" cy="36" r="4.5" fill="var(--th)" />
-      <circle cx="600" cy="36" r="4.5" fill="var(--th)" />
-    </svg>
+    <iframe src="{{ '/assets/html/multiverse.html' | relative_url }}" scrolling="no" style="width:100%;height:400px;border:none;background:transparent;display:block;margin:0.75rem 0 0.25rem;" title="Six universes branching from one fork" onload="try{this.style.height=(this.contentWindow.document.getElementById('mv').getBoundingClientRect().height)+'px';}catch(e){this.style.height='400px';}"></iframe>
     <p class="intro">A living list of the doors that did not open for me, and the rooms I stood in but never converted. I am writing it for a younger, ambitious version of myself - and for anyone chasing something big while quietly wondering if the misses mean they are not enough. They don't. <em>Every no rerouted me. This solid line is the universe I actually landed in; the dotted ones are the lives I didn't get to live.</em></p>
   </div>
 

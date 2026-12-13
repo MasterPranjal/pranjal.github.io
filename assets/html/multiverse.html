@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Six universes, one fork</title>
+    <!-- ====================================================================
+         HOW TO EDIT: the six universes are in the UNIVERSES array below.
+         "taken: true" marks the life you are in (solid, lit). The rest are
+         the roads not taken (faded, dotted). Edit a label or add/remove a
+         universe and the diagram redraws itself. Light/dark automatic.
+         ==================================================================== -->
+    <style>
+      :root {
+        --ink: #6b7490;
+        --faint: #b7bccb;
+        --thread: #d3d8e6;
+        --taken: #d4900a;
+        --taken-ink: #9a6a08;
+        --star: #9aa2bd;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --ink: #9aa2bd;
+          --faint: #4a5270;
+          --thread: #2a3146;
+          --taken: #e8a020;
+          --taken-ink: #e8a020;
+          --star: #5b6686;
+        }
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        background: transparent;
+        overflow: hidden;
+      }
+      body {
+        font-family:
+          "DM Sans",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap {
+        position: relative;
+        width: 100%;
+        max-width: 760px;
+        margin: 0 auto;
+      }
+      svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      .kick {
+        fill: var(--taken-ink);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 2.4px;
+        text-transform: uppercase;
+      }
+      .lbl {
+        fill: var(--ink);
+        font-size: 17px;
+      }
+      .lbl.taken {
+        fill: var(--taken-ink);
+        font-weight: 700;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 19px;
+      }
+      .thread {
+        fill: none;
+        stroke: var(--thread);
+        stroke-width: 1.4;
+        stroke-dasharray: 2 7;
+        stroke-linecap: round;
+      }
+      .thread.taken {
+        stroke: var(--taken);
+        stroke-width: 2.6;
+        stroke-dasharray: none;
+        opacity: 0.9;
+      }
+      .node {
+        fill: var(--faint);
+      }
+      .node.taken {
+        fill: var(--taken);
+      }
+      .star {
+        fill: var(--star);
+        animation: tw 4s ease-in-out infinite;
+      }
+      @keyframes tw {
+        0%,
+        100% {
+          opacity: 0.25;
+        }
+        50% {
+          opacity: 0.9;
+        }
+      }
+      .pulse {
+        fill: var(--taken);
+        animation: run 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+      @keyframes run {
+        0% {
+          transform: translateX(0);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        88% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateX(366px);
+          opacity: 0;
+        }
+      }
+      .ring {
+        fill: none;
+        stroke: var(--taken);
+        stroke-width: 2;
+        transform-origin: 430px 200px;
+        animation: ping 3.4s ease-out infinite;
+      }
+      @keyframes ping {
+        0% {
+          r: 7px;
+          opacity: 0.7;
+        }
+        100% {
+          r: 20px;
+          opacity: 0;
+        }
+      }
+      .btn {
+        position: absolute;
+        top: 6px;
+        right: 8px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        border: 1px solid var(--thread);
+        background: rgba(255, 255, 255, 0.65);
+        color: var(--ink);
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        z-index: 3;
+      }
+      .paused .star,
+      .paused .pulse,
+      .paused .ring {
+        animation-play-state: paused !important;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="wrap">
+      <button class="btn" id="btn" aria-label="Play or pause" title="Play / pause">&#10074;&#10074;</button>
+      <svg
+        id="mv"
+        viewBox="0 0 760 400"
+        role="img"
+        aria-label="Six universes branching from one fork; the one taken is lit and solid, the others faded."
+      >
+        <g id="stars"></g>
+        <text class="kick" x="64" y="34">Six universes, one fork</text>
+        <g id="threads"></g>
+        <g id="nodes"></g>
+        <g id="motion"></g>
+      </svg>
+    </div>
+
+    <script>
+      (function () {
+        var OX = 64,
+          OY = 200,
+          NX = 430;
+        var UNIVERSES = [
+          { y: 44, label: "The cleared-exam life" },
+          { y: 108, label: "The other PhD" },
+          { y: 168, label: "The room of power" },
+          { y: 200, label: "The one I'm in - repair & HCI", taken: true },
+          { y: 258, label: "The founder's life" },
+          { y: 336, label: "The ones still unwritten" },
+        ];
+        var SVGNS = "http://www.w3.org/2000/svg";
+        function el(n, a) {
+          var e = document.createElementNS(SVGNS, n);
+          for (var k in a) e.setAttribute(k, a[k]);
+          return e;
+        }
+
+        // starfield
+        var stars = document.getElementById("stars");
+        for (var i = 0; i < 46; i++) {
+          var s = el("circle", {
+            class: "star",
+            cx: (20 + Math.random() * 720).toFixed(1),
+            cy: (14 + Math.random() * 372).toFixed(1),
+            r: (0.6 + Math.random() * 1.5).toFixed(2),
+          });
+          s.style.animationDelay = (Math.random() * 4).toFixed(2) + "s";
+          s.style.animationDuration = (3 + Math.random() * 3).toFixed(2) + "s";
+          stars.appendChild(s);
+        }
+
+        // threads + nodes + labels
+        var threads = document.getElementById("threads");
+        var nodes = document.getElementById("nodes");
+        UNIVERSES.forEach(function (u) {
+          if (u.taken) {
+            threads.appendChild(el("line", { class: "thread taken", x1: OX, y1: OY, x2: NX, y2: u.y }));
+          } else {
+            var cx = (OX + NX) / 2;
+            threads.appendChild(el("path", { class: "thread", d: "M" + OX + " " + OY + " Q " + cx + " " + u.y + " " + NX + " " + u.y }));
+          }
+          nodes.appendChild(el("circle", { class: "node" + (u.taken ? " taken" : ""), cx: NX, cy: u.y, r: u.taken ? 7 : 4 }));
+          var t = el("text", { class: "lbl" + (u.taken ? " taken" : ""), x: NX + 20, y: u.y + (u.taken ? 6 : 5) });
+          t.textContent = u.label;
+          nodes.appendChild(t);
+        });
+
+        // origin node
+        nodes.appendChild(el("circle", { cx: OX, cy: OY, r: 6, fill: "var(--taken)" }));
+
+        // taken-universe glow ring + travelling pulse
+        var motion = document.getElementById("motion");
+        motion.appendChild(el("circle", { class: "ring", cx: NX, cy: OY, r: 7 }));
+        motion.appendChild(el("circle", { class: "pulse", cx: OX, cy: OY, r: 3.2 }));
+
+        // fit the iframe to content height after layout
+        function fit() {
+          try {
+            if (window.frameElement) window.frameElement.style.height = document.getElementById("mv").getBoundingClientRect().height + "px";
+          } catch (e) {}
+        }
+        window.addEventListener("resize", fit);
+        requestAnimationFrame(fit);
+        setTimeout(fit, 120);
+
+        // reduced motion + play/pause
+        var wrap = document.getElementById("wrap"),
+          btn = document.getElementById("btn"),
+          playing = true;
+        try {
+          if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            playing = false;
+            wrap.classList.add("paused");
+            btn.innerHTML = "&#9654;";
+          }
+        } catch (e) {}
+        btn.addEventListener("click", function () {
+          playing = !playing;
+          wrap.classList.toggle("paused", !playing);
+          btn.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+        });
+      })();
+    </script>
+  </body>
+</html>
