@@ -68,7 +68,7 @@ nav_order: 7
   <div class="hero">
     <div class="kicker">Adjacent</div>
     <h1>The universes I didn't enter</h1>
-    <iframe src="{{ '/assets/html/spacetime.html' | relative_url }}" scrolling="no" style="width:100%;height:480px;border:none;background:transparent;display:block;margin:0.75rem 0 0.25rem;" title="A world-line through spacetime" onload="try{this.style.height=(this.contentWindow.document.getElementById('sky').getBoundingClientRect().height)+'px';}catch(e){this.style.height='480px';}"></iframe>
+    <iframe src="{{ '/assets/html/spacetime.html' | relative_url }}" style="width:100%;height:480px;border:none;background:transparent;display:block;margin:0.75rem 0 0.25rem;" title="A world-line through spacetime" onload="try{this.style.height=(this.contentWindow.document.getElementById('sky').getBoundingClientRect().height+22)+'px';}catch(e){this.style.height='480px';}"></iframe>
     <p class="viz-cite">A world-line through spacetime: each life is a single trajectory, and like any chaotic system it depends sensitively on where it began - a small turn early on, and it lands somewhere else entirely. After James Gleick, <em>Chaos: Making a New Science</em> (New York: Viking, 1987).</p>
     <p class="intro">A living list of the doors that did not open for me, and the rooms I stood in but never converted. I am writing it for a younger, ambitious version of myself - and for anyone chasing something big while quietly wondering if the misses mean they are not enough. They don't. <em>Every no rerouted me. This solid line is the universe I actually landed in; the dotted ones are the lives I didn't get to live.</em></p>
   </div>

@@ -23,7 +23,10 @@
       html,
       body {
         background: transparent;
-        overflow: hidden;
+      }
+      body {
+        overflow-x: auto;
+        overflow-y: hidden;
       }
       body {
         font-family:
@@ -35,11 +38,14 @@
           sans-serif;
         -webkit-font-smoothing: antialiased;
       }
+      /* keep the diagram from shrinking below a legible size: on narrow
+         screens it holds this width and scrolls sideways instead of turning
+         the labels to mush */
       .wrap {
         position: relative;
-        width: 100%;
+        min-width: 700px;
         max-width: 860px;
-        margin: 0 auto;
+        margin: 0;
       }
       svg {
         display: block;
