@@ -66,7 +66,7 @@ nav_order: 7
   <div class="hero">
     <div class="kicker">Adjacent</div>
     <h1>The universes I didn't enter</h1>
-    <iframe src="{{ '/assets/html/multiverse.html' | relative_url }}" scrolling="no" style="width:100%;height:400px;border:none;background:transparent;display:block;margin:0.75rem 0 0.25rem;" title="Six universes branching from one fork" onload="try{this.style.height=(this.contentWindow.document.getElementById('mv').getBoundingClientRect().height)+'px';}catch(e){this.style.height='400px';}"></iframe>
+    <iframe src="{{ '/assets/html/spacetime.html' | relative_url }}" scrolling="no" style="width:100%;height:480px;border:none;background:transparent;display:block;margin:0.75rem 0 0.25rem;" title="A world-line through spacetime" onload="try{this.style.height=(this.contentWindow.document.getElementById('sky').getBoundingClientRect().height)+'px';}catch(e){this.style.height='480px';}"></iframe>
     <p class="intro">A living list of the doors that did not open for me, and the rooms I stood in but never converted. I am writing it for a younger, ambitious version of myself - and for anyone chasing something big while quietly wondering if the misses mean they are not enough. They don't. <em>Every no rerouted me. This solid line is the universe I actually landed in; the dotted ones are the lives I didn't get to live.</em></p>
   </div>
 
@@ -82,23 +82,23 @@ nav_order: 7
 
   <div class="entry">
     <h2>The exams I didn't clear</h2>
-    <div class="meta">Reflection &middot; India</div>
-    <p>There were competitive exams I studied hard for and did not clear. <span class="fill">[Add which ones, and roughly when - the exam, the entrance test, the year.]</span> At the time each result read like a verdict: not clever enough, not disciplined enough, not destined for the track everyone around me respected.</p>
+    <div class="meta">Reflection &middot; Delhi &middot; ~2011</div>
+    <p>There were competitive exams I studied hard for and did not clear - IIT-JEE and AIEEE for the IITs, ISRO, IISER Pune, and architecture school: the respectable doors into engineering and science. At the time each result read like a verdict: not clever enough, not disciplined enough, not destined for the track everyone around me respected.</p>
     <p><span class="turn">What I see now:</span> an exam measures one narrow thing on one narrow morning. The version of me who passed would have been routed smoothly into a path I might never have stopped to question. Not getting that clean certainty is the reason I kept having to ask what I actually wanted - which is a harder question, and a better one.</p>
     <p class="ask">If the exam had said yes, would I have ever asked myself what I was really for?</p>
   </div>
 
   <div class="entry">
     <h2>The PhD applications that went nowhere</h2>
-    <div class="meta">Reflection &middot; before Swansea</div>
-    <p>Before I landed where I am, there were applications that did not move forward. <span class="fill">[Add the labs, programmes, or supervisors - as much or as little as you want to name.]</span> Some were rejections. Some were silence, which is somehow worse. Each one felt like a smaller future closing.</p>
+    <div class="meta">Reflection &middot; ~2020-2021</div>
+    <p>Before I landed where I am, there were applications that did not move forward - Brunel with Mark Perry, Glasgow, a place with Colin Gray in the US, one in Finland, one in Australia. Some were rejections. Some were silence, which is somehow worse. Each one felt like a smaller future closing.</p>
     <p><span class="turn">What I see now:</span> the no's narrowed the funnel until it pointed at work I could not have designed for myself - tacit knowledge, repair communities, people and their hands. The rejections were not the universe deciding I was not good enough. They were the universe declining to send me somewhere I did not belong.</p>
     <p class="ask">Which of my "failures" were actually the filter working correctly?</p>
   </div>
 
   <div class="entry">
     <h2>The car where the future was being decided</h2>
-    <div class="meta">Scene &middot; outside the Transport Minister's office, India</div>
+    <div class="meta">Scene &middot; Lutyens' Delhi &middot; ~2016</div>
     <p>I was outside the office of India's transport minister, and then inside a car with members of parliament and ministers. A conversation about the hyperloop was unfolding around me - someone had come from America to help make it real. Years on, a pilot is taking shape in Pune, and the ministers in that car were Maharashtrian. I was the youngest person in the car, and I said almost nothing.</p>
     <p><span class="turn">What I see now:</span> I keep returning to that silence. I was <em>in the room</em> - the rarest, hardest thing to arrange - and I treated proximity as if it were participation. Being near where decisions happen is not the same as being in the conversation. Nobody hands you the floor; you take it, carefully, but you take it.</p>
     <p class="ask">How many rooms have I been in, waiting for permission that was never going to come?</p>
@@ -106,7 +106,7 @@ nav_order: 7
 
   <div class="entry">
     <h2>Twenty minutes next to the co-founder of WeWork</h2>
-    <div class="meta">Scene &middot; Bangalore</div>
+    <div class="meta">Scene &middot; Bangalore &middot; early 2017</div>
     <p>At a gathering in Bangalore I stood beside one of WeWork's co-founders for ten, maybe twenty minutes. I barely spoke. I was waiting to be noticed - as if standing close enough to someone's orbit would be enough, as if the gravity would do the introduction for me.</p>
     <p><span class="turn">What I see now:</span> it didn't. It never does. This is the pattern underneath all the others: I have spent a lot of energy being <em>ready to be discovered</em> instead of <em>declaring myself</em>. I confused being deserving with being chosen. The world does not scan the room for quiet, deserving people. You have to say the first sentence.</p>
     <p class="ask">What would I have said, if I had believed I was allowed to start the conversation?</p>
@@ -143,7 +143,7 @@ nav_order: 7
       <h4>Colour (theme-aware)</h4>
       <ul>
         <li>Uses al-folio theme tokens (<code>--global-*</code>) with fallbacks, so light and dark both work - never hardcode a colour that must flip in dark mode.</li>
-        <li>Amber <code>#d4900a</code> = the "taken" universe / the lit path in the multiverse.</li>
+        <li>Amber <code>#d4900a</code> = the "taken" universe / the lit world-line.</li>
         <li>Theme red <code>#b84e38</code> = the &times; marks, the kicker, and the "What I see now:" turn.</li>
         <li>Muted grey (<code>--global-text-color-light</code>) = meta and secondary text.</li>
       </ul>
@@ -155,11 +155,11 @@ nav_order: 7
         <li>Generous spacing (~2rem) between entries - calm over density.</li>
       </ul>
 
-      <h4>The multiverse visual</h4>
+      <h4>The spacetime visual</h4>
       <ul>
-        <li>Lives in <code>/assets/html/multiverse.html</code>, embedded in an auto-fitting iframe. Six threads fan from one fork: the life taken is a solid, lit amber thread with a travelling pulse and glow ring; the five not taken are faded, dotted curves over a twinkling starfield.</li>
-        <li>Subtle by design, with a play/pause button; respects <code>prefers-reduced-motion</code> (starts paused).</li>
-        <li>Edit the six labels in the <code>UNIVERSES</code> array at the top of that file.</li>
+        <li>Lives in <code>/assets/html/spacetime.html</code>, embedded in an auto-fitting iframe. Time runs left to right (1992 into the future), the cities run vertically (space), and the life lived is one glowing amber world-line threading through them; each road not taken branches off, faded and dotted, into the starfield, and the line frays into "the unwritten" past now.</li>
+        <li>A self-contained deep-space panel, so it reads the same in light and dark. Subtle starfield twinkle and a pulse travelling the world-line; play/pause; respects <code>prefers-reduced-motion</code>.</li>
+        <li>Edit the <code>PLACES</code>, <code>PATH</code> and <code>FORKS</code> arrays at the top of that file to change the cities, the route, or the universes not entered.</li>
       </ul>
 
       <h4>Principles</h4>
