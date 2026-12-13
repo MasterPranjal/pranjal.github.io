@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The garden of forking paths</title>
     <!-- ====================================================================
-         HOW TO EDIT: the data is in three arrays below -
-           SPINE    - the life I entered: the bright gold nodes, in time
-           BRANCHES - the lives I didn't; each is pinned to a year on the
-                      spine (atYr) and fans out to a dim leaf (yr, y)
-           TWIGS    - faint background branches, no labels, pure possibility
-         Philosophical frame: going forward every fork looked like empty
-         space; the tree is only visible looking back - you connect the
-         dots behind you. After Jorge Luis Borges, "The Garden of Forking
-         Paths" (1941), and James Gleick, "Chaos" (1987).
+         HOW TO EDIT: the data is in the arrays below -
+           TRUNK    - the life I entered, from the root upward (bottom = 1992)
+           BRANCHES - the lives I didn't; each forks off the trunk at a year
+                      (atYr) and reaches to a leaf tip (tx, ty)
+           Ghaziabad is the root; my family are the roots beneath it.
+           Time runs UP the page. The crown greens into leaves at "now".
+         After Jorge Luis Borges, "The Garden of Forking Paths" (1941),
+         and James Gleick, "Chaos" (1987).
          ==================================================================== -->
     <style>
       * {
@@ -39,9 +38,9 @@
       }
       .wrap {
         position: relative;
-        min-width: 700px;
-        max-width: 860px;
-        margin: 0;
+        min-width: 460px;
+        max-width: 640px;
+        margin: 0 auto;
       }
       svg {
         display: block;
@@ -61,6 +60,20 @@
         }
         50% {
           opacity: 0.8;
+        }
+      }
+      .leaf {
+        animation: sway 6s ease-in-out infinite;
+        transform-box: fill-box;
+        transform-origin: center;
+      }
+      @keyframes sway {
+        0%,
+        100% {
+          transform: rotate(-2.5deg);
+        }
+        50% {
+          transform: rotate(2.5deg);
         }
       }
       .pulse {
@@ -84,6 +97,7 @@
         }
       }
       .paused .star,
+      .paused .leaf,
       .paused .pulse {
         animation-play-state: paused !important;
       }
@@ -114,9 +128,9 @@
       <button class="btn" id="btn" aria-label="Play or pause" title="Play / pause">&#10074;&#10074;</button>
       <svg
         id="sky"
-        viewBox="0 0 1000 680"
+        viewBox="0 0 820 1100"
         role="img"
-        aria-label="The garden of forking paths: a single bright life-path threading left to right through the years, with many faint branches - the lives not entered - fanning off it into empty dark space. After Borges and Gleick."
+        aria-label="The garden of forking paths, drawn as a tree: Ghaziabad and my family are the roots at the bottom; a gold trunk grows upward through the years and the cities I lived, greening into light-green leaves at the top; faint branches reaching into the dark are the lives I did not enter. After Borges and Gleick."
       ></svg>
     </div>
 
@@ -135,86 +149,79 @@
           return el("text", a, txt);
         }
 
+        // time runs UP the page: bottom = 1992 (y 980), top = ~2027 (y 122)
         var Y0 = 1992,
-          Y1 = 2030.5;
-        function X(yr) {
-          return 76 + ((yr - Y0) / (Y1 - Y0)) * 848;
+          YB = 980,
+          SPAN = 858,
+          YRS = 34.9;
+        function Y(yr) {
+          return YB - ((yr - Y0) / YRS) * SPAN;
         }
 
-        // ---- the life I entered (gold spine) ----
-        var SPINE = [
-          { yr: 1992, y: 340, city: "Ghaziabad", when: "'92", root: true },
-          { yr: 2003, y: 362, city: "Dwarka · Delhi", when: "'03" },
-          { yr: 2011, y: 326, city: "VIT Vellore", when: "'11" },
-          { yr: 2017, y: 356, city: "Srishti · MDes", when: "'17" },
-          { yr: 2021.4, y: 314, city: "Swansea · PhD", when: "'21" },
-          { yr: 2026.9, y: 314, city: "here", when: "", now: true },
+        // ---- the life I entered (gold trunk; x waves, y = time) ----
+        var TRUNK = [
+          { yr: 1992, x: 410, city: "Ghaziabad", when: "'92", root: true },
+          { yr: 2003, x: 372, city: "Dwarka · Delhi", when: "'03" },
+          { yr: 2011, x: 452, city: "VIT Vellore", when: "'11" },
+          { yr: 2017, x: 360, city: "Srishti · MDes", when: "'17" },
+          { yr: 2021.4, x: 444, city: "Swansea · PhD", when: "'21" },
+          { yr: 2026.9, x: 410, city: "here", when: "", now: true },
         ];
-
-        // helper: the spine's y at a given year (linear between nodes)
-        function spineY(yr) {
-          for (var i = 0; i < SPINE.length - 1; i++) {
-            var a = SPINE[i],
-              b = SPINE[i + 1];
-            if (yr >= a.yr && yr <= b.yr) return a.y + ((b.y - a.y) * (yr - a.yr)) / (b.yr - a.yr);
+        function trunkX(yr) {
+          for (var i = 0; i < TRUNK.length - 1; i++) {
+            var a = TRUNK[i],
+              b = TRUNK[i + 1];
+            if (yr >= a.yr && yr <= b.yr) return a.x + ((b.x - a.x) * (yr - a.yr)) / (b.yr - a.yr);
           }
-          return SPINE[SPINE.length - 1].y;
+          return TRUNK[TRUNK.length - 1].x;
         }
 
-        // ---- the lives I didn't enter (dim leaves) ----
-        // atYr = where it forks off the spine; (yr,y) = the leaf tip
+        // ---- the lives I didn't enter (dim branches with a faint leaf) ----
+        // atYr = where it forks off the trunk; (tx,ty) = the leaf tip
         var BRANCHES = [
-          { atYr: 2010.6, yr: 2007.2, y: 150, label: "The architect", sub: "architecture school", dim: 0.5 },
-          { atYr: 2010.8, yr: 2012.8, y: 104, label: "The IIT engineer", sub: "IIT-JEE", dim: 0.5 },
-          { atYr: 2011, yr: 2014.8, y: 212, label: "The AIEEE engineer", sub: "AIEEE", dim: 0.46 },
-          { atYr: 2011, yr: 2012.6, y: 508, label: "The ISRO scientist", sub: "ISRO", dim: 0.5 },
-          { atYr: 2010.9, yr: 2009.2, y: 586, label: "The IISER scientist", sub: "IISER Pune", dim: 0.46 },
-          { atYr: 2016, yr: 2016.2, y: 150, label: "The corridors of power", sub: "Lutyens' Delhi · hyperloop", dim: 0.56 },
-          { atYr: 2017, yr: 2018.6, y: 560, label: "The founder", sub: "WeWork · Bangalore", dim: 0.56 },
-          { atYr: 2019.6, yr: 2021.8, y: 100, label: "Brunel", sub: "Mark Perry · UK", dim: 0.5 },
-          { atYr: 2019.8, yr: 2023.8, y: 206, label: "Glasgow", sub: "UK", dim: 0.46 },
-          { atYr: 2020, yr: 2025.9, y: 150, label: "Colin Gray", sub: "USA", dim: 0.44 },
-          { atYr: 2019.7, yr: 2022.6, y: 512, label: "Finland", sub: "", dim: 0.46 },
-          { atYr: 2020, yr: 2025.2, y: 548, label: "Australia", sub: "", dim: 0.44 },
-          { atYr: 2026.9, yr: 2029.6, y: 214, label: "the unwritten", sub: "", dim: 0.42, future: true },
-          { atYr: 2026.9, yr: 2029.6, y: 430, label: "", sub: "", dim: 0.34, future: true },
-          { atYr: 2026.9, yr: 2030, y: 332, label: "", sub: "", dim: 0.3, future: true },
+          { atYr: 2010, tx: 150, ty: 612, label: "The architect", sub: "architecture school", side: "L", below: true },
+          { atYr: 2010.8, tx: 120, ty: 492, label: "The IIT engineer", sub: "IIT-JEE", side: "L" },
+          { atYr: 2011, tx: 196, ty: 404, label: "The AIEEE engineer", sub: "AIEEE", side: "L" },
+          { atYr: 2016, tx: 158, ty: 300, label: "The corridors of power", sub: "Lutyens' Delhi · hyperloop", side: "L" },
+          { atYr: 2019.5, tx: 128, ty: 214, label: "Brunel", sub: "Mark Perry · UK", side: "L" },
+          { atYr: 2019.9, tx: 244, ty: 150, label: "Glasgow", sub: "UK", side: "L" },
+          { atYr: 2010.5, tx: 672, ty: 612, label: "The ISRO scientist", sub: "ISRO", side: "R", below: true },
+          { atYr: 2011, tx: 702, ty: 492, label: "The IISER scientist", sub: "IISER Pune", side: "R" },
+          { atYr: 2017, tx: 700, ty: 392, label: "The founder", sub: "WeWork · Bangalore", side: "R" },
+          { atYr: 2019.6, tx: 706, ty: 300, label: "Finland", sub: "", side: "R" },
+          { atYr: 2020, tx: 648, ty: 214, label: "Australia", sub: "", side: "R" },
+          { atYr: 2020.1, tx: 712, ty: 150, label: "Colin Gray", sub: "USA", side: "R" },
+          { atYr: 2026.9, tx: 356, ty: 80, label: "", sub: "", side: "L", future: true },
+          { atYr: 2026.9, tx: 470, ty: 72, label: "", sub: "", side: "R", future: true },
         ];
 
-        // ---- faint background branches (possibility texture, no labels) ----
-        var TWIGS = [];
-        (function () {
-          var seed = 7;
-          function rnd() {
+        var GREEN = ["#b7e495", "#a6da82", "#c9eeb0", "#95cf72", "#bfe6a0"];
+        function rng(seed) {
+          return function () {
             seed = (seed * 9301 + 49297) % 233280;
             return seed / 233280;
-          }
-          for (var i = 0; i < 16; i++) {
-            var byr = 1996 + rnd() * 29;
-            var up = rnd() > 0.5;
-            var reach = 70 + rnd() * 150;
-            TWIGS.push({
-              atYr: byr,
-              yr: byr + (rnd() * 2 - 0.6),
-              y: spineY(byr) + (up ? -reach : reach),
-              op: 0.1 + rnd() * 0.07,
-            });
-          }
-        })();
+          };
+        }
 
         // ---- defs ----
         var defs = el("defs");
-        var sg = el("radialGradient", { id: "space", cx: "26%", cy: "24%", r: "100%" });
-        sg.appendChild(el("stop", { offset: "0%", "stop-color": "#171f44" }));
-        sg.appendChild(el("stop", { offset: "55%", "stop-color": "#0d1226" }));
-        sg.appendChild(el("stop", { offset: "100%", "stop-color": "#060914" }));
+        var sg = el("linearGradient", { id: "space", x1: "0%", y1: "0%", x2: "0%", y2: "100%" });
+        [
+          ["0%", "#141b40"],
+          ["38%", "#0d1226"],
+          ["72%", "#090d1a"],
+          ["86%", "#161009"],
+          ["100%", "#0d0905"],
+        ].forEach(function (s) {
+          sg.appendChild(el("stop", { offset: s[0], "stop-color": s[1] }));
+        });
         defs.appendChild(sg);
-        var lg = el("linearGradient", { id: "line", x1: "0%", y1: "0%", x2: "100%", y2: "0%" });
-        lg.appendChild(el("stop", { offset: "0%", "stop-color": "#c77d3a" }));
+        var lg = el("linearGradient", { id: "line", x1: "0%", y1: "100%", x2: "0%", y2: "0%" });
+        lg.appendChild(el("stop", { offset: "0%", "stop-color": "#b06a30" }));
         lg.appendChild(el("stop", { offset: "55%", "stop-color": "#f0b24a" }));
         lg.appendChild(el("stop", { offset: "100%", "stop-color": "#ffd689" }));
         defs.appendChild(lg);
-        var gf = el("filter", { id: "glow", x: "-30%", y: "-30%", width: "160%", height: "160%" });
+        var gf = el("filter", { id: "glow", x: "-40%", y: "-40%", width: "180%", height: "180%" });
         gf.appendChild(el("feGaussianBlur", { stdDeviation: "4.5", result: "b" }));
         var gm = el("feMerge");
         gm.appendChild(el("feMergeNode", { in: "b" }));
@@ -224,22 +231,23 @@
         var ds = el("filter", { id: "ds", x: "-20%", y: "-60%", width: "140%", height: "220%" });
         ds.appendChild(el("feDropShadow", { dx: "0", dy: "0", stdDeviation: "2.4", "flood-color": "#05070f", "flood-opacity": "0.95" }));
         defs.appendChild(ds);
-        var vg = el("radialGradient", { id: "vig", cx: "50%", cy: "48%", r: "72%" });
-        vg.appendChild(el("stop", { offset: "50%", "stop-color": "#070a16", "stop-opacity": "0" }));
-        vg.appendChild(el("stop", { offset: "100%", "stop-color": "#070a16", "stop-opacity": "0.82" }));
+        var vg = el("radialGradient", { id: "vig", cx: "50%", cy: "44%", r: "72%" });
+        vg.appendChild(el("stop", { offset: "52%", "stop-color": "#070a16", "stop-opacity": "0" }));
+        vg.appendChild(el("stop", { offset: "100%", "stop-color": "#070a16", "stop-opacity": "0.8" }));
         defs.appendChild(vg);
         svg.appendChild(defs);
 
         // ---- panel ----
-        svg.appendChild(el("rect", { x: 0, y: 0, width: 1000, height: 680, rx: 20, fill: "url(#space)" }));
+        svg.appendChild(el("rect", { x: 0, y: 0, width: 820, height: 1100, rx: 20, fill: "url(#space)" }));
 
-        // ---- starfield ----
+        // ---- starfield (sky only, upper region) ----
         var stars = el("g");
-        for (var i = 0; i < 104; i++) {
+        for (var i = 0; i < 120; i++) {
+          var sy = 10 + Math.random() * 900;
           var s = el("circle", {
             class: "star",
-            cx: (10 + Math.random() * 980).toFixed(1),
-            cy: (10 + Math.random() * 660).toFixed(1),
+            cx: (10 + Math.random() * 800).toFixed(1),
+            cy: sy.toFixed(1),
             r: (0.5 + Math.random() * 1.7).toFixed(2),
           });
           s.style.animationDelay = (Math.random() * 5).toFixed(2) + "s";
@@ -247,123 +255,131 @@
           stars.appendChild(s);
         }
         svg.appendChild(stars);
+        svg.appendChild(el("rect", { x: 0, y: 0, width: 820, height: 1100, rx: 20, fill: "url(#vig)" }));
 
-        // ---- vignette ----
-        svg.appendChild(el("rect", { x: 0, y: 0, width: 1000, height: 680, rx: 20, fill: "url(#vig)" }));
-
-        // ---- time axis ----
+        // ---- time axis (years up the left edge) ----
         var grid = el("g");
         [1995, 2000, 2005, 2010, 2015, 2020, 2025].forEach(function (yr) {
-          grid.appendChild(el("line", { x1: X(yr), y1: 150, x2: X(yr), y2: 636, stroke: "rgba(255,255,255,0.045)", "stroke-width": 1 }));
-          grid.appendChild(el("line", { x1: X(yr), y1: 636, x2: X(yr), y2: 642, stroke: "rgba(255,255,255,0.2)", "stroke-width": 1 }));
-          grid.appendChild(label({ x: X(yr), y: 658, fill: "#949cc0", "font-size": 16, "text-anchor": "middle" }, yr));
+          grid.appendChild(el("line", { x1: 28, y1: Y(yr), x2: 40, y2: Y(yr), stroke: "rgba(255,255,255,0.18)", "stroke-width": 1 }));
+          grid.appendChild(label({ x: 44, y: Y(yr) + 5, fill: "#8891b8", "font-size": 15, "text-anchor": "start" }, yr));
         });
-        grid.appendChild(el("line", { x1: 76, y1: 636, x2: 924, y2: 636, stroke: "rgba(255,255,255,0.13)", "stroke-width": 1 }));
+        grid.appendChild(label({ x: 44, y: Y(2026.9) + 5, fill: "#f0b24a", "font-size": 15, "text-anchor": "start" }, "now"));
         svg.appendChild(grid);
-        svg.appendChild(
-          el("line", { x1: X(2026.9), y1: 150, x2: X(2026.9), y2: 636, stroke: "rgba(240,178,74,0.4)", "stroke-width": 1, "stroke-dasharray": "3 5" })
-        );
-        svg.appendChild(label({ x: X(2026.9), y: 658, fill: "#f0b24a", "font-size": 15, "text-anchor": "middle" }, "now"));
 
-        // ---- title + subtitle + legend ----
+        // ---- title + legend ----
         svg.appendChild(
-          label({ x: 30, y: 42, fill: "#b4bcdd", "font-size": 16, "font-weight": "700", "letter-spacing": "2.4" }, "THE GARDEN OF FORKING PATHS")
+          label({ x: 30, y: 44, fill: "#b4bcdd", "font-size": 16, "font-weight": "700", "letter-spacing": "2.2" }, "THE GARDEN OF FORKING PATHS")
         );
         svg.appendChild(
           label(
-            { x: 31, y: 65, fill: "#8891b8", "font-size": 13.5, "font-style": "italic" },
-            "forward, every fork was empty space; the tree is only visible looking back - after Borges (1941)"
+            { x: 31, y: 66, fill: "#8891b8", "font-size": 13, "font-style": "italic" },
+            "the tree is only visible looking back - after Borges (1941)"
           )
         );
         var leg = el("g");
-        leg.appendChild(el("line", { x1: 31, y1: 92, x2: 61, y2: 92, stroke: "#f0b24a", "stroke-width": 3, "stroke-linecap": "round" }));
-        leg.appendChild(label({ x: 68, y: 97, fill: "#c7cde6", "font-size": 14 }, "the life I entered"));
+        leg.appendChild(el("line", { x1: 600, y1: 40, x2: 628, y2: 40, stroke: "#f0b24a", "stroke-width": 3, "stroke-linecap": "round" }));
+        leg.appendChild(label({ x: 636, y: 45, fill: "#c7cde6", "font-size": 13.5 }, "the life I entered"));
         leg.appendChild(
-          el("line", { x1: 31, y1: 114, x2: 61, y2: 114, stroke: "#6b78a8", "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" })
+          el("line", { x1: 600, y1: 62, x2: 628, y2: 62, stroke: "#6b78a8", "stroke-width": 2, "stroke-dasharray": "2 5", "stroke-linecap": "round" })
         );
-        leg.appendChild(label({ x: 68, y: 119, fill: "#8891b4", "font-size": 14 }, "the lives I didn't"));
+        leg.appendChild(label({ x: 636, y: 67, fill: "#8891b4", "font-size": 13.5 }, "the lives I didn't"));
         svg.appendChild(leg);
 
-        // ---- background twigs (drawn first, deepest) ----
-        var twigG = el("g");
-        TWIGS.forEach(function (t) {
-          var x0 = X(t.atYr),
-            y0 = spineY(t.atYr),
-            x1 = X(t.yr),
-            y1 = t.y,
-            mx = (x0 + x1) / 2;
-          twigG.appendChild(
+        // ---- leaf helper ----
+        function leaf(parent, x, y, s, deg, fill, op, sway) {
+          var h = (s * 0.62).toFixed(1);
+          var g = el("g", { transform: "translate(" + x.toFixed(1) + "," + y.toFixed(1) + ") rotate(" + deg.toFixed(1) + ")", opacity: op });
+          if (sway) {
+            g.setAttribute("class", "leaf");
+            g.style.animationDelay = (Math.random() * 6).toFixed(2) + "s";
+          }
+          g.appendChild(el("path", { d: "M " + -s + " 0 Q 0 " + -h + " " + s + " 0 Q 0 " + h + " " + -s + " 0 Z", fill: fill }));
+          g.appendChild(
+            el("line", { x1: (-s * 0.72).toFixed(1), y1: 0, x2: (s * 0.72).toFixed(1), y2: 0, stroke: "rgba(18,40,14,0.4)", "stroke-width": 0.8 })
+          );
+          parent.appendChild(g);
+        }
+
+        // ---- roots (family) below Ghaziabad ----
+        var rootG = el("g");
+        var rx = trunkX(1992),
+          ry = YB;
+        var roots = [
+          [250, 1052],
+          [318, 1072],
+          [392, 1060],
+          [470, 1074],
+          [548, 1050],
+          [588, 1016],
+          [232, 1018],
+        ];
+        roots.forEach(function (r) {
+          rootG.appendChild(
             el("path", {
-              d: "M" + x0.toFixed(1) + " " + y0.toFixed(1) + " Q " + mx.toFixed(1) + " " + y0.toFixed(1) + " " + x1.toFixed(1) + " " + y1.toFixed(1),
+              d: "M " + rx + " " + ry + " Q " + ((rx + r[0]) / 2).toFixed(1) + " " + (ry + 34) + " " + r[0] + " " + r[1],
               fill: "none",
-              stroke: "#5a67a0",
-              "stroke-width": 1.2,
+              stroke: "#7a5a34",
+              "stroke-width": 2,
               "stroke-linecap": "round",
-              opacity: t.op,
+              opacity: 0.6,
             })
           );
-          twigG.appendChild(el("circle", { cx: x1.toFixed(1), cy: y1.toFixed(1), r: 1.8, fill: "#5a67a0", opacity: t.op + 0.05 }));
         });
-        svg.appendChild(twigG);
+        var rr = rng(23);
+        for (var k = 0; k < 8; k++) {
+          var ex = 210 + rr() * 400,
+            ey = 1004 + rr() * 72;
+          rootG.appendChild(
+            el("path", {
+              d: "M " + rx + " " + ry + " Q " + ((rx + ex) / 2).toFixed(1) + " " + (ry + 28) + " " + ex.toFixed(1) + " " + ey.toFixed(1),
+              fill: "none",
+              stroke: "#6a4e2e",
+              "stroke-width": 1,
+              "stroke-linecap": "round",
+              opacity: 0.4,
+            })
+          );
+        }
+        svg.appendChild(rootG);
+        svg.appendChild(
+          label(
+            { x: 410, y: 1092, fill: "#b79a6a", "font-size": 14, "font-style": "italic", "text-anchor": "middle" },
+            "my roots - my parents, my family"
+          )
+        );
 
-        // ---- named branches (the lives not entered) ----
+        // ---- branches (the lives not entered) ----
         var brG = el("g");
         BRANCHES.forEach(function (b) {
-          var x0 = X(b.atYr),
-            y0 = spineY(b.atYr),
-            x1 = X(b.yr),
-            y1 = b.y,
-            mx = (x0 + x1) / 2;
+          var fx = trunkX(b.atYr),
+            fy = Y(b.atYr),
+            cx = (fx + (b.tx - fx) * 0.18).toFixed(1),
+            cy = ((fy + b.ty) / 2).toFixed(1);
           brG.appendChild(
             el("path", {
-              d: "M" + x0.toFixed(1) + " " + y0.toFixed(1) + " Q " + mx.toFixed(1) + " " + y0.toFixed(1) + " " + x1.toFixed(1) + " " + y1.toFixed(1),
+              d: "M " + fx.toFixed(1) + " " + fy.toFixed(1) + " Q " + cx + " " + cy + " " + b.tx + " " + b.ty,
               fill: "none",
               stroke: b.future ? "#8a7a55" : "#6b78a8",
               "stroke-width": 1.6,
               "stroke-dasharray": "2 6",
               "stroke-linecap": "round",
-              opacity: b.dim,
+              opacity: b.future ? 0.4 : 0.52,
             })
           );
-          brG.appendChild(
-            el("circle", { cx: x1.toFixed(1), cy: y1.toFixed(1), r: 3.2, fill: b.future ? "#8a7a55" : "#8891b4", opacity: b.dim + 0.1 })
-          );
+          leaf(brG, b.tx, b.ty, 7.5, b.side === "L" ? -38 : 38, "#9fc889", b.future ? 0.3 : 0.5, false);
           if (!b.label) return;
-          var anchor = x1 > 792 ? "end" : x1 < 150 ? "start" : "middle";
-          var up = y1 < y0;
-          var ly = up ? y1 - (b.sub ? 20 : 7) : y1 + 17;
+          var my = b.below ? b.ty + 20 : b.ty - 20;
           brG.appendChild(
-            label(
-              {
-                x: x1.toFixed(1),
-                y: ly.toFixed(1),
-                fill: "#b9c0dc",
-                "font-size": 16,
-                "font-weight": "600",
-                "text-anchor": anchor,
-                opacity: b.dim + 0.3,
-              },
-              b.label
-            )
+            label({ x: b.tx, y: my, fill: "#bcc3de", "font-size": 15.5, "font-weight": "600", "text-anchor": "middle", opacity: 0.86 }, b.label)
           );
           if (b.sub)
             brG.appendChild(
-              label(
-                {
-                  x: x1.toFixed(1),
-                  y: (up ? ly + 16 : ly + 16).toFixed(1),
-                  fill: "#828bb0",
-                  "font-size": 12.5,
-                  "text-anchor": anchor,
-                  opacity: b.dim + 0.2,
-                },
-                b.sub
-              )
+              label({ x: b.tx, y: my + (b.below ? 16 : 15), fill: "#848db2", "font-size": 12.5, "text-anchor": "middle", opacity: 0.8 }, b.sub)
             );
         });
         svg.appendChild(brG);
 
-        // ---- the gold spine (the life I entered) ----
+        // ---- the gold trunk ----
         function smooth(pts) {
           var d = "M" + pts[0].x.toFixed(1) + " " + pts[0].y.toFixed(1);
           for (var i = 0; i < pts.length - 1; i++) {
@@ -372,8 +388,8 @@
               p2 = pts[i + 1],
               p3 = pts[i + 2] || pts[i + 1];
             var c1x = p1.x + (p2.x - p0.x) / 6,
-              c1y = p1.y + (p2.y - p0.y) / 6;
-            var c2x = p2.x - (p3.x - p1.x) / 6,
+              c1y = p1.y + (p2.y - p0.y) / 6,
+              c2x = p2.x - (p3.x - p1.x) / 6,
               c2y = p2.y - (p3.y - p1.y) / 6;
             d +=
               " C" +
@@ -391,8 +407,8 @@
           }
           return d;
         }
-        var pts = SPINE.map(function (p) {
-          return { x: X(p.yr), y: p.y };
+        var pts = TRUNK.map(function (p) {
+          return { x: p.x, y: Y(p.yr) };
         });
         var dPath = smooth(pts);
         svg.appendChild(
@@ -400,47 +416,61 @@
             d: dPath,
             fill: "none",
             stroke: "#f0b24a",
-            "stroke-width": 8,
+            "stroke-width": 11,
             "stroke-linecap": "round",
             "stroke-linejoin": "round",
-            opacity: 0.3,
+            opacity: 0.26,
             filter: "url(#glow)",
           })
         );
         svg.appendChild(
-          el("path", { d: dPath, fill: "none", stroke: "url(#line)", "stroke-width": 3, "stroke-linecap": "round", "stroke-linejoin": "round" })
+          el("path", { d: dPath, fill: "none", stroke: "url(#line)", "stroke-width": 4.5, "stroke-linecap": "round", "stroke-linejoin": "round" })
         );
 
-        // ---- spine nodes + labels ----
+        // ---- the living crown: light-green leaves gathering toward "now" ----
+        var crown = el("g");
+        var cr = rng(91);
+        [
+          [TRUNK[3].x, Y(2017), 10, 0.55],
+          [TRUNK[4].x, Y(2021.4), 16, 0.9],
+          [TRUNK[5].x, Y(2026.9), 22, 1.0],
+        ].forEach(function (c) {
+          var n = Math.round(c[2]);
+          for (var j = 0; j < n; j++) {
+            var ang = cr() * Math.PI * 2,
+              rad = cr() * (c[2] * 2.2);
+            var lx = c[0] + Math.cos(ang) * rad,
+              ly = c[1] - Math.abs(Math.sin(ang)) * rad * 1.15 - cr() * 10;
+            leaf(crown, lx, ly, 8 + cr() * 5, cr() * 360, GREEN[(cr() * GREEN.length) | 0], (0.72 + cr() * 0.28) * c[3], true);
+          }
+        });
+        svg.appendChild(crown);
+
+        // ---- trunk nodes + labels ----
         var nodeG = el("g");
-        SPINE.forEach(function (p) {
-          var x = X(p.yr);
+        TRUNK.forEach(function (p) {
+          var x = p.x,
+            y = Y(p.yr);
           if (p.now) {
-            nodeG.appendChild(el("circle", { cx: x, cy: p.y, r: 6, fill: "#ffd27a" }));
-            nodeG.appendChild(label({ x: x, y: p.y + 22, fill: "#ffe0a3", "font-size": 16, "font-weight": "700", "text-anchor": "end" }, "here"));
+            nodeG.appendChild(el("circle", { cx: x, cy: y, r: 6, fill: "#ffd27a" }));
+            nodeG.appendChild(label({ x: x + 14, y: y + 5, fill: "#ffe0a3", "font-size": 16, "font-weight": "700", "text-anchor": "start" }, "here"));
             return;
           }
           var big = p.root;
-          nodeG.appendChild(el("circle", { cx: x, cy: p.y, r: big ? 6.4 : 5, fill: "#ffcf72", stroke: "#141a34", "stroke-width": 1.2 }));
-          var above = p.y < 338;
+          nodeG.appendChild(el("circle", { cx: x, cy: y, r: big ? 7 : 5, fill: "#ffcf72", stroke: "#141a34", "stroke-width": 1.2 }));
+          var anchor = x < 405 ? "end" : "start",
+            tx = x + (anchor === "end" ? -13 : 13);
           nodeG.appendChild(
             label(
-              {
-                x: x,
-                y: p.y + (above ? -13 : 21),
-                fill: "#eaeef9",
-                "font-size": big ? 18 : 16,
-                "font-weight": big ? "700" : "600",
-                "text-anchor": p.root ? "start" : "middle",
-              },
+              { x: tx, y: y + 5, fill: "#eef1fa", "font-size": big ? 17 : 15.5, "font-weight": big ? "700" : "600", "text-anchor": anchor },
               p.city + (p.when ? "  " + p.when : "")
             )
           );
         });
         svg.appendChild(nodeG);
 
-        // ---- pulse along the spine ----
-        var pulse = el("circle", { class: "pulse", r: 3.8 });
+        // ---- pulse rising up the trunk ----
+        var pulse = el("circle", { class: "pulse", r: 4 });
         pulse.style.offsetPath = 'path("' + dPath + '")';
         pulse.style.webkitOffsetPath = 'path("' + dPath + '")';
         svg.appendChild(pulse);
