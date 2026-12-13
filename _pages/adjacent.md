@@ -16,6 +16,8 @@ nav_order: 7
     .adjacent .hero h1 { font-family: "DM Serif Display", Georgia, serif; font-weight: 400; font-size: 2.1rem; line-height: 1.1; margin: 0.3rem 0 0; }
     .adjacent .paths { width: 100%; height: 72px; display: block; margin: 1rem 0 0.5rem; }
     .adjacent .intro { font-size: 1rem; color: var(--mt); max-width: 62ch; }
+    .adjacent .viz-cite { font-size: 0.82rem; font-style: italic; color: var(--faint); max-width: 70ch; margin: 0.35rem 0 1.1rem; line-height: 1.5; }
+    .adjacent .viz-cite em { font-style: normal; }
     .adjacent .intro em { color: var(--tx); font-style: italic; }
     .adjacent .resume { background: var(--cd); border: 1px solid var(--bd); border-radius: 12px; padding: 16px 20px; margin: 1.75rem 0; }
     .adjacent .resume h2 { font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--mt); margin: 0 0 10px; }
@@ -67,6 +69,7 @@ nav_order: 7
     <div class="kicker">Adjacent</div>
     <h1>The universes I didn't enter</h1>
     <iframe src="{{ '/assets/html/spacetime.html' | relative_url }}" scrolling="no" style="width:100%;height:480px;border:none;background:transparent;display:block;margin:0.75rem 0 0.25rem;" title="A world-line through spacetime" onload="try{this.style.height=(this.contentWindow.document.getElementById('sky').getBoundingClientRect().height)+'px';}catch(e){this.style.height='480px';}"></iframe>
+    <p class="viz-cite">A world-line through spacetime: each life is a single trajectory, and like any chaotic system it depends sensitively on where it began - a small turn early on, and it lands somewhere else entirely. After James Gleick, <em>Chaos: Making a New Science</em> (New York: Viking, 1987).</p>
     <p class="intro">A living list of the doors that did not open for me, and the rooms I stood in but never converted. I am writing it for a younger, ambitious version of myself - and for anyone chasing something big while quietly wondering if the misses mean they are not enough. They don't. <em>Every no rerouted me. This solid line is the universe I actually landed in; the dotted ones are the lives I didn't get to live.</em></p>
   </div>
 
@@ -158,8 +161,9 @@ nav_order: 7
       <h4>The spacetime visual</h4>
       <ul>
         <li>Lives in <code>/assets/html/spacetime.html</code>, embedded in an auto-fitting iframe. Time runs left to right (1992 into the future), the cities run vertically (space), and the life lived is one glowing amber world-line threading through them; each road not taken branches off, faded and dotted, into the starfield, and the line frays into "the unwritten" past now.</li>
-        <li>A self-contained deep-space panel, so it reads the same in light and dark. Subtle starfield twinkle and a pulse travelling the world-line; play/pause; respects <code>prefers-reduced-motion</code>.</li>
-        <li>Edit the <code>PLACES</code>, <code>PATH</code> and <code>FORKS</code> arrays at the top of that file to change the cities, the route, or the universes not entered.</li>
+        <li>A self-contained deep-space panel, so it reads the same in light and dark. A vignette blends the edges; labels carry a soft drop-shadow so they stay readable over the stars. Subtle starfield twinkle and a pulse travelling the world-line; play/pause; respects <code>prefers-reduced-motion</code>.</li>
+        <li>Philosophical frame: the life is a trajectory that, like any chaotic system, depends sensitively on its initial conditions - so a horizontal <strong>origin baseline</strong> runs through Ghaziabad (where it begins), and the world-line oscillates around it. After James Gleick, <em>Chaos: Making a New Science</em> (1987), cited under the visual.</li>
+        <li>Edit the <code>PLACES</code> (with <code>CENTER</code> as the origin baseline), <code>PATH</code> and <code>FORKS</code> arrays at the top of that file to change the cities, the route, or the universes not entered.</li>
       </ul>
 
       <h4>Principles</h4>
