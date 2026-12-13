@@ -23,3 +23,15 @@ $max-content-width: {{ site.max_width }};
   "tabler-icons/tabler-icons-filled.scss",
   "tabler-icons/tabler-icons-outline.scss"
 ;
+
+// ---- Readability: larger base font size, site-wide ----
+// The theme sizes text in rem off the root, so raising the root scales
+// everything together. Default browser base is 16px.
+html {
+  font-size: 112.5%; // ~18px base
+}
+@media (max-width: 576px) {
+  html {
+    font-size: 106.25%; // ~17px on phones, to avoid overflow
+  }
+}
