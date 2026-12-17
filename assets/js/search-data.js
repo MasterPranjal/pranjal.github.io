@@ -124,6 +124,11 @@ ninja.data = [{
           description: "Shadow programme committee - learning how the field is built",
           section: "Projects",handler: () => {
               window.location.href = "/projects/acm-compass-2021/";
+            },},{id: "projects-eics-2023-doctoral-consortium",
+          title: 'EICS 2023 Doctoral Consortium',
+          description: "My first conference as a PhD student, on home ground in Swansea",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/eics-2023/";
             },},{id: "projects-india-hci",
           title: 'India HCI',
           description: "Outreach Chair - the community that became home",
@@ -149,6 +154,11 @@ ninja.data = [{
           description: "My PhD project - making the tacit knowledge of community repairers visible and shareable",
           section: "Projects",handler: () => {
               window.location.href = "/projects/repair_together/";
+            },},{id: "projects-wideopenears-amp-hci4southasia",
+          title: 'WideOpenEars &amp;amp; HCI4SouthAsia',
+          description: "Building community - a podcast and a platform for HCI in South Asia",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/wideopenears/";
             },},{
       id: 'light-theme',
       title: 'Change theme to light',
