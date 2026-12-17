@@ -213,6 +213,9 @@
       .tl-dot-work {
         background: var(--work-color);
       }
+      .tl-dot-conf {
+        background: var(--teal);
+      }
 
       .tl-card {
         background: var(--surface);
@@ -275,6 +278,10 @@
       .badge-work {
         background: var(--purple-light);
         color: var(--work-color);
+      }
+      .badge-conf {
+        background: var(--teal-light);
+        color: var(--teal);
       }
 
       /* Stats bar */
@@ -502,6 +509,7 @@
         <button class="filter-btn active" onclick="filterTimeline('all')">All</button>
         <button class="filter-btn" onclick="filterTimeline('edu')">Education</button>
         <button class="filter-btn" onclick="filterTimeline('work')">Work</button>
+        <button class="filter-btn" onclick="filterTimeline('conf')">Conferences</button>
       </div>
 
       <!-- Timeline -->
@@ -522,6 +530,46 @@
             <div class="tl-desc">
               Research on community electronics repair, diagnostic support tools, tacit knowledge and repair cafe practice. Working title: Beyond
               Search Engines - Mapping the Design Space for Diagnostic Support Tools in Community Electronics Repair Settings.
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-type="conf">
+          <div class="tl-dot tl-dot-conf">E</div>
+          <div class="tl-card">
+            <span class="tl-badge badge-conf">Conference</span>
+            <div class="tl-year">2025</div>
+            <div class="tl-title">ECSCW 2025 - Democratising Repair Expertise</div>
+            <div class="tl-org">23rd EUSSET Conference on CSCW</div>
+            <div class="tl-loc">Newcastle, UK</div>
+            <div class="tl-desc">
+              Presented my repair research to the European CSCW community, the field that first took breakdown and repair seriously.
+            </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-type="conf">
+          <div class="tl-dot tl-dot-conf">E</div>
+          <div class="tl-card">
+            <span class="tl-badge badge-conf">Conference</span>
+            <div class="tl-year">2023</div>
+            <div class="tl-title">EICS 2023 - Doctoral Consortium</div>
+            <div class="tl-org">ACM SIGCHI Symposium on Engineering Interactive Computing Systems</div>
+            <div class="tl-loc">Swansea, UK</div>
+            <div class="tl-desc">My first conference as a PhD student, presenting my early direction to a panel of senior researchers.</div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-type="conf">
+          <div class="tl-dot tl-dot-conf">C</div>
+          <div class="tl-card">
+            <span class="tl-badge badge-conf">Conference</span>
+            <div class="tl-year">2023</div>
+            <div class="tl-title">CHI 2023</div>
+            <div class="tl-org">ACM Conference on Human Factors in Computing Systems</div>
+            <div class="tl-loc">Hamburg, Germany</div>
+            <div class="tl-desc">
+              Stood in the middle of the field's largest gathering and saw where my question on repair fits the wider map of HCI.
             </div>
           </div>
         </div>
@@ -552,6 +600,42 @@
               Built an interdisciplinary space for research, pedagogy and public engagement around HCI, design, digital systems and social contexts.
               Developed courses on voice assistants, voice user interfaces and online HCI education.
             </div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-type="conf">
+          <div class="tl-dot tl-dot-conf">W</div>
+          <div class="tl-card">
+            <span class="tl-badge badge-conf">Community</span>
+            <div class="tl-year">2020 - 2021</div>
+            <div class="tl-title">WideOpenEars &amp; HCI4SouthAsia</div>
+            <div class="tl-org">ACM SIGCHI</div>
+            <div class="tl-loc">South Asia</div>
+            <div class="tl-desc">Initiated a SIGCHI-funded podcast and community to give HCI researchers across South Asia a platform.</div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-type="conf">
+          <div class="tl-dot tl-dot-conf">H</div>
+          <div class="tl-card">
+            <span class="tl-badge badge-conf">Community</span>
+            <div class="tl-year">2018 - present</div>
+            <div class="tl-title">India HCI - Outreach Chair</div>
+            <div class="tl-org">India HCI</div>
+            <div class="tl-loc">Bangalore, India</div>
+            <div class="tl-desc">Reached out to institutions, industry and think tanks to widen who takes part in the community.</div>
+          </div>
+        </div>
+
+        <div class="tl-item" data-type="conf">
+          <div class="tl-dot tl-dot-conf">I</div>
+          <div class="tl-card">
+            <span class="tl-badge badge-conf">Conference</span>
+            <div class="tl-year">2017</div>
+            <div class="tl-title">INTERACT 2017 - Student Volunteer</div>
+            <div class="tl-org">IFIP TC13 International Conference on HCI</div>
+            <div class="tl-loc">IIT Bombay, Mumbai, India</div>
+            <div class="tl-desc">My first HCI conference, and the trailhead of the whole walk.</div>
           </div>
         </div>
 
