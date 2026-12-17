@@ -25,7 +25,7 @@ ninja.data = [{
           },
         },{id: "nav-projects",
           title: "projects",
-          description: "Research and community projects in repair, active travel, and human-centred design.",
+          description: "Research and community projects in repair, active travel, and human-centred design - and Padyatra, the long walk of conferences and travel that shaped the research.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/projects/";
@@ -119,11 +119,26 @@ ninja.data = [{
           description: "Evidence-led community bicycle and e-bike repair pilot",
           section: "Projects",handler: () => {
               window.location.href = "/projects/1_project/";
+            },},{id: "projects-acm-compass-2021",
+          title: 'ACM COMPASS 2021',
+          description: "Shadow programme committee - learning how the field is built",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/acm-compass-2021/";
+            },},{id: "projects-india-hci",
+          title: 'India HCI',
+          description: "Outreach Chair - the community that became home",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/india-hci/";
             },},{id: "projects-inlace",
           title: 'INLACE',
           description: "Digital leadership for the India-Latin American Countries Consortium",
           section: "Projects",handler: () => {
               window.location.href = "/projects/inlace/";
+            },},{id: "projects-interact-2017-iit-bombay",
+          title: 'INTERACT 2017, IIT Bombay',
+          description: "Student volunteer, Mumbai - my first step into HCI",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/interact-2017/";
             },},{id: "projects-workshop-on-privacy",
           title: 'Workshop on Privacy',
           description: "Designing for privacy in South Asia - an MDes project taken to IndiaHCI 2020",
