@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://masterpranjal.github.io/pranjal.github.io/sitemap.xml
+Sitemap: https://pranjal-jain-hci.github.io/sitemap.xml
