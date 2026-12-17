@@ -124,6 +124,11 @@ ninja.data = [{
           description: "Shadow programme committee - learning how the field is built",
           section: "Projects",handler: () => {
               window.location.href = "/projects/acm-compass-2021/";
+            },},{id: "projects-chi-2023-hamburg",
+          title: 'CHI 2023, Hamburg',
+          description: "Standing in the middle of the field&#39;s largest gathering",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/chi-2023/";
             },},{id: "projects-ecscw-2025-newcastle",
           title: 'ECSCW 2025, Newcastle',
           description: "Presenting my repair research to the European CSCW community",
