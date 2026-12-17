@@ -12,7 +12,7 @@ profile:
     <p>Computational Foundry</p>
     <p>Bay Campus, Swansea University</p>
     <p>Swansea, UK</p>
-    <a href="https://www.swansea.ac.uk/" target="_blank" rel="noopener"><img src="/pranjal.github.io/assets/img/swansea_university_logo.png" alt="Swansea University" style="display:block;width:100%;max-width:170px;margin:1rem auto 0;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,0.14);" /></a>
+    <a href="https://www.swansea.ac.uk/" target="_blank" rel="noopener"><img src="/assets/img/swansea_university_logo.png" alt="Swansea University" style="display:block;width:100%;max-width:170px;margin:1rem auto 0;border-radius:8px;box-shadow:0 1px 5px rgba(0,0,0,0.14);" /></a>
 
 selected_papers: true
 social: true

@@ -2,7 +2,7 @@
 
 Personal academic website for **Pranjal Jain** - PhD researcher at the Computational Foundry, Swansea University.
 
-**Live site:** [masterpranjal.github.io/pranjal.github.io](https://masterpranjal.github.io/pranjal.github.io/)
+**Live site:** [pranjal-jain-hci.github.io](https://pranjal-jain-hci.github.io/)
 
 ---
 
@@ -135,7 +135,7 @@ This sits at the intersection of Human-Computer Interaction (HCI), Computer-Supp
 - **LinkedIn:** [linkedin.com/in/pranjaljain1](https://www.linkedin.com/in/pranjaljain1/)
 - **Google Scholar:** [scholar.google.com](https://scholar.google.com/citations?user=jlLRqUEAAAAJ&hl=en)
 - **ORCID:** [0000-0003-0204-0092](https://orcid.org/0000-0003-0204-0092)
-- **GitHub:** [MasterPranjal](https://github.com/MasterPranjal)
+- **GitHub:** [pranjal-jain-hci](https://github.com/pranjal-jain-hci)
 
 ---
 

@@ -29,7 +29,7 @@ browser only. Nothing is broken in the meantime.
 2. Under **Sign-in method**, click **Google**, toggle **Enable**, pick a support email, **Save**.
 3. Go to the **Settings** tab (in Authentication) -> **Authorized domains** -> **Add domain** -> enter:
    ```
-   masterpranjal.github.io
+   pranjal-jain-hci.github.io
    ```
    (Also keep `localhost` if you ever test locally.)
 
