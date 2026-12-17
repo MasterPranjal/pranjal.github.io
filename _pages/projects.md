@@ -21,14 +21,14 @@ horizontal: false
   <!-- Display categorized projects -->
   {% for category in page.display_categories %}
   <a id="{{ category }}" href=".#{{ category }}">
-    <h2 class="category">{{ category }}</h2>
+    <h2 class="category">{% if category == 'padyatra' %}Padyatra{% else %}{{ category }}{% endif %}</h2>
   </a>
   {% if category == 'padyatra' %}
   <div class="padyatra-intro">
     <p class="padyatra-sub"><span lang="hi">पदयात्रा</span> &middot; the long walk</p>
     <p>In the Indian tradition a <em>padyatra</em> is a journey made on foot, taken not to arrive but to understand. Gandhi turned it into history with the <a href="https://en.wikipedia.org/wiki/Salt_March" target="_blank" rel="noopener">Salt March</a> of 1930: <a href="https://www.history.com/news/gandhi-salt-march-india-british-colonial-rule" target="_blank" rel="noopener">241 miles on foot in 24 days</a>, from the Sabarmati Ashram to the sea at <a href="https://southasia.ucla.edu/history-politics/gandhi/dandi-march" target="_blank" rel="noopener">Dandi</a>, where he bent down, picked up a handful of salt, and moved a nation.</p>
     <p>Closer to home, <a href="https://www.swansea.ac.uk/staff/a.j.dix" target="_blank" rel="noopener">Alan Dix</a> - one of my PhD supervisors, in the same Computational Foundry at Swansea where I work - walked <a href="http://alanwalks.wales/" target="_blank" rel="noopener">1,058 miles around the edge of Wales</a> in 2013, coast and border, a personal journey and a research expedition at once. He first told that story as a keynote, <a href="https://alandix.com/academic/talks/APCHI-2013/" target="_blank" rel="noopener">"The Walk,"</a> at India HCI 2013 in Bangalore - the very community I later served - and later reflected that those thousand miles of beauty and deprivation were <a href="https://alandix.com/academic/talks/on-the-edge-highwire-2016/" target="_blank" rel="noopener">"not so different from a PhD."</a> He calls it <a href="https://alandix.com/academic/papers/step-by-step-2018/" target="_blank" rel="noopener">step by step research</a>.</p>
-    <p>This is my own padyatra: the conferences and cities my research has carried me to, and what each one taught me - attending, participating, learning, contributing. We travel to meet ideas, people and places, and through them we change.</p>
+    <p>This is my own padyatra: the conferences and cities my research has carried me to, and the communities I have helped build along the way. Some steps were flights to a far city; some were the slow work of starting a podcast or growing a chapter from my desk. For each I note what I did - attending, participating, learning, contributing - because we travel to meet ideas, people and places, and through them we change.</p>
   </div>
   {% endif %}
   {% assign categorized_projects = site.projects | where: "category", category %}
