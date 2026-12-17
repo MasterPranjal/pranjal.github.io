@@ -124,6 +124,11 @@ ninja.data = [{
           description: "Shadow programme committee - learning how the field is built",
           section: "Projects",handler: () => {
               window.location.href = "/projects/acm-compass-2021/";
+            },},{id: "projects-ecscw-2025-newcastle",
+          title: 'ECSCW 2025, Newcastle',
+          description: "Presenting my repair research to the European CSCW community",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/ecscw-2025/";
             },},{id: "projects-eics-2023-doctoral-consortium",
           title: 'EICS 2023 Doctoral Consortium',
           description: "My first conference as a PhD student, on home ground in Swansea",
