@@ -131,11 +131,21 @@ ninja.data = [{
           description: "Shadow programme committee - learning how the field is built",
           section: "Projects",handler: () => {
               window.location.href = "/projects/acm-compass-2021/";
+            },},{id: "projects-asian-chi-symposium-2021",
+          title: 'Asian CHI Symposium 2021',
+          description: "Organising committee and session chair - and leading a vision for South Asian HCI",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/asian-chi-2021/";
             },},{id: "projects-chi-2023-hamburg",
           title: 'CHI 2023, Hamburg',
           description: "Standing in the middle of the field&#39;s largest gathering",
           section: "Projects",handler: () => {
               window.location.href = "/projects/chi-2023/";
+            },},{id: "projects-chiwork-2024-newcastle",
+          title: 'CHIWORK 2024, Newcastle',
+          description: "Student consortium, and my first time in the chair",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/chiwork-2024/";
             },},{id: "projects-ecscw-2025-newcastle",
           title: 'ECSCW 2025, Newcastle',
           description: "Presenting my repair research to the European CSCW community",
@@ -171,6 +181,11 @@ ninja.data = [{
           description: "My PhD project - making the tacit knowledge of community repairers visible and shareable",
           section: "Projects",handler: () => {
               window.location.href = "/projects/repair_together/";
+            },},{id: "projects-startup-grind-noida",
+          title: 'Startup Grind Noida',
+          description: "Director - building a founder community, powered by Google for Entrepreneurs",
+          section: "Projects",handler: () => {
+              window.location.href = "/projects/startup-grind/";
             },},{id: "projects-wideopenears-amp-hci4southasia",
           title: 'WideOpenEars &amp;amp; HCI4SouthAsia',
           description: "Building community - a podcast and a platform for HCI in South Asia",
