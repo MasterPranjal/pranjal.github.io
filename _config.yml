@@ -14,7 +14,7 @@ footer_text: >
   Photos from <a href="https://unsplash.com" target="_blank">Unsplash</a>.
 keywords: HCI, Human-Computer Interaction, Tacit Knowledge, Repair Cafés, Ethnography, PhD, Swansea University
 lang: en
-icon: 🔧
+icon: favicon.ico # h-bar (reduced Planck constant) mark
 
 url: https://pranjal-jain-hci.github.io
 baseurl: ""
