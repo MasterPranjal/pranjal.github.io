@@ -23,14 +23,21 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/publications/";
           },
-        },{id: "nav-projects",
-          title: "projects",
-          description: "Research and community projects in repair, active travel, and human-centred design - and Padyatra, the long walk of conferences and travel that shaped the research.",
-          section: "Navigation",
-          handler: () => {
-            window.location.href = "/projects/";
-          },
-        },{id: "dropdown-cv",
+        },{id: "dropdown-work",
+              title: "work",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/projects/#work";
+              },
+            },{id: "dropdown-padyatra",
+              title: "padyatra",
+              description: "",
+              section: "Dropdown",
+              handler: () => {
+                window.location.href = "/projects/#padyatra";
+              },
+            },{id: "dropdown-cv",
               title: "cv",
               description: "",
               section: "Dropdown",
