@@ -45,5 +45,3 @@ nav_order: 4
   {% endfor %}
 </div>
 {% endif %}
-
-<span class="lens-clue" data-lens="designer"></span>

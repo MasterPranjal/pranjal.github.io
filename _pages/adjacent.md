@@ -190,5 +190,3 @@ nav_order: 7
 
   </details>
 </div>
-
-<span class="lens-clue" data-lens="entrepreneur"></span>

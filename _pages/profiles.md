@@ -47,5 +47,3 @@ profiles:
 ---
 
 Also, for UK Higher Education staff in particular, please support your union [UCU](https://www.ucu.org.uk/).
-
-<span class="lens-clue" data-lens="community"></span>

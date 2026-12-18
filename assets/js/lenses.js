@@ -1,4 +1,4 @@
-/* The Facets - a hidden personality hunt across the site.
+/* The Facets - a discover-me hunt across the site.
    Six clues are placed on different pages as <span class="lens-clue" data-lens="id"></span>.
    Finding all six unlocks a "work with me" invite. Progress persists in localStorage.
    Self-contained: no dependencies, injects its own styles. */
@@ -81,10 +81,11 @@
   // ---- styles ----
   var css =
     "" +
-    ".lens-clue{display:inline-block;width:18px;height:18px;border-radius:50%;cursor:pointer;vertical-align:middle;" +
-    "border:1.5px solid var(--global-theme-color,#14b8a6);position:relative;opacity:.55;transition:opacity .2s,transform .2s,box-shadow .2s;}" +
-    ".lens-clue:before{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--global-theme-color,#14b8a6);opacity:.6;}" +
-    ".lens-clue:hover{opacity:1;transform:scale(1.18);box-shadow:0 0 0 4px rgba(20,184,166,.18);}" +
+    ".lens-clue{display:inline-block;width:11px;height:11px;border-radius:50%;cursor:pointer;vertical-align:super;margin:0 2px;" +
+    "border:1px solid var(--global-theme-color,#14b8a6);position:relative;opacity:.2;transition:opacity .25s,transform .25s,box-shadow .25s;}" +
+    ".lens-clue:before{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--global-theme-color,#14b8a6);opacity:.55;}" +
+    ".lens-clue:hover{opacity:1;transform:scale(1.3);box-shadow:0 0 0 4px rgba(20,184,166,.18);}" +
+    ".lens-clue.found{opacity:.85;}" +
     ".lens-clue.found{opacity:.9;}" +
     ".lens-clue.found:before{background:#22c55e;}" +
     "#lens-hud{position:fixed;right:16px;bottom:16px;z-index:9998;font-family:inherit;}" +
@@ -148,7 +149,7 @@
     var html = "";
     html += "<h3>The facets of me</h3>";
     html +=
-      '<p class="sub">Most people see the surface. Six facets of me are hidden across this site - find each one to see a different side of me. ' +
+      '<p class="sub">Most people see the surface. Six facets of me are scattered across this site - find each one to see a different side of me.' +
       (done ? "You found them all." : "Found " + count() + " of " + LENSES.length + ". Follow the hints.") +
       "</p>";
     LENSES.forEach(function (l) {
@@ -163,7 +164,7 @@
           "</div></div>";
       } else {
         html +=
-          '<div class="slot locked"><div class="nm"><span class="dot" style="background:var(--global-divider-color,#cbd2e4)"></span>Hidden facet</div>' +
+          '<div class="slot locked"><div class="nm"><span class="dot" style="background:var(--global-divider-color,#cbd2e4)"></span>A facet to find</div>' +
           '<div class="ln">Look ' +
           l.hint +
           ' &middot; <a href="' +
@@ -244,8 +245,8 @@
         if (!byId[id]) return;
         node.setAttribute("role", "button");
         node.setAttribute("tabindex", "0");
-        node.setAttribute("aria-label", "A hidden facet");
-        node.setAttribute("title", "a hidden facet");
+        node.setAttribute("aria-label", "A facet to find");
+        node.setAttribute("title", "a facet to find");
         if (has(id)) node.classList.add("found");
         function hit(e) {
           e.preventDefault();
@@ -262,8 +263,40 @@
     }
   }
 
+  // ---- place each clue on its page, tucked into a natural spot ----
+  var PLACE = [
+    { id: "dreamer", match: ["/"], sel: "h1" },
+    { id: "engineer", match: ["/journey/"], sel: ".journey-lead" },
+    { id: "entrepreneur", match: ["/adjacent/"], sel: ".adjacent h1" },
+    { id: "designer", match: ["/repositories/"], sel: "h1" },
+    { id: "repairer", match: ["/publications/"], sel: "h1" },
+    { id: "community", match: ["/people/"], sel: "h1" },
+  ];
+  function pathNow() {
+    var p = location.pathname.replace(/index\.html$/, "");
+    if (p.length > 1 && p.charAt(p.length - 1) !== "/") p += "/";
+    return p;
+  }
+  function placeClues() {
+    var path = pathNow();
+    PLACE.forEach(function (pl) {
+      var hit = pl.match.some(function (m) {
+        return m === "/" ? path === "/" : path === m || path.slice(-m.length) === m;
+      });
+      if (!hit) return;
+      if (document.querySelector('.lens-clue[data-lens="' + pl.id + '"]')) return;
+      var host = document.querySelector(pl.sel) || document.querySelector("h1") || document.querySelector(".post-title");
+      if (!host) return;
+      var sp = document.createElement("span");
+      sp.className = "lens-clue";
+      sp.setAttribute("data-lens", pl.id);
+      host.appendChild(sp);
+    });
+  }
+
   function init() {
     refreshHud();
+    placeClues();
     wireClues();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

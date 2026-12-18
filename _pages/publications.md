@@ -18,5 +18,3 @@ nav_order: 2
 {% bibliography %}
 
 </div>
-
-<span class="lens-clue" data-lens="repairer"></span>

@@ -3,7 +3,7 @@ layout: page
 title: projects
 permalink: /projects/
 description: Research and community projects in repair, active travel, and human-centred design - and Padyatra, the long walk of conferences and travel that shaped the research.
-nav: true
+nav: false
 nav_order: 3
 display_categories: [work, padyatra]
 horizontal: false
