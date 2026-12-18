@@ -40,6 +40,14 @@
       href: "/publications/",
     },
     {
+      id: "privacy",
+      name: "The Privacy Researcher",
+      line: 'I also work on usable privacy. At Srishti, during my MDes, I ran "Designing for Privacy in South Asia" - asking how people actually protect themselves, not how policy assumes they do.',
+      want: "I want privacy that works for people, not just on paper.",
+      hint: "among the writing",
+      href: "/blog/",
+    },
+    {
       id: "community",
       name: "The Community-Builder",
       line: "I build rooms for other people to arrive in - SIGCHI, India HCI, WideOpenEars.",
@@ -149,7 +157,9 @@
     var html = "";
     html += "<h3>The facets of me</h3>";
     html +=
-      '<p class="sub">Most people see the surface. Six facets of me are scattered across this site - find each one to see a different side of me.' +
+      '<p class="sub">Most people see the surface. ' +
+      LENSES.length +
+      " facets of me are scattered across this site - find each one to see a different side of me." +
       (done ? "You found them all." : "Found " + count() + " of " + LENSES.length + ". Follow the hints.") +
       "</p>";
     LENSES.forEach(function (l) {
@@ -177,8 +187,10 @@
       (done ? "" : " locked") +
       '">' +
       (done
-        ? '<h4>Now - work with me</h4><p>You looked for all six. That is exactly how it is to work with me: the more you look, the more there is. I am looking to work with people on repair, sustainability, knowledge and human-centred technology - across research, design and community. If any of these facets resonated, let\'s talk.</p><a class="cta" href="https://www.linkedin.com/in/pranjaljain1" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="cta alt" href="https://medium.com/@jain-pranjal" target="_blank" rel="noopener">Read me on Medium</a>'
-        : "<h4>&#128274; Work with me</h4><p>Find all six facets to unlock this.</p>") +
+        ? "<h4>Now - work with me</h4><p>You looked for all " +
+          LENSES.length +
+          '. That is exactly how it is to work with me: the more you look, the more there is. I am looking to work with people on repair, sustainability, knowledge and human-centred technology - across research, design and community. If any of these facets resonated, let\'s talk.</p><a class="cta" href="https://www.linkedin.com/in/pranjaljain1" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="cta alt" href="https://medium.com/@jain-pranjal" target="_blank" rel="noopener">Read me on Medium</a>'
+        : "<h4>&#128274; Work with me</h4><p>Find all " + LENSES.length + " facets to unlock this.</p>") +
       "</div>";
     panel.innerHTML = html;
   }
@@ -213,7 +225,7 @@
       l.name +
       '</div><div class="ln">' +
       l.line +
-      (justCompleted ? "<br><br><strong>All six found. Open the facets to see how to work with me.</strong>" : "") +
+      (justCompleted ? "<br><br><strong>All " + LENSES.length + " found. Open the facets to see how to work with me.</strong>" : "") +
       "</div>";
     toast.classList.add("show");
     clearTimeout(toastTimer);
@@ -270,6 +282,7 @@
     { id: "entrepreneur", match: ["/adjacent/"], sel: ".adjacent h1" },
     { id: "designer", match: ["/repositories/"], sel: "h1" },
     { id: "repairer", match: ["/publications/"], sel: "h1" },
+    { id: "privacy", match: ["/blog/"], sel: "h1" },
     { id: "community", match: ["/people/"], sel: "h1" },
   ];
   function pathNow() {
