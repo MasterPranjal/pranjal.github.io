@@ -57,3 +57,5 @@ Previously, I have worked on digital financial services and data privacy among l
 ## Community and service
 
 I am committed to working for the communities I am part of, academically and locally. I contribute to [ACM SIGCHI](https://www.sigchi.org/), the international community for human-computer interaction, and to the [IEEE UK and Ireland Section](https://ieeeuki.org/), and I support engineering for social good through [IEEE SIGHT](https://sight.ieee.org/), the IEEE Special Interest Group on Humanitarian Technology. This commitment runs through everything I do, from grassroots repair cafes to international research networks.
+
+<span class="lens-clue" data-lens="dreamer"></span>
