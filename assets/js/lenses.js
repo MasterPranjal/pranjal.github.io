@@ -1,4 +1,4 @@
-/* The Lenses - a hidden personality hunt across the site.
+/* The Facets - a hidden personality hunt across the site.
    Six clues are placed on different pages as <span class="lens-clue" data-lens="id"></span>.
    Finding all six unlocks a "work with me" invite. Progress persists in localStorage.
    Self-contained: no dependencies, injects its own styles. */
@@ -129,7 +129,7 @@
   var panel = document.createElement("div");
   panel.id = "lens-panel";
   panel.setAttribute("role", "dialog");
-  panel.setAttribute("aria-label", "The Lenses");
+  panel.setAttribute("aria-label", "The Facets");
   document.body.appendChild(hud);
   document.body.appendChild(panel);
   var toggle = hud.querySelector(".toggle");
@@ -140,15 +140,15 @@
     }).length;
   }
   function refreshHud() {
-    hud.querySelector(".lbl").textContent = "lenses " + count() + "/" + LENSES.length;
+    hud.querySelector(".lbl").textContent = "facets " + count() + "/" + LENSES.length;
   }
 
   function renderPanel() {
     var done = count() === LENSES.length;
     var html = "";
-    html += "<h3>See me through the lenses</h3>";
+    html += "<h3>The facets of me</h3>";
     html +=
-      '<p class="sub">Most people see the surface. Six lenses are hidden across this site - find each one to see a different side of me. ' +
+      '<p class="sub">Most people see the surface. Six facets of me are hidden across this site - find each one to see a different side of me. ' +
       (done ? "You found them all." : "Found " + count() + " of " + LENSES.length + ". Follow the hints.") +
       "</p>";
     LENSES.forEach(function (l) {
@@ -163,7 +163,7 @@
           "</div></div>";
       } else {
         html +=
-          '<div class="slot locked"><div class="nm"><span class="dot" style="background:var(--global-divider-color,#cbd2e4)"></span>Hidden lens</div>' +
+          '<div class="slot locked"><div class="nm"><span class="dot" style="background:var(--global-divider-color,#cbd2e4)"></span>Hidden facet</div>' +
           '<div class="ln">Look ' +
           l.hint +
           ' &middot; <a href="' +
@@ -176,8 +176,8 @@
       (done ? "" : " locked") +
       '">' +
       (done
-        ? '<h4>Now - work with me</h4><p>You looked for all six. That is exactly how it is to work with me: the more you look, the more there is. I am looking to work with people on repair, sustainability, knowledge and human-centred technology - across research, design and community. If any of these lenses resonated, let\'s talk.</p><a class="cta" href="https://www.linkedin.com/in/pranjaljain1" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="cta alt" href="https://medium.com/@jain-pranjal" target="_blank" rel="noopener">Read me on Medium</a>'
-        : "<h4>&#128274; Work with me</h4><p>Find all six lenses to unlock this.</p>") +
+        ? '<h4>Now - work with me</h4><p>You looked for all six. That is exactly how it is to work with me: the more you look, the more there is. I am looking to work with people on repair, sustainability, knowledge and human-centred technology - across research, design and community. If any of these facets resonated, let\'s talk.</p><a class="cta" href="https://www.linkedin.com/in/pranjaljain1" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="cta alt" href="https://medium.com/@jain-pranjal" target="_blank" rel="noopener">Read me on Medium</a>'
+        : "<h4>&#128274; Work with me</h4><p>Find all six facets to unlock this.</p>") +
       "</div>";
     panel.innerHTML = html;
   }
@@ -208,11 +208,11 @@
   var toastTimer = null;
   function showToast(l, justCompleted) {
     toast.innerHTML =
-      '<div class="nm">Lens found &middot; ' +
+      '<div class="nm">Facet found &middot; ' +
       l.name +
       '</div><div class="ln">' +
       l.line +
-      (justCompleted ? "<br><br><strong>All six found. Open the lenses to see how to work with me.</strong>" : "") +
+      (justCompleted ? "<br><br><strong>All six found. Open the facets to see how to work with me.</strong>" : "") +
       "</div>";
     toast.classList.add("show");
     clearTimeout(toastTimer);
@@ -244,8 +244,8 @@
         if (!byId[id]) return;
         node.setAttribute("role", "button");
         node.setAttribute("tabindex", "0");
-        node.setAttribute("aria-label", "A hidden lens");
-        node.setAttribute("title", "a hidden lens");
+        node.setAttribute("aria-label", "A hidden facet");
+        node.setAttribute("title", "a hidden facet");
         if (has(id)) node.classList.add("found");
         function hit(e) {
           e.preventDefault();
