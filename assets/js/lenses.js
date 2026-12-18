@@ -10,18 +10,18 @@
     {
       id: "engineer",
       name: "The Engineer",
-      line: "Before anything else I was an engineer - RF planning, circuits, a ham-radio licence. I still reach for how a thing actually works.",
+      line: "My foundations were technical - classes ten to twelve at Venkateshwar International School, then a B.Tech at VIT Vellore, with a ham-radio licence along the way. I still reach for how a thing actually works.",
       want: "I want to build tools people can open up, not just use.",
-      hint: "among the code",
-      href: "/repositories/",
+      hint: "among the early years",
+      href: "/journey/",
     },
     {
       id: "designer",
       name: "The Designer",
-      line: "Srishti rewired me. I learned to start from the person, not the product.",
+      line: "At Srishti, during my MDes, I learned to start from the person, not the product - and to build the things I designed.",
       want: "I want to design technology that fits the life it lands in.",
-      hint: "among the projects",
-      href: "/projects/",
+      hint: "among the code",
+      href: "/repositories/",
     },
     {
       id: "entrepreneur",
@@ -109,7 +109,8 @@
     "#lens-panel .invite.locked{opacity:.5;}" +
     "#lens-panel .invite h4{margin:0 0 6px;font-size:.98rem;}" +
     "#lens-panel .invite p{font-size:.86rem;line-height:1.6;margin:0 0 10px;}" +
-    "#lens-panel .cta{display:inline-block;background:var(--global-theme-color,#14b8a6);color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:.85rem;}" +
+    "#lens-panel .cta{display:inline-block;background:var(--global-theme-color,#14b8a6);color:#fff;text-decoration:none;border-radius:999px;padding:7px 14px;font-size:.85rem;margin:4px 8px 4px 0;}" +
+    "#lens-panel .cta.alt{background:transparent;color:var(--global-theme-color,#14b8a6);border:1px solid var(--global-theme-color,#14b8a6);}" +
     "#lens-toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);z-index:10000;opacity:0;pointer-events:none;" +
     "background:var(--global-card-bg-color,#fff);color:var(--global-text-color,#1a1d2e);border:1px solid var(--global-divider-color,#e2e5ef);" +
     "border-left:4px solid var(--global-theme-color,#14b8a6);border-radius:12px;box-shadow:0 14px 40px rgba(10,15,30,.26);padding:12px 16px;max-width:360px;transition:opacity .3s,transform .3s;}" +
@@ -175,7 +176,7 @@
       (done ? "" : " locked") +
       '">' +
       (done
-        ? '<h4>Now - work with me</h4><p>You looked for all six. That is exactly how it is to work with me: the more you look, the more there is. I am looking to work with people on repair, sustainability, knowledge and human-centred technology - across research, design and community. If any of these lenses resonated, let\'s talk.</p><a class="cta" href="/">Get in touch</a>'
+        ? '<h4>Now - work with me</h4><p>You looked for all six. That is exactly how it is to work with me: the more you look, the more there is. I am looking to work with people on repair, sustainability, knowledge and human-centred technology - across research, design and community. If any of these lenses resonated, let\'s talk.</p><a class="cta" href="https://www.linkedin.com/in/pranjaljain1" target="_blank" rel="noopener">Connect on LinkedIn</a><a class="cta alt" href="https://medium.com/@jain-pranjal" target="_blank" rel="noopener">Read me on Medium</a>'
         : "<h4>&#128274; Work with me</h4><p>Find all six lenses to unlock this.</p>") +
       "</div>";
     panel.innerHTML = html;

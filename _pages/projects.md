@@ -80,5 +80,3 @@ horizontal: false
   {% endif %}
 {% endif %}
 </div>
-
-<span class="lens-clue" data-lens="designer"></span>

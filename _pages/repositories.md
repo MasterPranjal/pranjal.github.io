@@ -46,4 +46,4 @@ nav_order: 4
 </div>
 {% endif %}
 
-<span class="lens-clue" data-lens="engineer"></span>
+<span class="lens-clue" data-lens="designer"></span>

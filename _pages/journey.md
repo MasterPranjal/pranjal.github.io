@@ -14,3 +14,5 @@ nav: false
 <p class="journey-lead">The year-by-year record of my education and work, across India and the UK. For the map of the walk - every city the research carried me through, from Delhi to Swansea - and the stories of the conferences and communities along the way, see <a href="{{ '/projects/#padyatra' | relative_url }}">Padyatra</a>.</p>
 
 <iframe class="dashboard-embed" src="{{ '/assets/html/journey.html' | relative_url }}" title="My Journey - timeline"></iframe>
+
+<span class="lens-clue" data-lens="engineer"></span>
