@@ -89,13 +89,12 @@
   // ---- styles ----
   var css =
     "" +
-    ".lens-clue{display:inline-block;width:11px;height:11px;border-radius:50%;cursor:pointer;vertical-align:super;margin:0 2px;" +
-    "border:1px solid var(--global-theme-color,#14b8a6);position:relative;opacity:.2;transition:opacity .25s,transform .25s,box-shadow .25s;}" +
-    ".lens-clue:before{content:'';position:absolute;inset:3px;border-radius:50%;background:var(--global-theme-color,#14b8a6);opacity:.55;}" +
-    ".lens-clue:hover{opacity:1;transform:scale(1.3);box-shadow:0 0 0 4px rgba(20,184,166,.18);}" +
-    ".lens-clue.found{opacity:.85;}" +
-    ".lens-clue.found{opacity:.9;}" +
-    ".lens-clue.found:before{background:#22c55e;}" +
+    ".lens-clue{display:inline-block;width:14px;height:14px;border-radius:50%;cursor:pointer;vertical-align:middle;margin:0 6px;position:relative;" +
+    "background:#14b8a6;opacity:.95;box-shadow:0 0 0 0 rgba(20,184,166,.5);transition:transform .2s;animation:lensPulse 2.4s ease-out infinite;}" +
+    ".lens-clue:hover{transform:scale(1.28);}" +
+    ".lens-clue.found{background:#22c55e;animation:none;box-shadow:none;}" +
+    "@keyframes lensPulse{0%{box-shadow:0 0 0 0 rgba(20,184,166,.5)}70%{box-shadow:0 0 0 10px rgba(20,184,166,0)}100%{box-shadow:0 0 0 0 rgba(20,184,166,0)}}" +
+    "@media (prefers-reduced-motion: reduce){.lens-clue{animation:none}}" +
     "#lens-hud{position:fixed;right:16px;bottom:16px;z-index:9998;font-family:inherit;}" +
     "#lens-hud .toggle{display:inline-flex;align-items:center;gap:8px;background:var(--global-card-bg-color,#fff);color:var(--global-text-color,#1a1d2e);" +
     "border:1px solid var(--global-divider-color,#e2e5ef);border-radius:999px;padding:8px 14px;font-size:.85rem;cursor:pointer;box-shadow:0 6px 20px rgba(10,15,30,.14);}" +
@@ -277,13 +276,13 @@
 
   // ---- place each clue on its page, tucked into a natural spot ----
   var PLACE = [
-    { id: "dreamer", match: ["/"], sel: "h1" },
+    { id: "dreamer", match: ["/"], sel: ".post-title" },
     { id: "engineer", match: ["/journey/"], sel: ".journey-lead" },
-    { id: "entrepreneur", match: ["/adjacent/"], sel: ".adjacent h1" },
-    { id: "designer", match: ["/repositories/"], sel: "h1" },
-    { id: "repairer", match: ["/publications/"], sel: "h1" },
-    { id: "privacy", match: ["/blog/"], sel: "h1" },
-    { id: "community", match: ["/people/"], sel: "h1" },
+    { id: "entrepreneur", match: ["/adjacent/"], sel: ".post-title" },
+    { id: "designer", match: ["/repositories/"], sel: ".post-title" },
+    { id: "repairer", match: ["/publications/"], sel: ".post-title" },
+    { id: "privacy", match: ["/blog/"], sel: ".post-title" },
+    { id: "community", match: ["/people/"], sel: ".post-title" },
   ];
   function pathNow() {
     var p = location.pathname.replace(/index\.html$/, "");
@@ -298,7 +297,8 @@
       });
       if (!hit) return;
       if (document.querySelector('.lens-clue[data-lens="' + pl.id + '"]')) return;
-      var host = document.querySelector(pl.sel) || document.querySelector("h1") || document.querySelector(".post-title");
+      var host =
+        document.querySelector(pl.sel) || document.querySelector(".post-title") || document.querySelector("h1") || document.querySelector("h2");
       if (!host) return;
       var sp = document.createElement("span");
       sp.className = "lens-clue";
